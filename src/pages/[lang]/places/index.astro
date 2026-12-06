@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PlaceCard from '../../../components/PlaceCard.astro';
+import { PLACES } from '../../../data/places';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const c = lang === 'ar'
+  ? { title: 'أماكن الكووركينج في إسكندرية: الدليل المتراجع', desc: 'أماكن الكووركينج في إسكندرية — العناوين والخدمات ومصادر كل معلومة وتاريخ آخر مراجعة. سموحة، سبورتنج، وسط البلد، جليم وأكتر.', h1: 'أماكن الكووركينج في إسكندرية', lead: 'كل مكان هنا اتراجع على مصادره، ومكتوب عليه تاريخ آخر مراجعة واللي لسه محتاج تأكيد. الأماكن بتتضاف بعد المراجعة بس.', cafes: 'الكافيهات المناسبة للشغل جاية قريب — بنراجع الفروع والتفاصيل دلوقتي.', suggest: 'رشّح مكان' }
+  : { title: 'Coworking Spaces in Alexandria: The Checked List', desc: 'Coworking spaces in Alexandria, Egypt — addresses, what each offers, sources for every detail and the date we last checked. Smouha, Sporting, Downtown, Gleem and more.', h1: 'Coworking spaces in Alexandria', lead: 'Every place here has been checked against its sources and shows the date we last checked it and what still needs confirming. Places are only added after review.', cafes: 'Work-friendly cafés are coming soon — we are checking branches and details now.', suggest: 'Suggest a place' };
+const list = PLACES.filter((p) => p.type === 'coworking').sort((a, b) => a.name.en.localeCompare(b.name.en));
+const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${lang}/places/${p.id}/`, name: p.name[lang] })) };
+---
+<Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/places/', ar: '/ar/places/' }} jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container">
+      <h1>{c.h1}</h1>
+      <p class="article-desc">{c.lead}</p>
+      <div class="grid" style="margin-top:2rem;">{list.map((p) => <PlaceCard place={p} lang={lang} />)}</div>
+      <div class="notice" style="margin-top:2.5rem;"><p>{c.cafes} <a href={`/${lang}/suggest/`}>{c.suggest}</a></p></div>
+    </div>
+  </section>
+</Base>

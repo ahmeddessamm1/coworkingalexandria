@@ -2,6 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import GuideCard from '../../../components/GuideCard.astro';
 import { AREAS, type Area } from '../../../data/areas';
+import { placesInArea } from '../../../data/places';
+import PlaceCard from '../../../components/PlaceCard.astro';
 import { getGuides } from '../../../lib/guides';
 import { LANGS, SITE, type Lang } from '../../../site.config';
 import { t } from '../../../i18n/ui';
@@ -17,6 +19,7 @@ const L = lang === 'ar'
   ? { title: `الشغل في ${a.name}، إسكندرية`, vibe: 'الطابع', goodFor: 'تنفع لـ', watchOut: 'خد بالك من', getting: 'توصلها إزاي', landmarks: 'معالم قريبة', tip: 'نصيحة', other: 'مناطق تانية', guides: 'أدلة تفيدك', places: 'أماكن في المنطقة', placesSoon: 'بنراجع أماكن الكووركينج والكافيهات في المنطقة دي دلوقتي. تعرف مكان حلو؟', suggest: 'رشّحه' }
   : { title: `Working in ${a.name}, Alexandria`, vibe: 'The feel', goodFor: 'Good for', watchOut: 'Watch out for', getting: 'Getting there', landmarks: 'Nearby landmarks', tip: 'Local tip', other: 'Other neighborhoods', guides: 'Useful guides', places: 'Places in this area', placesSoon: 'We are checking coworking spaces and cafés in this area now. Know a good one?', suggest: 'Suggest it' };
 const guides = (await getGuides(lang)).filter((g) => ['neighborhoods', 'choose', 'compare', 'nomad'].includes(g.data.key)).slice(0, 3);
+const places = placesInArea(area.slug);
 const others = AREAS.filter((x) => x.slug !== area.slug).sort((x, y) => x.order - y.order);
 const url = `${SITE.url}/${lang}/areas/${area.slug}/`;
 const jsonLd = [
@@ -53,7 +56,8 @@ const jsonLd = [
     <ul>{a.landmarks.map((x) => <li>{x}</li>)}</ul>
     <blockquote><p><strong>{L.tip}:</strong> {a.tip}</p></blockquote>
     <h2>{L.places}</h2>
-    <div class="notice"><p>{L.placesSoon} <a href={`/${lang}/suggest/`}>{L.suggest}</a></p></div>
+    {places.length > 0 && <div class="grid" style="margin-bottom:1rem;">{places.map((p) => <PlaceCard place={p} lang={lang} />)}</div>}
+    <div class="notice"><p>{places.length > 0 ? (lang === 'ar' ? 'بنضيف أماكن تانية بعد ما نراجعها. تعرف مكان حلو هنا؟' : 'We add more places once they are checked. Know a good one here?') : L.placesSoon} <a href={`/${lang}/suggest/`}>{L.suggest}</a></p></div>
   </div></div>
   <section class="section" style="padding-top:1rem;">
     <div class="container">

@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import { getGuides } from '../../lib/guides';
 import { AREAS } from '../../data/areas';
+import { PLACES } from '../../data/places';
+import PlaceCard from '../../components/PlaceCard.astro';
 import { SITE, LANGS, type Lang } from '../../site.config';
 import { t } from '../../i18n/ui';
 
@@ -33,6 +35,8 @@ const copy = {
     guidesTitle: 'Start here',
     guidesSub: 'Practical guides for freelancers, remote workers, students and visitors.',
     areasTitle: 'Popular areas',
+    placesTitle: 'Coworking spaces',
+    placesSub: 'Checked against their sources, with the date we last checked.',
     suggestTitle: 'Know a great place to work?',
     suggestText: 'Tell us about a coworking space or café we should check. Every suggestion and review is moderated before it appears.',
   },
@@ -54,6 +58,8 @@ const copy = {
     guidesTitle: 'ابدأ من هنا',
     guidesSub: 'أدلة عملية للفريلانسرز واللي بيشتغلوا ريموت والطلبة والزوار.',
     areasTitle: 'مناطق مشهورة',
+    placesTitle: 'أماكن الكووركينج',
+    placesSub: 'متراجعة على مصادرها، ومكتوب عليها تاريخ آخر مراجعة.',
     suggestTitle: 'تعرف مكان حلو للشغل؟',
     suggestText: 'قولنا على مكان كووركينج أو كافيه نراجعه. كل الترشيحات والتقييمات بتتراجع قبل ما تظهر.',
   },
@@ -121,6 +127,16 @@ const jsonLd = {
       <div class="grid">
         {guides.map((g) => <GuideCard guide={g} />)}
       </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>{copy.placesTitle}</h2><p>{copy.placesSub}</p></div>
+        <a href={`/${lang}/places/`}>{s.nav.places} →</a>
+      </div>
+      <div class="grid">{PLACES.filter((p) => p.type === 'coworking').slice(0, 6).map((p) => <PlaceCard place={p} lang={lang} />)}</div>
     </div>
   </section>
 

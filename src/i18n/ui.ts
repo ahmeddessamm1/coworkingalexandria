@@ -4,7 +4,7 @@ export const ui = {
   en: {
     siteName: 'Coworking Alexandria',
     tagline: 'Where to work in Alexandria, Egypt',
-    nav: { home: 'Home', guides: 'Guides', areas: 'Neighborhoods', glossary: 'Glossary', places: 'Places', suggest: 'Suggest a place', about: 'About' },
+    nav: { home: 'Home', guides: 'Guides', areas: 'Neighborhoods', glossary: 'Glossary', places: 'Coworking spaces', suggest: 'Suggest a place', about: 'About' },
     switchLang: 'العربية',
     readGuide: 'Read guide',
     allGuides: 'All guides',
@@ -23,7 +23,7 @@ export const ui = {
   ar: {
     siteName: 'كووركينج إسكندرية',
     tagline: 'تشتغل فين في إسكندرية؟',
-    nav: { home: 'الرئيسية', guides: 'الأدلة', areas: 'المناطق', glossary: 'القاموس', places: 'الأماكن', suggest: 'رشّح مكان', about: 'عن الموقع' },
+    nav: { home: 'الرئيسية', guides: 'الأدلة', areas: 'المناطق', glossary: 'القاموس', places: 'أماكن الكووركينج', suggest: 'رشّح مكان', about: 'عن الموقع' },
     switchLang: 'English',
     readGuide: 'اقرأ الدليل',
     allGuides: 'كل الأدلة',

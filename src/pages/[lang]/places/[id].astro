@@ -1,0 +1,111 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PlaceCard from '../../../components/PlaceCard.astro';
+import { PLACES, OFFER_LABELS, type Place } from '../../../data/places';
+import { AREAS } from '../../../data/areas';
+import { formatDate } from '../../../lib/guides';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => PLACES.map((place) => ({ params: { lang, id: place.id }, props: { place } })));
+}
+const lang = Astro.params.lang as Lang;
+const { place } = Astro.props as { place: Place };
+const s = t(lang);
+const ar = lang === 'ar';
+const L = ar
+  ? { type: 'النوع', coworking: 'مكان كووركينج', where: 'العنوان', offers: 'بيقدّم', website: 'الموقع / الصفحة', checked: 'آخر مراجعة', about: 'عن المكان', locations: 'الفروع والعناوين', map: 'افتح في خرايط جوجل', verify: 'قبل ما تروح: اتأكد من', verifyNote: 'المعلومات دي مش مؤكدة لسه من مصادر نعتمد عليها.', area: 'عن المنطقة', more: 'أماكن تانية', wrong: 'فيه معلومة غلط أو قديمة؟', tell: 'قولنا', sourcesNote: 'المعلومات متراجعة على المصادر دي. الأسعار والمواعيد بتتغير — اتأكد مع المكان قبل ما تروح.', independent: 'الصفحة دي مستقلة ومش مدفوعة من المكان.' }
+  : { type: 'Type', coworking: 'Coworking space', where: 'Address', offers: 'Offers', website: 'Website / page', checked: 'Last checked', about: 'About', locations: 'Locations', map: 'Open in Google Maps', verify: 'Before you go, confirm', verifyNote: 'We could not yet confirm these details from sources we trust.', area: 'About the area', more: 'Other coworking spaces', wrong: 'Spotted something wrong or out of date?', tell: 'Tell us', sourcesNote: 'Details checked against these sources. Prices and hours change — confirm with the space before you go.', independent: 'This page is independent and not paid for by the space.' };
+const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const areaOf = (slug: string | null) => (slug ? AREAS.find((a) => a.slug === slug) : undefined);
+const firstArea = areaOf(place.locations.find((l) => l.area)?.area ?? null);
+const others = PLACES.filter((p) => p.id !== place.id && p.type === place.type).slice(0, 3);
+const url = `${SITE.url}/${lang}/places/${place.id}/`;
+const title = ar ? `${place.name.ar} — كووركينج في إسكندرية` : `${place.name.en} — Coworking in Alexandria`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: place.summary[lang], inLanguage: lang, url, dateModified: place.lastChecked,
+    about: { '@type': 'LocalBusiness', name: place.name.en, ...(place.website ? { url: place.website.url } : {}),
+      address: place.locations.map((l) => ({ '@type': 'PostalAddress', streetAddress: l.address.en, addressLocality: 'Alexandria', addressCountry: 'EG' })) },
+  },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.breadcrumbHome, item: `${SITE.url}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: s.nav.places, item: `${SITE.url}/${lang}/places/` },
+    { '@type': 'ListItem', position: 3, name: place.name[lang], item: url },
+  ] },
+];
+---
+<Base lang={lang} title={title} description={place.summary[lang]} alternates={{ en: `/en/places/${place.id}/`, ar: `/ar/places/${place.id}/` }} jsonLd={jsonLd}>
+  <div class="container" style="padding-block:2.5rem 3rem;">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li>
+        <li><a href={`/${lang}/places/`}>{s.nav.places}</a></li>
+        <li aria-current="page">{place.name[lang]}</li>
+      </ol>
+    </nav>
+    <h1>{place.name[lang]}</h1>
+    <p class="article-desc">{place.summary[lang]}</p>
+    <div class="prose">
+      <table class="facts">
+        <tbody>
+          <tr><th scope="row">{L.type}</th><td>{L.coworking}</td></tr>
+          <tr><th scope="row">{L.where}</th><td>{place.locations.map((l) => <div>{l.address[lang]}</div>)}</td></tr>
+          <tr><th scope="row">{L.offers}</th><td><div class="chips" style="margin:0;">{place.offers.map((o) => <span class="chip">{OFFER_LABELS[o][lang]}</span>)}</div></td></tr>
+          {place.website && <tr><th scope="row">{L.website}</th><td><a href={place.website.url} rel="noopener nofollow" target="_blank">{place.website.label}</a></td></tr>}
+          <tr><th scope="row">{L.checked}</th><td><time datetime={place.lastChecked}>{formatDate(new Date(place.lastChecked), lang)}</time></td></tr>
+        </tbody>
+      </table>
+
+      <h2>{L.about}</h2>
+      <p>{place.about[lang]}</p>
+      <p style="color:var(--ink-soft); font-size:.9rem;">{L.independent}</p>
+
+      <h2>{L.locations}</h2>
+      {place.locations.map((l) => {
+        const a = areaOf(l.area);
+        return (
+          <div class="card" style="margin-bottom:1rem;">
+            <h3 style="margin:0;">{l.label[lang]}</h3>
+            <p style="margin:0;">{l.address[lang]}</p>
+            {l.note && <p style="margin:0; font-size:.9rem;">⚠️ {l.note[lang]}</p>}
+            <p style="margin:0; display:flex; gap:1rem; flex-wrap:wrap;">
+              <a href={mapsUrl(l.mapsQuery)} rel="noopener" target="_blank">{L.map} ↗</a>
+              {a && <a href={`/${lang}/areas/${a.slug}/`}>{a[lang].name}</a>}
+            </p>
+          </div>
+        );
+      })}
+
+      {place.verify[lang].length > 0 && (
+        <>
+          <h2>{L.verify}</h2>
+          <blockquote><p>{L.verifyNote}</p><ul style="margin:.5rem 0 0;">{place.verify[lang].map((v) => <li>{v}</li>)}</ul></blockquote>
+        </>
+      )}
+
+      {firstArea && (
+        <>
+          <h2>{L.area}</h2>
+          <p>{firstArea[lang].intro} <a href={`/${lang}/areas/${firstArea.slug}/`}>{firstArea[lang].name} →</a></p>
+        </>
+      )}
+
+      <section class="sources" aria-labelledby="sources-h">
+        <h2 id="sources-h">{s.sources}</h2>
+        <p>{L.sourcesNote}</p>
+        <ol>{place.sources.map((src) => <li><a href={src.url} rel="noopener nofollow" target="_blank">{src.title}</a></li>)}</ol>
+      </section>
+      <p style="margin-top:1.5rem;">{L.wrong} <a href={`/${lang}/suggest/`}>{L.tell}</a></p>
+    </div>
+  </div>
+  {others.length > 0 && (
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 style="margin-top:0;">{L.more}</h2>
+        <div class="grid">{others.map((p) => <PlaceCard place={p} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
