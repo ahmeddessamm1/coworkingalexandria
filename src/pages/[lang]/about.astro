@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, SITE, type Lang } from '../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const en = lang === 'en';
+const title = en ? 'About Coworking Alexandria' : 'عن كووركينج إسكندرية';
+const desc = en
+  ? 'Who we are, how we choose places and how we check facts for our guides to working and studying in Alexandria.'
+  : 'إحنا مين، وإزاي بنختار الأماكن، وإزاي بنراجع المعلومات في أدلتنا عن الشغل والمذاكرة في إسكندرية.';
+---
+<Base lang={lang} title={title} description={desc} alternates={{ en: '/en/about/', ar: '/ar/about/' }}>
+  <section class="section">
+    <div class="container prose">
+      <h1>{title}</h1>
+      {en ? (
+        <>
+          <p class="article-desc">Coworking Alexandria is an independent guide to the places people work and study in Alexandria, Egypt: coworking spaces, laptop-friendly cafés and quiet spots for a long day of focus.</p>
+          <h2>Independent</h2>
+          <p>We are not owned by any coworking space or café. If a listing is ever sponsored or featured, it will be clearly labeled as such, and sponsorship never changes what we write in our guides.</p>
+          <h2 id="editorial">How we check facts</h2>
+          <ul>
+            <li>Every factual claim — prices, rules, visa fees, opening hours — links to a source listed at the end of the guide.</li>
+            <li>We prefer official sources (government portals, the place's own website or page), then established news outlets and law firms. Aggregator and marketing sites are used only when nothing better exists, and we say so.</li>
+            <li>When sources disagree, we tell you, and we give the range rather than picking one number.</li>
+            <li>Every guide shows the date it was last checked. Things change in Alexandria quickly — please confirm before you go.</li>
+          </ul>
+          <h2>Reviews and suggestions</h2>
+          <p>Anyone can suggest a place or leave a review. Every submission is read by a person before it is published. We remove spam, personal attacks, and reviews from owners or competitors.</p>
+          <h2>Spotted a mistake?</h2>
+          <p>Email us at <a href={`mailto:${SITE.CONTACT_EMAIL}`}>{SITE.CONTACT_EMAIL}</a> and we will fix it.</p>
+        </>
+      ) : (
+        <>
+          <p class="article-desc">كووركينج إسكندرية دليل مستقل للأماكن اللي الناس بتشتغل وتذاكر فيها في إسكندرية: أماكن كووركينج، كافيهات تنفع للابتوب، وأماكن هادية ليوم تركيز طويل.</p>
+          <h2>مستقلين</h2>
+          <p>إحنا مش تابعين لأي مكان كووركينج أو كافيه. لو في يوم فيه مكان مُموَّل أو مميّز، هيكون مكتوب عليه بوضوح، والتمويل عمره ما بيغيّر اللي بنكتبه في الأدلة.</p>
+          <h2 id="editorial">إزاي بنراجع المعلومات</h2>
+          <ul>
+            <li>كل معلومة — أسعار، قوانين، رسوم فيزا، مواعيد — عليها مصدر في آخر الدليل.</li>
+            <li>بنفضّل المصادر الرسمية (بوابات حكومية، موقع أو صفحة المكان نفسه)، وبعدها المواقع الإخبارية المعروفة ومكاتب المحاماة. المواقع التجميعية والتسويقية بنستخدمها بس لو مفيش أحسن منها، وبنقول كده.</li>
+            <li>لو المصادر مختلفة، بنقولك، وبنديك المدى بدل ما نختار رقم واحد.</li>
+            <li>كل دليل مكتوب عليه تاريخ آخر مراجعة. الحاجات في إسكندرية بتتغير بسرعة — اتأكد قبل ما تروح.</li>
+          </ul>
+          <h2>التقييمات والترشيحات</h2>
+          <p>أي حد يقدر يرشّح مكان أو يكتب تقييم. كل حاجة بتتقري من شخص قبل ما تتنشر. بنشيل السبام والإساءة والتقييمات اللي من أصحاب الأماكن أو المنافسين.</p>
+          <h2>لقيت غلطة؟</h2>
+          <p>ابعتلنا على <a href={`mailto:${SITE.CONTACT_EMAIL}`}>{SITE.CONTACT_EMAIL}</a> وهنصلحها.</p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

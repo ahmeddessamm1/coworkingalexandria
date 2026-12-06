@@ -1,0 +1,13 @@
+---
+import { guideUrl, readingMinutes, type Guide } from '../lib/guides';
+import { t } from '../i18n/ui';
+interface Props { guide: Guide }
+const { guide } = Astro.props;
+const s = t(guide.data.lang);
+---
+<article class="card">
+  <span class="tag">{guide.data.category}</span>
+  <h3><a href={guideUrl(guide)}>{guide.data.title}</a></h3>
+  <p>{guide.data.description}</p>
+  <div class="meta"><span>{readingMinutes(guide.body, guide.data.lang)} {s.minRead}</span></div>
+</article>

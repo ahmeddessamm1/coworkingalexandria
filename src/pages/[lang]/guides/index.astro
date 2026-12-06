@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import GuideCard from '../../../components/GuideCard.astro';
+import { getGuides } from '../../../lib/guides';
+import { LANGS, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const guides = await getGuides(lang);
+const copy = lang === 'ar'
+  ? { title: 'أدلة الشغل والمذاكرة في إسكندرية', desc: 'أدلة عملية ومتراجعة عن أماكن الكووركينج والكافيهات والمذاكرة والشغل ريموت في إسكندرية.', h1: 'الأدلة', lead: 'كل اللي محتاج تعرفه عشان تلاقي مكان تشتغل أو تذاكر فيه في إسكندرية.' }
+  : { title: 'Guides to Working & Studying in Alexandria', desc: 'Practical, fact-checked guides to coworking, work-friendly cafés, studying and remote work in Alexandria, Egypt.', h1: 'Guides', lead: 'Everything you need to find a good place to work or study in Alexandria.' };
+---
+<Base lang={lang} title={copy.title} description={copy.desc} alternates={{ en: '/en/guides/', ar: '/ar/guides/' }}>
+  <section class="section">
+    <div class="container">
+      <h1>{copy.h1}</h1>
+      <p class="article-desc">{copy.lead}</p>
+      <div class="grid" style="margin-top:2rem;">
+        {guides.map((g) => <GuideCard guide={g} />)}
+      </div>
+    </div>
+  </section>
+</Base>

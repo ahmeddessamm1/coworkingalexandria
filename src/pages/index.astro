@@ -1,0 +1,24 @@
+---
+// Root: bilingual entry point. Search engines get hreflang to both language homes.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+---
+<Base
+  lang="en"
+  title="Coworking Alexandria — كووركينج إسكندرية"
+  description="An independent bilingual guide to coworking spaces, work-friendly cafés and study spots in Alexandria, Egypt. دليل أماكن الشغل والمذاكرة في إسكندرية."
+  alternates={{ en: '/en/', ar: '/ar/' }}
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Coworking Alexandria', alternateName: 'كووركينج إسكندرية', url: SITE.url + '/', inLanguage: ['en', 'ar'] }}
+>
+  <section class="hero">
+    <div class="container" style="text-align:center; display:grid; justify-items:center;">
+      <span class="eyebrow">Alexandria, Egypt · إسكندرية</span>
+      <h1>Where to work in Alexandria<br /><span lang="ar" dir="rtl">تشتغل فين في إسكندرية؟</span></h1>
+      <p class="lead" style="margin-inline:auto;">Choose your language · اختار اللغة</p>
+      <div class="btn-row" style="justify-content:center;">
+        <a class="btn btn-primary" href="/en/" hreflang="en">English</a>
+        <a class="btn btn-primary" href="/ar/" hreflang="ar" lang="ar">العربية</a>
+      </div>
+    </div>
+  </section>
+</Base>

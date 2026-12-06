@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, SITE, type Lang } from '../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const en = lang === 'en';
+const c = en
+  ? {
+      title: 'Suggest a Place or Leave a Review', desc: 'Suggest a coworking space, work-friendly café or study spot in Alexandria, or review one you know. All submissions are moderated.',
+      lead: 'Know a coworking space, café or study spot in Alexandria that belongs here? Tell us. Every suggestion and review is read by a person before anything is published.',
+      kind: 'What are you sending?', kinds: ['Suggest a new place', 'Review a place', 'Correct something on the site'],
+      name: 'Place name', area: 'Area (e.g. Smouha, Stanley)', type: 'Type', types: ['Coworking space', 'Café', 'Study spot / library'],
+      msg: 'Details', msgHint: 'Internet, power outlets, noise, prices, opening hours — whatever helps.', email: 'Your email (optional)', emailHint: 'Only used if we need to ask you a question. Never shared.',
+      owner: 'I own or work at this place', send: 'Send', fallback: 'Or email us at',
+    }
+  : {
+      title: 'رشّح مكان أو اكتب تقييم', desc: 'رشّح مكان كووركينج أو كافيه مناسب للشغل أو مكان مذاكرة في إسكندرية، أو قيّم مكان تعرفه. كل الترشيحات بتتراجع.',
+      lead: 'تعرف مكان كووركينج أو كافيه أو مكان مذاكرة في إسكندرية لازم يبقى هنا؟ قولنا. كل ترشيح وتقييم بيتقري من شخص قبل ما يتنشر.',
+      kind: 'بتبعت إيه؟', kinds: ['ترشيح مكان جديد', 'تقييم مكان', 'تصحيح معلومة في الموقع'],
+      name: 'اسم المكان', area: 'المنطقة (مثلاً سموحة، ستانلي)', type: 'النوع', types: ['مكان كووركينج', 'كافيه', 'مكان مذاكرة / مكتبة'],
+      msg: 'التفاصيل', msgHint: 'النت، الفيش، الدوشة، الأسعار، المواعيد — أي حاجة تفيد.', email: 'إيميلك (اختياري)', emailHint: 'بنستخدمه بس لو محتاجين نسألك. مش بنشاركه مع حد.',
+      owner: 'أنا صاحب المكان أو بشتغل فيه', send: 'ابعت', fallback: 'أو ابعتلنا على',
+    };
+const hasForm = Boolean(SITE.FORM_ACCESS_KEY);
+---
+<Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/suggest/', ar: '/ar/suggest/' }}>
+  <section class="section">
+    <div class="container">
+      <h1>{c.title}</h1>
+      <p class="article-desc">{c.lead}</p>
+      {hasForm ? (
+        <form class="form" action="https://api.web3forms.com/submit" method="POST" style="margin-top:2rem;">
+          <input type="hidden" name="access_key" value={SITE.FORM_ACCESS_KEY} />
+          <input type="hidden" name="subject" value={`[${SITE.domain}] ${c.title}`} />
+          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+          <label>{c.kind}<select name="kind" required>{c.kinds.map((k) => <option>{k}</option>)}</select></label>
+          <label>{c.name}<input name="place" required maxlength="120" /></label>
+          <label>{c.area}<input name="area" maxlength="80" /></label>
+          <label>{c.type}<select name="type">{c.types.map((k) => <option>{k}</option>)}</select></label>
+          <label>{c.msg}<span class="hint">{c.msgHint}</span><textarea name="message" rows="6" required maxlength="3000"></textarea></label>
+          <label>{c.email}<span class="hint">{c.emailHint}</span><input type="email" name="email" /></label>
+          <label style="display:flex; gap:.5rem; align-items:center; font-weight:400;"><input type="checkbox" name="owner" value="yes" /> {c.owner}</label>
+          <button class="btn btn-primary" type="submit" style="justify-self:start;">{c.send}</button>
+        </form>
+      ) : (
+        <div class="notice" style="margin-top:2rem; max-width:560px;">
+          <p>{c.fallback} <a href={`mailto:${SITE.CONTACT_EMAIL}?subject=${encodeURIComponent(c.title)}`}>{SITE.CONTACT_EMAIL}</a></p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
