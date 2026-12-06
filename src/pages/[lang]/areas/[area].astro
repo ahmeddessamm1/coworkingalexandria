@@ -40,7 +40,7 @@ const jsonLd = [
     <h1>{L.title}</h1>
     <p class="article-desc">{a.intro}</p>
   </div>
-  <div class="container prose" style="padding-bottom:2rem;">
+  <div class="container" style="padding-bottom:2rem;"><div class="prose">
     <h2>{L.vibe}</h2>
     <p>{a.vibe}</p>
     <div class="grid" style="margin:1.5rem 0;">
@@ -54,7 +54,7 @@ const jsonLd = [
     <blockquote><p><strong>{L.tip}:</strong> {a.tip}</p></blockquote>
     <h2>{L.places}</h2>
     <div class="notice"><p>{L.placesSoon} <a href={`/${lang}/suggest/`}>{L.suggest}</a></p></div>
-  </div>
+  </div></div>
   <section class="section" style="padding-top:1rem;">
     <div class="container">
       <h2 style="margin-top:0;">{L.guides}</h2>
