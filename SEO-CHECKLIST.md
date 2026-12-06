@@ -33,7 +33,7 @@ Status as of 6 Dec 2026. The same checklist applies to both sites.
 11. [ ] **Google Business Profile** — skip: online-only guides aren't eligible without a real physical location. Don't create one with a fake address.
 
 ## 🟡 I can do next (on-site)
-- [ ] Photos for the remaining neighborhood and district pages (in progress)
+- [x] Photos on 10 of 12 neighborhood pages (Gleem and Roushdy still need a suitable licensed photo)
 - [ ] Keyword research in Arabic and English, mapped to pages; tune titles/descriptions to real search terms
 - [ ] FAQ sections on top guides (answers long-tail and AI questions directly)
 - [ ] Place pages: confirmed opening hours, map coordinates and an interactive map (OpenStreetMap)

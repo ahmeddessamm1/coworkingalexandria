@@ -8,6 +8,11 @@ import sportingClub from '../assets/photos/sporting-club.jpg';
 import sidiGaber from '../assets/photos/sidi-gaber-station.jpg';
 import smouha from '../assets/photos/smouha.jpg';
 import kafrAbdo from '../assets/photos/kafr-abdo.jpg';
+import stanley from '../assets/photos/stanley-bridge.jpg';
+import sanStefano from '../assets/photos/san-stefano.jpg';
+import miami from '../assets/photos/miami-beach.jpg';
+import montaza from '../assets/photos/montaza-lighthouse.jpg';
+import tram from '../assets/photos/yellow-tram.jpg';
 
 export interface Photo {
   file: ImageMetadata;
@@ -61,12 +66,46 @@ export const PHOTOS = {
     author: 'Wing045', license: 'Public domain', licenseUrl: '',
     source: 'https://commons.wikimedia.org/wiki/File:Kafr_Abdou,_Alexandria,_Egypt.jpg',
   },
+  stanley: {
+    file: stanley,
+    alt: { en: 'Stanley Bridge and its towers over the bay in Alexandria', ar: 'كوبري ستانلي وأبراجه على الخليج في إسكندرية' },
+    author: 'Шухрат Саъдиев', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Stanley_Bridge,_Alexandria,_Jan._2019-1.jpg',
+  },
+  sanStefano: {
+    file: sanStefano,
+    alt: { en: 'The San Stefano Grand Plaza towers on the Alexandria seafront', ar: 'أبراج سان ستيفانو جراند بلازا على بحر إسكندرية' },
+    author: 'Sowr', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:San_Stefano_Grand_Plaza,_Alexandria,_Egypt.jpg',
+  },
+  miami: {
+    file: miami,
+    alt: { en: 'The seafront promenade at Miami beach in eastern Alexandria', ar: 'ممشى البحر عند شاطئ ميامي في شرق إسكندرية' },
+    author: 'Ibrahim-saeed', license: 'Public domain', licenseUrl: '',
+    source: 'https://commons.wikimedia.org/wiki/File:Miami_Alexandria_beach.jpg',
+  },
+  montaza: {
+    file: montaza,
+    alt: { en: 'The lighthouse and bridge beside the Montaza gardens', ar: 'الفنار والكوبري جنب حدايق المنتزه' },
+    author: 'علاء', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Lighthouse_beside_the_Montaza_garden_in_Alexandria.jpg',
+  },
+  tram: {
+    file: tram,
+    alt: { en: 'A yellow Alexandria tram at a stop in Mansheya', ar: 'ترام إسكندرية الأصفر في محطة في المنشية' },
+    author: 'Faris El-Gwely', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Manshiya_Tramway_(Yellow_Tram).JPG',
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof PHOTOS;
 
 // Which photo leads each neighborhood page and guide (by guide `key`).
 export const AREA_PHOTOS: Partial<Record<string, PhotoKey>> = {
+  'montaza-mandara': 'montaza',
+  'louran-miami': 'miami',
+  'san-stefano': 'sanStefano',
+  'stanley': 'stanley',
   'kafr-abdo': 'kafrAbdo',
   'smouha': 'smouha',
   'sidi-gaber': 'sidiGaber',
@@ -75,8 +114,10 @@ export const AREA_PHOTOS: Partial<Record<string, PhotoKey>> = {
   'sporting-ibrahimiya': 'sportingClub',
 };
 export const GUIDE_PHOTOS: Partial<Record<string, PhotoKey>> = {
+  'weather': 'montaza',
+  'nomad': 'stanley',
   'vs-cairo': 'sidiGaber',
-  transport: 'sidiGaber',
+  transport: 'tram',
   neighborhoods: 'corniche',
   study: 'bibliotheca',
 };
