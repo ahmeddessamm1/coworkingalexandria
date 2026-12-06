@@ -3,7 +3,7 @@
 
 export type Offer =
   | 'hot_desk' | 'day_pass' | 'private_office' | 'meeting_rooms' | 'training_room'
-  | 'virtual_office' | 'event_space' | 'members_24_7' | 'open_late';
+  | 'virtual_office' | 'event_space' | 'members_24_7' | 'open_late' | 'open_24h';
 
 export const OFFER_LABELS: Record<Offer, { en: string; ar: string }> = {
   hot_desk: { en: 'Coworking desks', ar: 'ديسكات كووركينج' },
@@ -15,6 +15,7 @@ export const OFFER_LABELS: Record<Offer, { en: string; ar: string }> = {
   event_space: { en: 'Event space', ar: 'مكان إيفنتات' },
   members_24_7: { en: '24/7 access for monthly members', ar: 'دخول ٢٤ ساعة للمشتركين الشهري' },
   open_late: { en: 'Open late', ar: 'بيفتح لوقت متأخر' },
+  open_24h: { en: 'Some branches open 24 hours', ar: 'فروع فاتحة ٢٤ ساعة' },
 };
 
 export interface PlaceLocation {
@@ -22,6 +23,7 @@ export interface PlaceLocation {
   area: string | null; // slug from data/areas.ts, or null if outside our neighborhood list
   address: { en: string; ar: string };
   mapsQuery: string;
+  hours?: { en: string; ar: string };
   note?: { en: string; ar: string };
 }
 
@@ -272,6 +274,233 @@ export const PLACES: Place[] = [
       { title: 'Kato Specialty Coffee — Instagram (@kato.egy)', url: 'https://www.instagram.com/kato.egy/' },
       { title: 'Not Your Usual Order: Alexandria\'s New Coffee Spots to Try', url: 'https://scoopempire.com/not-your-usual-order-alexandrias-new-coffee-spots-to-try/' },
       { title: 'KATO Specialty Coffee — ordering page', url: 'https://kato-coffee-omby.whacka.app/' },
+    ],
+  },
+  {
+    id: 'starbucks-alexandria',
+    type: 'cafe',
+    name: { en: 'Starbucks (Alexandria branches)', ar: 'ستاربكس (فروع إسكندرية)' },
+    summary: {
+      en: 'Starbucks branches in Alexandria people work from — Green Plaza, San Stephano, Gleem Bay, City Centre and more, some listed as open 24 hours.',
+      ar: 'فروع ستاربكس في إسكندرية اللي الناس بتشتغل منها — جرين بلازا وسان ستيفانو وخليج جليم وسيتي سنتر وغيرهم، وفيه فروع مكتوب إنها فاتحة ٢٤ ساعة.',
+    },
+    about: {
+      en: 'Starbucks is operated in Egypt by Alshaya, whose official store locator lists the Alexandria branches below with their hours. For remote workers the big draw is predictability: long opening hours — two branches are listed as open 24 hours — air conditioning, and the same layout everywhere. Branches inside malls (Green Plaza, San Stephano, City Centre) are calmer in the morning and busy in the evening. Recommended to us as a place people work from; Wi-Fi, sockets and laptop policy not yet confirmed.',
+      ar: 'ستاربكس في مصر بتشغّله شركة الشايع، وصفحة الفروع الرسمية بتاعتهم بتذكر فروع إسكندرية اللي تحت بمواعيدها. للي بيشتغلوا ريموت أهم ميزة إنه متوقع: مواعيد طويلة — فرعين مكتوب إنهم فاتحين ٢٤ ساعة — وتكييف، ونفس الترتيب في كل حتة. الفروع اللي جوّه المولات (جرين بلازا، سان ستيفانو، سيتي سنتر) أهدى الصبح وزحمة بالليل. اترشّحت لنا كأماكن الناس بتشتغل منها؛ لسه مأكدناش الواي فاي والفيش وسياسة اللابتوب.',
+    },
+    locations: [
+      {
+        label: { en: 'Green Plaza Mall (Smouha)', ar: 'جرين بلازا مول (سموحة)' },
+        area: 'smouha',
+        address: { en: 'Green Plaza Mall, Smouha, Alexandria', ar: 'جرين بلازا مول، سموحة، الإسكندرية' },
+        mapsQuery: 'Starbucks Green Plaza Mall Alexandria',
+        hours: { en: 'Listed daily 07:30–01:00', ar: 'مكتوب يومياً ٧:٣٠ الصبح–١ بالليل' },
+      },
+      {
+        label: { en: 'San Stephano Mall', ar: 'سان ستيفانو مول' },
+        area: 'san-stefano',
+        address: { en: 'San Stephano Mall, San Stefano, Alexandria', ar: 'سان ستيفانو مول، سان ستيفانو، الإسكندرية' },
+        mapsQuery: 'Starbucks San Stephano Mall Alexandria',
+        hours: { en: 'Listed as open 24 hours', ar: 'مكتوب فاتح ٢٤ ساعة' },
+      },
+      {
+        label: { en: 'Gleem Bay', ar: 'خليج جليم' },
+        area: 'gleem',
+        address: { en: 'Gleem Bay, Alexandria', ar: 'خليج جليم، الإسكندرية' },
+        mapsQuery: 'Starbucks Gleem Bay Alexandria',
+        hours: { en: 'Listed daily 08:00–22:00', ar: 'مكتوب يومياً ٨ الصبح–١٠ بالليل' },
+      },
+      {
+        label: { en: 'Immortals, Seaside Parking Complex', ar: 'Immortals، مجمع جراج على البحر' },
+        area: null,
+        address: { en: 'Immortals, Seaside Parking Complex, Alexandria', ar: 'Immortals، مجمع الجراج اللي على البحر، الإسكندرية' },
+        mapsQuery: 'Starbucks Immortals Seaside Parking Complex Alexandria',
+        hours: { en: 'Listed as open 24 hours', ar: 'مكتوب فاتح ٢٤ ساعة' },
+      },
+      {
+        label: { en: 'Lotus Stars', ar: 'Lotus Stars' },
+        area: null,
+        address: { en: 'Lotus Stars, Alexandria', ar: 'Lotus Stars، الإسكندرية' },
+        mapsQuery: 'Starbucks Lotus Stars Alexandria',
+        note: { en: 'Hours differ between listings — check the locator.', ar: 'المواعيد مختلفة بين المصادر — شوف صفحة الفرع.' },
+      },
+      {
+        label: { en: 'City Centre Alexandria', ar: 'سيتي سنتر إسكندرية' },
+        area: null,
+        address: { en: 'City Centre Alexandria, Cairo–Alexandria Desert Road, Alexandria', ar: 'سيتي سنتر إسكندرية، الطريق الصحراوي، الإسكندرية' },
+        mapsQuery: 'Starbucks City Centre Alexandria',
+        hours: { en: 'Listed daily 08:00–00:00', ar: 'مكتوب يومياً ٨ الصبح–١٢ بالليل' },
+      },
+    ],
+    offers: ['open_late', 'open_24h'],
+    website: { url: 'https://locations.alshaya.com/starbucks/eg/alexandria/green-plaza-mall', label: 'Official store locator' },
+    verify: {
+      en: ['Hours — taken from the official locator, which can lag behind changes', 'Wi-Fi quality and power sockets at each branch', 'Exact location of the Immortals and Lotus Stars branches'],
+      ar: ['المواعيد — من صفحة الفروع الرسمية، وممكن تتأخر في التحديث', 'جودة الواي فاي والفيش في كل فرع', 'مكان فرعي Immortals وLotus Stars بالظبط'],
+    },
+    lastChecked: '2026-12-06',
+    sources: [
+      { title: 'Starbucks Green Plaza Mall — official locator', url: 'https://locations.alshaya.com/starbucks/eg/alexandria/green-plaza-mall' },
+      { title: 'Starbucks San Stephano Mall — official locator', url: 'https://locations.alshaya.com/starbucks/eg/alexandria/san-stephano-mall' },
+      { title: 'Starbucks Gleem Bay — official locator', url: 'https://locations.alshaya.com/starbucks/eg/alexandria/gleem-bay' },
+      { title: 'Starbucks Immortals, Seaside Parking Complex — official locator', url: 'https://locations.alshaya.com/starbucks/eg/alexandria/immortals-seaside-parking-complex' },
+      { title: 'Starbucks Lotus Stars — official locator', url: 'https://locations.alshaya.com/starbucks/eg/alexandria/lotus-stars' },
+      { title: 'Starbucks City Centre Alexandria — official locator', url: 'https://locations.alshaya.com/starbucks/eg/alexandria/city-centre-alexandria' },
+    ],
+  },
+  {
+    id: 'ecuador-coffee-alexandria',
+    type: 'cafe',
+    name: { en: 'Ecuador Coffee (Alexandria branches)', ar: 'إكوادور كوفي (فروع إسكندرية)' },
+    summary: {
+      en: 'Ecuador Coffee is a homegrown coffee chain with branches across Alexandria — San Stefano Mall, Gleem, downtown and Louran — popular for working sessions.',
+      ar: 'إكوادور كوفي سلسلة قهوة محلية ليها فروع في كل إسكندرية — سان ستيفانو مول وجليم ووسط البلد ولوران — ومشهورة لقعدات الشغل.',
+    },
+    about: {
+      en: 'Ecuador Coffee is a local coffee chain with several branches across the city, from downtown to the eastern districts. Having a branch close to most neighborhoods makes it a practical default for a few hours of work near home. Addresses below come from business directories and Egypt\'s tourist-restaurant register. Recommended to us as a place people work from; Wi-Fi, sockets and laptop policy not yet confirmed.',
+      ar: 'إكوادور كوفي سلسلة قهوة محلية ليها كذا فرع في البلد، من وسط البلد للمناطق الشرقية. إن فيه فرع قريب من أغلب المناطق بيخليها اختيار عملي لكام ساعة شغل جنب البيت. العناوين اللي تحت من أدلة الأعمال وسجل المطاعم السياحية. اترشّحت لنا كمكان الناس بتشتغل منه؛ لسه مأكدناش الواي فاي والفيش وسياسة اللابتوب.',
+    },
+    locations: [
+      {
+        label: { en: 'San Stefano Mall', ar: 'سان ستيفانو مول' },
+        area: 'san-stefano',
+        address: { en: 'San Stefano Mall, 2nd floor, shop 201A, Alexandria', ar: 'سان ستيفانو مول، الدور التاني، محل 201A، الإسكندرية' },
+        mapsQuery: 'Ecuador Coffee San Stefano Mall Alexandria',
+      },
+      {
+        label: { en: 'Gleem', ar: 'جليم' },
+        area: 'gleem',
+        address: { en: '112 Abdel Salam Aref Street, Gleem, Alexandria', ar: '١١٢ شارع عبد السلام عارف، جليم، الإسكندرية' },
+        mapsQuery: 'Ecuador Coffee 112 Abdel Salam Aref Street Alexandria',
+      },
+      {
+        label: { en: 'Downtown (El Horreya Road)', ar: 'وسط البلد (طريق الحرية)' },
+        area: 'raml-station',
+        address: { en: '88 El Horreya Road, Bab Sharqi, Alexandria', ar: '٨٨ طريق الحرية، باب شرقي، الإسكندرية' },
+        mapsQuery: 'Ecuador Coffee El Horreya Road Alexandria',
+        note: { en: 'Listed as the Fouad Street branch.', ar: 'متسجل كفرع شارع فؤاد.' },
+      },
+      {
+        label: { en: 'Louran', ar: 'لوران' },
+        area: 'louran-miami',
+        address: { en: '52 El Eqbal Street, Louran, Alexandria', ar: '٥٢ شارع الإقبال، لوران، الإسكندرية' },
+        mapsQuery: 'Ecuador Coffee 52 El Eqbal Street Louran Alexandria',
+      },
+    ],
+    offers: [],
+    verify: {
+      en: ['Opening hours for each branch', 'That every branch listed is still open — directory listings can be out of date', 'Wi-Fi and power sockets'],
+      ar: ['مواعيد كل فرع', 'إن كل الفروع لسه شغالة — أدلة الأعمال ممكن تكون قديمة', 'الواي فاي والفيش'],
+    },
+    lastChecked: '2026-12-06',
+    sources: [
+      { title: 'Ecuador Coffee San Stefano Mall — listing', url: 'https://welpstar.com/biz/ecuador-coffee-san-stefano-mall-%D8%A5%D9%83%D9%88%D8%A7%D8%AF%D9%88%D8%B1-%D9%83%D9%88%D9%81%D9%8A-%D8%B3%D8%A7%D9%86-%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%86%D9%88' },
+      { title: 'Ecuador Coffee Gleem — listing', url: 'https://businessdirectorylists.com/company/875' },
+      { title: 'Ecuador Coffee Fouad St — listing', url: 'https://welpstar.com/biz/ecuador-coffee-fouad-st-%D8%A5%D9%83%D9%88%D8%A7%D8%AF%D9%88%D8%B1-%D9%83%D9%88%D9%81%D9%8A' },
+      { title: 'Ecuador Coffee Louran — tourist restaurants register', url: 'https://catr.gov.eg/restaurant/%D8%A5%D9%83%D9%88%D8%A7%D8%AF%D9%88%D8%B1-ecuador-coffee-2/' },
+    ],
+  },
+  {
+    id: 'caribou-coffee-city-centre',
+    type: 'cafe',
+    name: { en: 'Caribou Coffee — City Centre Alexandria', ar: 'كاريبو كوفي — سيتي سنتر إسكندرية' },
+    summary: {
+      en: 'Caribou Coffee inside City Centre Alexandria on the desert road — a comfortable mall café for work sessions combined with errands.',
+      ar: 'كاريبو كوفي جوّه سيتي سنتر إسكندرية على الطريق الصحراوي — كافيه مول مريح لقعدات الشغل مع المشاوير.',
+    },
+    about: {
+      en: 'Caribou Coffee is an international coffee chain with branches in Egypt. The branch we could confirm in Alexandria is inside City Centre Alexandria, at kilometer 6 of the Cairo–Alexandria Desert Road. It suits people who drive and want to combine a work session with shopping. Recommended to us as a place people work from; Wi-Fi, sockets and laptop policy not yet confirmed.',
+      ar: 'كاريبو كوفي سلسلة قهوة عالمية ليها فروع في مصر. الفرع اللي قدرنا نأكده في إسكندرية جوّه سيتي سنتر إسكندرية، عند الكيلو ٦ على الطريق الصحراوي. مناسب للي بيسوقوا وعايزين يجمعوا قعدة شغل مع التسوق. اترشّح لنا كمكان الناس بتشتغل منه؛ لسه مأكدناش الواي فاي والفيش وسياسة اللابتوب.',
+    },
+    locations: [
+      {
+        label: { en: 'City Centre Alexandria', ar: 'سيتي سنتر إسكندرية' },
+        area: null,
+        address: { en: 'Inside City Centre Alexandria, km 6 Cairo–Alexandria Desert Road', ar: 'جوّه سيتي سنتر إسكندرية، الكيلو ٦ الطريق الصحراوي' },
+        mapsQuery: 'Caribou Coffee City Centre Alexandria',
+      },
+    ],
+    offers: [],
+    verify: {
+      en: ['Opening hours', 'Other Caribou branches in Alexandria — we could only confirm this one', 'Wi-Fi and power sockets'],
+      ar: ['المواعيد', 'فروع كاريبو التانية في إسكندرية — قدرنا نأكد الفرع ده بس', 'الواي فاي والفيش'],
+    },
+    lastChecked: '2026-12-06',
+    sources: [
+      { title: 'Caribou Coffee — Yellow Pages Egypt', url: 'https://yellowpages.com.eg/en/profile/caribou-coffee/713000' },
+    ],
+  },
+  {
+    id: 'bnb-spot-smouha',
+    type: 'cafe',
+    name: { en: 'B&B Spot — Smouha', ar: 'بي آند بي سبوت (B&B Spot) — سموحة' },
+    summary: {
+      en: 'B&B Spot is a café in Smouha known for brunch and a bright, photogenic interior — a relaxed option for morning work sessions.',
+      ar: 'بي آند بي سبوت كافيه في سموحة معروف بالبرانش وديكور منوّر وحلو في الصور — اختيار رايق لقعدات شغل الصبح.',
+    },
+    about: {
+      en: 'B&B Spot is an independent café in Smouha. A local travel guide recommends it for brunch and morning meetups and points to its Instagram, @bnb_spot. Being in Smouha puts it close to many of the city\'s coworking spaces and offices. Recommended to us as a place people work from; Wi-Fi, sockets and laptop policy not yet confirmed.',
+      ar: 'بي آند بي سبوت كافيه مستقل في سموحة. دليل سياحي محلي بيرشّحه للبرانش ومقابلات الصبح، وبيشاور على الإنستجرام بتاعه @bnb_spot. وجوده في سموحة بيخليه قريب من أماكن كووركينج ومكاتب كتير. اترشّح لنا كمكان الناس بتشتغل منه؛ لسه مأكدناش الواي فاي والفيش وسياسة اللابتوب.',
+    },
+    locations: [
+      {
+        label: { en: 'Smouha', ar: 'سموحة' },
+        area: 'smouha',
+        address: { en: 'Smouha, Alexandria', ar: 'سموحة، الإسكندرية' },
+        mapsQuery: 'B&B Spot Smouha Alexandria',
+        note: { en: 'Exact street address not confirmed yet.', ar: 'عنوان الشارع بالظبط لسه مش مؤكد.' },
+      },
+    ],
+    offers: [],
+    website: { url: 'https://www.facebook.com/p/BB-61575829927675/', label: 'Facebook' },
+    verify: {
+      en: ['Street address and opening hours', 'Wi-Fi and power sockets'],
+      ar: ['عنوان الشارع والمواعيد', 'الواي فاي والفيش'],
+    },
+    lastChecked: '2026-12-06',
+    sources: [
+      { title: 'Smouha, Alexandria — travel guide mentioning B&B Spot', url: 'https://airial.travel/attractions/egypt/smouha-alexandria-q0TYaTFV' },
+      { title: 'B&B — Facebook page', url: 'https://www.facebook.com/p/BB-61575829927675/' },
+    ],
+  },
+  {
+    id: 'tbs-the-bakery-shop-alexandria',
+    type: 'cafe',
+    name: { en: 'TBS — The Bakery Shop (Alexandria branches)', ar: 'تي بي إس (TBS) — فروع إسكندرية' },
+    summary: {
+      en: 'TBS (The Bakery Shop) is an Egyptian bakery-café chain with Alexandria branches in Sidi Gaber and downtown Attarin — good coffee and food for a work break.',
+      ar: 'تي بي إس (The Bakery Shop) سلسلة مخبز وكافيه مصرية ليها فروع في إسكندرية في سيدي جابر والعطارين في وسط البلد — قهوة وأكل حلوين لبريك الشغل.',
+    },
+    about: {
+      en: 'TBS is a homegrown Egyptian bakery and café brand, started in Cairo in 2008 and now with dozens of stores. In Alexandria, listings place branches in Sidi Gaber — handy if you are arriving by train — and on Fouad Street in downtown Attarin. Fresh bread and pastries make it a good stop for a longer work session. Recommended to us as a place people work from; Wi-Fi, sockets and laptop policy not yet confirmed.',
+      ar: 'تي بي إس براند مخبز وكافيه مصري، بدأ في القاهرة سنة ٢٠٠٨ ودلوقتي عنده عشرات الفروع. في إسكندرية، الإعلانات بتذكر فروع في سيدي جابر — مفيد لو جاي بالقطر — وفي شارع فؤاد في العطارين في وسط البلد. العيش والمخبوزات الطازة بيخلوه محطة حلوة لقعدة شغل أطول. اترشّح لنا كمكان الناس بتشتغل منه؛ لسه مأكدناش الواي فاي والفيش وسياسة اللابتوب.',
+    },
+    locations: [
+      {
+        label: { en: 'Sidi Gaber', ar: 'سيدي جابر' },
+        area: 'sidi-gaber',
+        address: { en: '28 Mohammed Darwish El-Deeb Street, Sidi Gaber, Alexandria', ar: '٢٨ شارع محمد درويش الديب، سيدي جابر، الإسكندرية' },
+        mapsQuery: 'TBS The Bakery Shop Sidi Gaber Alexandria',
+      },
+      {
+        label: { en: 'Attarin (Downtown)', ar: 'العطارين (وسط البلد)' },
+        area: 'raml-station',
+        address: { en: '52 Fouad Street (L Passage), Attarin, Alexandria', ar: '٥٢ شارع فؤاد (L Passage)، العطارين، الإسكندرية' },
+        mapsQuery: 'TBS The Bakery Shop Fouad Street Alexandria',
+      },
+    ],
+    offers: [],
+    website: { url: 'https://tbsfresh.com', label: 'tbsfresh.com' },
+    verify: {
+      en: ['Opening hours for each branch', 'Seating space for laptops — some bakery branches are small', 'Wi-Fi and power sockets'],
+      ar: ['مواعيد كل فرع', 'مكان القعاد للابتوب — بعض فروع المخبز صغيرة', 'الواي فاي والفيش'],
+    },
+    lastChecked: '2026-12-06',
+    sources: [
+      { title: 'TBS — official website', url: 'https://tbsfresh.com' },
+      { title: 'TBS The Bakery Shop, Sidi Gaber — Wanderlog', url: 'https://wanderlog.com/place/details/1451242/tbs-the-bakery-shop' },
+      { title: 'Foursquare list including TBS Fouad Street', url: 'https://lv.foursquare.com/shubailyn/list/egypt' },
+      { title: 'The Bakery Shop (TBS) — Endeavor Egypt', url: 'https://egypt.endeavor.org/?p=399280' },
     ],
   },
 ];

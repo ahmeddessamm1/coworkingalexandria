@@ -52,7 +52,9 @@ const jsonLd = [
       <table class="facts">
         <tbody>
           <tr><th scope="row">{L.type}</th><td>{L[place.type]}</td></tr>
-          <tr><th scope="row">{L.where}</th><td>{place.locations.map((l) => <div>{l.address[lang]}</div>)}</td></tr>
+          <tr><th scope="row">{L.where}</th><td>{place.locations.length > 2
+            ? <a href="#locations">{ar ? `${place.locations.length} فروع — شوف القايمة تحت` : `${place.locations.length} branches — see the list below`}</a>
+            : place.locations.map((l) => <div>{l.address[lang]}</div>)}</td></tr>
           {place.offers.length > 0 && <tr><th scope="row">{L.offers}</th><td><div class="chips" style="margin:0;">{place.offers.map((o) => <span class="chip">{OFFER_LABELS[o][lang]}</span>)}</div></td></tr>}
           {place.website && <tr><th scope="row">{L.website}</th><td><a href={place.website.url} rel="noopener nofollow" target="_blank">{place.website.label}</a></td></tr>}
           <tr><th scope="row">{L.checked}</th><td><time datetime={place.lastChecked}>{formatDate(new Date(place.lastChecked), lang)}</time></td></tr>
@@ -63,13 +65,14 @@ const jsonLd = [
       <p>{place.about[lang]}</p>
       <p style="color:var(--ink-soft); font-size:.9rem;">{L.independent}</p>
 
-      <h2>{L.locations}</h2>
+      <h2 id="locations">{L.locations}</h2>
       {place.locations.map((l) => {
         const a = areaOf(l.area);
         return (
           <div class="card" style="margin-bottom:1rem;">
             <h3 style="margin:0;">{l.label[lang]}</h3>
             <p style="margin:0;">{l.address[lang]}</p>
+            {l.hours && <p style="margin:0; font-size:.95rem;">🕒 {l.hours[lang]}</p>}
             {l.note && <p style="margin:0; font-size:.9rem;">⚠️ {l.note[lang]}</p>}
             <p style="margin:0; display:flex; gap:1rem; flex-wrap:wrap;">
               <a href={mapsUrl(l.mapsQuery)} rel="noopener" target="_blank">{L.map} ↗</a>
