@@ -16,8 +16,12 @@ interface Props {
   jsonLd?: object | object[];
   noindex?: boolean;
   ogType?: string;
+  /** absolute or root-relative image URL for social cards */
+  image?: string;
+  imageAlt?: string;
 }
-const { lang, title, description, alternates = {}, jsonLd, noindex = false, ogType = 'website' } = Astro.props;
+const { lang, title, description, alternates = {}, jsonLd, noindex = false, ogType = 'website', image = '/og-default.png', imageAlt } = Astro.props;
+const ogImage = new URL(image, SITE.url).href;
 const s = t(lang);
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const otherLang = other(lang);
@@ -32,7 +36,8 @@ const navItems = [
   { href: `/${lang}/suggest/`, label: s.nav.suggest },
   { href: `/${lang}/about/`, label: s.nav.about },
 ];
-const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const org = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: s.siteName, url: SITE.url, logo: `${SITE.url}/icon-512.png`, ...(SITE.SOCIAL_PROFILES.length ? { sameAs: SITE.SOCIAL_PROFILES } : {}) };
+const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -47,6 +52,12 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {alternates.ar && <link rel="alternate" hreflang="ar" href={new URL(alternates.ar, SITE.url).href} />}
     {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, SITE.url).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={s.siteName} href={`/${lang}/rss.xml`} />
+    {SITE.GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={SITE.GOOGLE_SITE_VERIFICATION} />}
+    {SITE.BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={SITE.BING_SITE_VERIFICATION} />}
     <meta name="theme-color" content="#0e6b70" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
@@ -54,7 +65,11 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={s.siteName} />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_EG'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
     {SITE.GA_ID && (
       <>

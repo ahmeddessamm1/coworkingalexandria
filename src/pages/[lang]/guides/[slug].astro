@@ -4,6 +4,9 @@ import Base from '../../../layouts/Base.astro';
 import GuideCard from '../../../components/GuideCard.astro';
 import { alternatesFor, formatDate, getGuides, guideUrl, readingMinutes, type Guide } from '../../../lib/guides';
 import { SITE } from '../../../site.config';
+import Photo from '../../../components/Photo.astro';
+import { PHOTOS, GUIDE_PHOTOS } from '../../../data/photos';
+import { getImage } from 'astro:assets';
 import { t } from '../../../i18n/ui';
 
 export async function getStaticPaths() {
@@ -17,6 +20,8 @@ const s = t(lang);
 const { Content, headings } = await render(guide);
 const alternates = await alternatesFor(guide);
 const url = `${SITE.url}${guideUrl(guide)}`;
+const photoKey = GUIDE_PHOTOS[guide.data.key];
+const og = photoKey ? await getImage({ src: PHOTOS[photoKey].file, width: 1200, format: 'jpg' }) : undefined;
 const toc = headings.filter((h) => h.depth === 2);
 const related = (await getGuides(lang)).filter((g) => g.data.key !== guide.data.key).slice(0, 3);
 
@@ -31,6 +36,7 @@ const jsonLd = [
     mainEntityOfPage: url,
     publisher: { '@type': 'Organization', name: s.siteName, url: SITE.url },
     citation: guide.data.sources.map((x) => x.url),
+    ...(og ? { image: new URL(og.src, SITE.url).href } : {}),
   },
   {
     '@context': 'https://schema.org',
@@ -43,7 +49,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base lang={lang} title={guide.data.title} description={guide.data.description} alternates={alternates} jsonLd={jsonLd} ogType="article">
+<Base lang={lang} title={guide.data.title} description={guide.data.description} alternates={alternates} jsonLd={jsonLd} ogType="article" image={og?.src} imageAlt={photoKey ? PHOTOS[photoKey].alt[lang] : undefined}>
   <div class="container article-wrap">
     <article>
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -59,6 +65,7 @@ const jsonLd = [
         <span>{s.updated}: <time datetime={guide.data.updated.toISOString().slice(0, 10)}>{formatDate(guide.data.updated, lang)}</time></span>
         <span>{readingMinutes(guide.body, lang)} {s.minRead}</span>
       </div>
+      {photoKey && <Photo photo={photoKey} lang={lang} eager />}
       <div class="prose">
         <Content />
       </div>

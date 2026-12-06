@@ -5,6 +5,7 @@ import { getGuides } from '../../lib/guides';
 import { AREAS } from '../../data/areas';
 import { PLACES } from '../../data/places';
 import PlaceCard from '../../components/PlaceCard.astro';
+import Photo from '../../components/Photo.astro';
 import { SITE, LANGS, type Lang } from '../../site.config';
 import { t } from '../../i18n/ui';
 
@@ -102,6 +103,8 @@ const jsonLd = {
       </div>
     </div>
   </section>
+
+  <div class="container photo-band"><Photo photo="corniche" lang={lang} class="photo-wide" /></div>
 
   <section class="section feature-band">
     <div class="container">

@@ -4,6 +4,9 @@ import GuideCard from '../../../components/GuideCard.astro';
 import { AREAS, type Area } from '../../../data/areas';
 import { placesInArea } from '../../../data/places';
 import PlaceCard from '../../../components/PlaceCard.astro';
+import Photo from '../../../components/Photo.astro';
+import { PHOTOS, AREA_PHOTOS } from '../../../data/photos';
+import { getImage } from 'astro:assets';
 import { getGuides } from '../../../lib/guides';
 import { LANGS, SITE, type Lang } from '../../../site.config';
 import { t } from '../../../i18n/ui';
@@ -20,6 +23,8 @@ const L = lang === 'ar'
   : { title: `Working in ${a.name}, Alexandria`, vibe: 'The feel', goodFor: 'Good for', watchOut: 'Watch out for', getting: 'Getting there', landmarks: 'Nearby landmarks', tip: 'Local tip', other: 'Other neighborhoods', guides: 'Useful guides', places: 'Places in this area', placesSoon: 'We are checking coworking spaces and cafés in this area now. Know a good one?', suggest: 'Suggest it' };
 const guides = (await getGuides(lang)).filter((g) => ['neighborhoods', 'choose', 'compare', 'nomad'].includes(g.data.key)).slice(0, 3);
 const places = placesInArea(area.slug);
+const photoKey = AREA_PHOTOS[area.slug];
+const og = photoKey ? await getImage({ src: PHOTOS[photoKey].file, width: 1200, format: 'jpg' }) : undefined;
 const others = AREAS.filter((x) => x.slug !== area.slug).sort((x, y) => x.order - y.order);
 const url = `${SITE.url}/${lang}/areas/${area.slug}/`;
 const jsonLd = [
@@ -31,7 +36,7 @@ const jsonLd = [
   ] },
 ];
 ---
-<Base lang={lang} title={L.title} description={a.summary} alternates={{ en: `/en/areas/${area.slug}/`, ar: `/ar/areas/${area.slug}/` }} jsonLd={jsonLd} ogType="article">
+<Base lang={lang} title={L.title} description={a.summary} alternates={{ en: `/en/areas/${area.slug}/`, ar: `/ar/areas/${area.slug}/` }} jsonLd={jsonLd} ogType="article" image={og?.src} imageAlt={photoKey ? PHOTOS[photoKey].alt[lang] : undefined}>
   <div class="container" style="padding-block:2.5rem 1rem;">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
@@ -42,6 +47,7 @@ const jsonLd = [
     </nav>
     <h1>{L.title}</h1>
     <p class="article-desc">{a.intro}</p>
+    {photoKey && <div style="max-width:960px; margin-top:1.5rem;"><Photo photo={photoKey} lang={lang} eager /></div>}
   </div>
   <div class="container" style="padding-bottom:2rem;"><div class="prose">
     <h2>{L.vibe}</h2>

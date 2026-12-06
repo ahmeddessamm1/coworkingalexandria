@@ -1,0 +1,17 @@
+---
+// Responsive, optimized photo with a visible license credit (required for CC BY / CC BY-SA).
+import { Picture } from 'astro:assets';
+import { PHOTOS, type PhotoKey } from '../data/photos';
+import type { Lang } from '../site.config';
+interface Props { photo: PhotoKey; lang: Lang; eager?: boolean; class?: string }
+const { photo, lang, eager = false, class: cls } = Astro.props;
+const p = PHOTOS[photo];
+const label = lang === 'ar' ? 'صورة' : 'Photo';
+const via = lang === 'ar' ? 'عبر ويكيميديا كومنز' : 'via Wikimedia Commons';
+---
+<figure class:list={['photo', cls]}>
+  <Picture src={p.file} alt={p.alt[lang]} widths={[480, 800, 1200]} sizes="(max-width: 1120px) 100vw, 1120px" formats={['avif', 'webp']} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  <figcaption>
+    {label}: <a href={p.source} rel="noopener nofollow" target="_blank">{p.author}</a>{lang === 'ar' ? '، ' : ', '}{p.licenseUrl ? <a href={p.licenseUrl} rel="noopener nofollow license" target="_blank">{p.license}</a> : p.license}{lang === 'ar' ? '، ' : ', '}{via}
+  </figcaption>
+</figure>

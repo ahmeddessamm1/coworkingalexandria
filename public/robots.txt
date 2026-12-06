@@ -1,4 +1,8 @@
+# coworkingalexandria.com — all crawlers welcome, including AI/answer-engine crawlers.
 User-agent: *
 Allow: /
 
 Sitemap: https://coworkingalexandria.com/sitemap-index.xml
+Sitemap: https://coworkingalexandria.com/sitemap-images.xml
+
+# Plain-text site map for AI assistants: https://coworkingalexandria.com/llms.txt

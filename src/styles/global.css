@@ -199,3 +199,11 @@ h3 { font-size: 1.2rem; font-weight: 600; margin: 1.6em 0 0.4em; }
 .facts th, .facts td { text-align: start; padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .facts th { width: 30%; background: var(--brand-soft); font-weight: 600; }
 .facts tr:last-child th, .facts tr:last-child td { border-bottom: 0; }
+
+.photo { margin: 0 0 1.5rem; }
+.photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); background: var(--line); }
+.photo figcaption { font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.4rem; }
+.photo figcaption a { color: var(--ink-soft); }
+.photo-band { margin-top: -1rem; }
+.photo-wide img { aspect-ratio: 21 / 8; object-position: center 72%; }
+@media (max-width: 640px) { .photo-wide img { aspect-ratio: 16 / 9; } }
