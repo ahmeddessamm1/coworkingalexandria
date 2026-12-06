@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import { getGuides } from '../../lib/guides';
+import { AREAS } from '../../data/areas';
 import { SITE, LANGS, type Lang } from '../../site.config';
 import { t } from '../../i18n/ui';
 
@@ -58,9 +59,7 @@ const copy = {
   },
 }[lang];
 
-const areas = lang === 'ar'
-  ? ['محطة الرمل', 'الشاطبي', 'كامب شيزار', 'سبورتنج', 'سيدي جابر', 'سموحة', 'رشدي', 'جليم', 'ستانلي', 'كفر عبده', 'لوران', 'ميامي']
-  : ['Raml Station', 'Shatby', 'Camp Caesar', 'Sporting', 'Sidi Gaber', 'Smouha', 'Roushdy', 'Gleem', 'Stanley', 'Kafr Abdo', 'Louran', 'Miami'];
+const areas = [...AREAS].sort((a, b) => a.order - b.order);
 const areasGuide = guides.find((g) => g.data.key === 'neighborhoods');
 
 const icons = [
@@ -130,9 +129,7 @@ const jsonLd = {
       <h2 style="margin-top:0;">{copy.areasTitle}</h2>
       <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
         {areas.map((a) => (
-          areasGuide
-            ? <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={`/${lang}/guides/${areasGuide.data.urlSlug}/`}>{a}</a>
-            : <span class="btn btn-ghost">{a}</span>
+          <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={`/${lang}/areas/${a.slug}/`}>{a[lang].name}</a>
         ))}
       </div>
     </div>

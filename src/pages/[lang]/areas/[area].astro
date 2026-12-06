@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import GuideCard from '../../../components/GuideCard.astro';
+import { AREAS, type Area } from '../../../data/areas';
+import { getGuides } from '../../../lib/guides';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => AREAS.map((area) => ({ params: { lang, area: area.slug }, props: { area } })));
+}
+const lang = Astro.params.lang as Lang;
+const { area } = Astro.props as { area: Area };
+const a = area[lang];
+const s = t(lang);
+const L = lang === 'ar'
+  ? { title: `الشغل في ${a.name}، إسكندرية`, vibe: 'الطابع', goodFor: 'تنفع لـ', watchOut: 'خد بالك من', getting: 'توصلها إزاي', landmarks: 'معالم قريبة', tip: 'نصيحة', other: 'مناطق تانية', guides: 'أدلة تفيدك', places: 'أماكن في المنطقة', placesSoon: 'بنراجع أماكن الكووركينج والكافيهات في المنطقة دي دلوقتي. تعرف مكان حلو؟', suggest: 'رشّحه' }
+  : { title: `Working in ${a.name}, Alexandria`, vibe: 'The feel', goodFor: 'Good for', watchOut: 'Watch out for', getting: 'Getting there', landmarks: 'Nearby landmarks', tip: 'Local tip', other: 'Other neighborhoods', guides: 'Useful guides', places: 'Places in this area', placesSoon: 'We are checking coworking spaces and cafés in this area now. Know a good one?', suggest: 'Suggest it' };
+const guides = (await getGuides(lang)).filter((g) => ['neighborhoods', 'choose', 'compare', 'nomad'].includes(g.data.key)).slice(0, 3);
+const others = AREAS.filter((x) => x.slug !== area.slug).sort((x, y) => x.order - y.order);
+const url = `${SITE.url}/${lang}/areas/${area.slug}/`;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: L.title, description: a.summary, inLanguage: lang, mainEntityOfPage: url, about: { '@type': 'Place', name: a.name, containedInPlace: { '@type': 'City', name: lang === 'ar' ? 'الإسكندرية' : 'Alexandria' } }, publisher: { '@type': 'Organization', name: s.siteName, url: SITE.url } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.breadcrumbHome, item: `${SITE.url}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: s.nav.areas, item: `${SITE.url}/${lang}/areas/` },
+    { '@type': 'ListItem', position: 3, name: a.name, item: url },
+  ] },
+];
+---
+<Base lang={lang} title={L.title} description={a.summary} alternates={{ en: `/en/areas/${area.slug}/`, ar: `/ar/areas/${area.slug}/` }} jsonLd={jsonLd} ogType="article">
+  <div class="container" style="padding-block:2.5rem 1rem;">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li>
+        <li><a href={`/${lang}/areas/`}>{s.nav.areas}</a></li>
+        <li aria-current="page">{a.name}</li>
+      </ol>
+    </nav>
+    <h1>{L.title}</h1>
+    <p class="article-desc">{a.intro}</p>
+  </div>
+  <div class="container prose" style="padding-bottom:2rem;">
+    <h2>{L.vibe}</h2>
+    <p>{a.vibe}</p>
+    <div class="grid" style="margin:1.5rem 0;">
+      <div class="card"><h3>{L.goodFor}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{a.goodFor.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="card"><h3>{L.watchOut}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{a.watchOut.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+    <h2>{L.getting}</h2>
+    <p>{a.gettingThere}</p>
+    <h2>{L.landmarks}</h2>
+    <ul>{a.landmarks.map((x) => <li>{x}</li>)}</ul>
+    <blockquote><p><strong>{L.tip}:</strong> {a.tip}</p></blockquote>
+    <h2>{L.places}</h2>
+    <div class="notice"><p>{L.placesSoon} <a href={`/${lang}/suggest/`}>{L.suggest}</a></p></div>
+  </div>
+  <section class="section" style="padding-top:1rem;">
+    <div class="container">
+      <h2 style="margin-top:0;">{L.guides}</h2>
+      <div class="grid">{guides.map((g) => <GuideCard guide={g} />)}</div>
+      <h2>{L.other}</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+        {others.map((o) => <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={`/${lang}/areas/${o.slug}/`}>{o[lang].name}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>

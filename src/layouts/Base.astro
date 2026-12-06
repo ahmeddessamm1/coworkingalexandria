@@ -27,6 +27,7 @@ const path = Astro.url.pathname;
 const navItems = [
   { href: `/${lang}/`, label: s.nav.home },
   { href: `/${lang}/guides/`, label: s.nav.guides },
+  { href: `/${lang}/areas/`, label: s.nav.areas },
   { href: `/${lang}/suggest/`, label: s.nav.suggest },
   { href: `/${lang}/about/`, label: s.nav.about },
 ];
@@ -93,6 +94,8 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
             <h2>{s.nav.guides}</h2>
             <ul>
               <li><a href={`/${lang}/guides/`}>{s.allGuides}</a></li>
+              <li><a href={`/${lang}/areas/`}>{s.nav.areas}</a></li>
+              <li><a href={`/${lang}/glossary/`}>{s.nav.glossary}</a></li>
               <li><a href={`/${lang}/suggest/`}>{s.nav.suggest}</a></li>
             </ul>
           </div>

@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { AREAS } from '../../../data/areas';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const c = lang === 'ar'
+  ? { title: 'مناطق إسكندرية للشغل والمذاكرة', desc: 'دليل كل منطقة في إسكندرية للشغل والمذاكرة: الطابع، المواصلات، تنفع لمين، وتاخد بالك من إيه.', h1: 'المناطق', lead: 'إسكندرية مدينة طويلة على البحر، وكل منطقة ليها طابعها. اختار المنطقة اللي تناسب شغلك.' }
+  : { title: 'Alexandria Neighborhoods for Working & Studying', desc: 'A neighborhood-by-neighborhood guide to working and studying in Alexandria: character, transport, who each area suits and what to watch out for.', h1: 'Neighborhoods', lead: 'Alexandria is a long city on the sea, and every area has its own character. Pick the one that fits the way you work.' };
+const areas = [...AREAS].sort((a, b) => a.order - b.order);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1,
+  itemListElement: areas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${lang}/areas/${a.slug}/`, name: a[lang].name })),
+};
+---
+<Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/areas/', ar: '/ar/areas/' }} jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container">
+      <h1>{c.h1}</h1>
+      <p class="article-desc">{c.lead}</p>
+      <div class="grid" style="margin-top:2rem;">
+        {areas.map((a) => (
+          <article class="card">
+            <span class="tag">{s.nav.areas}</span>
+            <h3><a href={`/${lang}/areas/${a.slug}/`}>{a[lang].name}</a></h3>
+            <p>{a[lang].summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
