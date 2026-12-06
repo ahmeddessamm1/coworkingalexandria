@@ -7,8 +7,8 @@ const { place, lang } = Astro.props;
 const areaNames = [...new Set(place.locations.map((l) => (l.area ? AREAS.find((a) => a.slug === l.area)?.[lang].name : l.label[lang])).filter(Boolean))];
 ---
 <article class="card">
-  <span class="tag">{areaNames.join(' · ')}</span>
+  <span class="tag">{place.locations.length > 2 ? (lang === 'ar' ? `${place.locations.length} فروع في إسكندرية` : `${place.locations.length} locations in Alexandria`) : areaNames.join(' · ')}</span>
   <h3><a href={`/${lang}/places/${place.id}/`}>{place.name[lang]}</a></h3>
   <p>{place.summary[lang]}</p>
-  <div class="chips">{place.offers.slice(0, 4).map((o) => <span class="chip">{OFFER_LABELS[o][lang]}</span>)}</div>
+  {place.offers.length > 0 && <div class="chips">{place.offers.slice(0, 4).map((o) => <span class="chip">{OFFER_LABELS[o][lang]}</span>)}</div>}
 </article>

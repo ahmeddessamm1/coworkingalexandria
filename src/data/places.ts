@@ -112,14 +112,28 @@ export const PLACES: Place[] = [
     type: 'coworking',
     name: { en: 'Regus Alexandria', ar: 'ريجس إسكندرية (Regus)' },
     summary: {
-      en: 'Regus runs business centers in Alexandria, including Al Mansheia downtown and the Exhibitions Ground — offices, coworking, meeting rooms and virtual offices.',
-      ar: 'ريجس بتشغّل بيزنس سنترز في إسكندرية، منها المنشية في وسط البلد وأرض المعارض — مكاتب وكووركينج وأوض اجتماعات ومكاتب افتراضية.',
+      en: 'Regus has five business centers in Alexandria — Downtown, Kafr Abdou, San Stefano, Roushdy and the Exhibitions Ground — with offices, coworking and meeting rooms.',
+      ar: 'ريجس عندها ٥ بيزنس سنترز في إسكندرية — وسط البلد وكفر عبده وسان ستيفانو ورشدي وأرض المعارض — فيها مكاتب وكووركينج وأوض اجتماعات.',
     },
     about: {
-      en: 'Regus is one of the world\'s largest flexible-workspace brands. In Alexandria, its official pages list centers at Al Mansheia in downtown and at the Exhibitions Ground on the Cairo–Alexandria Desert Road, offering private offices, coworking memberships, meeting rooms and virtual offices. It is a safe choice for companies that want a recognizable international operator, standard contracts and access to centers in other cities.',
-      ar: 'ريجس من أكبر براندات أماكن الشغل المرنة في العالم. في إسكندرية، صفحاتهم الرسمية بتذكر سنترات في المنشية في وسط البلد وفي أرض المعارض على الطريق الصحراوي، فيها مكاتب خاصة واشتراكات كووركينج وأوض اجتماعات ومكاتب افتراضية. اختيار مضمون للشركات اللي عايزة مشغّل عالمي معروف وعقود موحّدة ودخول سنترات في مدن تانية.',
+      en: 'Regus is one of the world\'s largest flexible-workspace brands, and it has the widest network of any operator in Alexandria. Its official location pages list five centers across the city, from a renovated villa in Kafr Abdou to a tower on Abdel Salam Aref Street in San Stefano. Centers offer private offices, coworking memberships, day offices, meeting rooms and virtual office or business address services. It suits companies that want a recognizable international operator, standard contracts and the option to use centers in other cities.',
+      ar: 'ريجس من أكبر براندات أماكن الشغل المرنة في العالم، وعندها أكبر شبكة لأي مشغّل في إسكندرية. صفحات الفروع الرسمية بتاعتها بتذكر ٥ سنترات في البلد، من فيلا متجددة في كفر عبده لبرج في شارع عبد السلام عارف في سان ستيفانو. السنترات فيها مكاتب خاصة واشتراكات كووركينج ومكاتب باليوم وأوض اجتماعات وخدمات مكتب افتراضي أو عنوان للشغل. مناسبة للشركات اللي عايزة مشغّل عالمي معروف وعقود موحّدة وإمكانية استخدام سنترات في مدن تانية.',
     },
     locations: [
+      {
+        label: { en: 'Kafr Abdou', ar: 'كفر عبده' },
+        area: 'kafr-abdo',
+        address: { en: '22 Abdulaziz Agima Street, Kafr Abdou, Alexandria', ar: '٢٢ شارع Abdulaziz Agima، كفر عبده، الإسكندرية' },
+        mapsQuery: 'Regus Kafr Abdou 22 Abdulaziz Agima Street Alexandria',
+        note: { en: 'In a renovated villa near Kafr Abdou Park and Alexandria Sporting Club, according to Regus.', ar: 'في فيلا متجددة جنب حديقة كفر عبده ونادي سبورتنج، حسب ريجس.' },
+      },
+      {
+        label: { en: 'San Stefano', ar: 'سان ستيفانو' },
+        area: 'san-stefano',
+        address: { en: '161 Abdel Salam Aref Street, San Stefano, Alexandria', ar: '١٦١ شارع عبد السلام عارف، سان ستيفانو، الإسكندرية' },
+        mapsQuery: 'Regus 161 Abdel Salam Aref Street San Stefano Alexandria',
+        note: { en: 'Regus says the Janaklis tram stop is about 250 m away.', ar: 'ريجس بتقول إن محطة ترام جناكليس على بعد حوالي ٢٥٠ متر.' },
+      },
       {
         label: { en: 'Al Mansheia (Downtown)', ar: 'المنشية (وسط البلد)' },
         area: 'raml-station',
@@ -127,55 +141,32 @@ export const PLACES: Place[] = [
         mapsQuery: 'Regus Al Mansheia 12 Salah Salem Street Alexandria',
       },
       {
-        label: { en: 'Exhibitions Ground', ar: 'أرض المعارض' },
+        label: { en: 'Kamarayet Roushdy', ar: 'Kamarayet Roushdy (رشدي)' },
+        area: 'roushdy',
+        address: { en: 'Kamarayet Roushdy Building, 1st floor, Kamarayet Roushdy Towers, Alexandria', ar: 'مبنى Kamarayet Roushdy، الدور الأول، أبراج Kamarayet Roushdy، رشدي، الإسكندرية' },
+        mapsQuery: 'Regus Kamarayet Roushdy Building Alexandria',
+        note: { en: 'One Regus page listed this center as "opening soon" — confirm it is open before visiting.', ar: 'صفحة من صفحات ريجس كانت كاتبة السنتر ده "قريباً" — اتأكد إنه فاتح قبل ما تروح.' },
+      },
+      {
+        label: { en: 'Exhibitions Ground (El Tarek)', ar: 'أرض المعارض (الطارق)' },
         area: null,
         address: { en: 'Alexandria International Exhibition Centre, Cairo–Alexandria Desert Road, Alexandria', ar: 'مركز الإسكندرية الدولي للمعارض، الطريق الصحراوي، الإسكندرية' },
-        mapsQuery: 'Regus Exhibitions Ground Cairo Alexandria Desert Road',
+        mapsQuery: 'Regus Exhibitions Ground Cairo Alexandria Desert Road Alexandria',
       },
     ],
     offers: ['hot_desk', 'private_office', 'meeting_rooms', 'virtual_office'],
     website: { url: 'https://www.regus.com/en/eg/al-iskandariyah/alexandria', label: 'regus.com' },
     verify: {
-      en: ['Regus says it has spaces in Smouha too, but we could not confirm a Smouha address', 'A Kamarayet Roushdy center is listed as "opening soon" — status unconfirmed'],
-      ar: ['ريجس بتقول إن عندها أماكن في سموحة، بس مقدرناش نأكد عنوان في سموحة', 'سنتر في كمارية رشدي متسجل "قريباً" — حالته مش مؤكدة'],
+      en: ['Current prices — Regus pages and listing sites show different figures', 'Whether the Kamarayet Roushdy center is open'],
+      ar: ['الأسعار الحالية — صفحات ريجس ومواقع الإعلانات بتظهر أرقام مختلفة', 'هل سنتر Kamarayet Roushdy فاتح'],
     },
     lastChecked: '2026-12-06',
     sources: [
       { title: 'Welcome to Regus Alexandria (official)', url: 'https://www.regus.com/en/eg/al-iskandariyah/alexandria' },
-      { title: 'Regus — coworking in Alexandria (official)', url: 'https://www.regus.com/en/eg/al-iskandariyah/alexandria/coworking' },
-    ],
-  },
-  {
-    id: 'spaces-alexandria',
-    type: 'coworking',
-    name: { en: 'Spaces Alexandria', ar: 'سبيسز إسكندرية (Spaces)' },
-    summary: {
-      en: 'Spaces offers coworking, dedicated desks, private offices, meeting rooms and virtual offices in Alexandria, with a downtown center at Al Mansheia.',
-      ar: 'سبيسز بتقدّم كووركينج وديسكات ثابتة ومكاتب خاصة وأوض اجتماعات ومكاتب افتراضية في إسكندرية، ومعاها سنتر في المنشية في وسط البلد.',
-    },
-    about: {
-      en: 'Spaces is the creative, community-focused coworking brand of the same international group as Regus. In Alexandria it offers hourly and day desks, dedicated desks, private offices, meeting rooms and virtual office plans. Its official pages describe locations in the Smouha and El Raml Station areas, and list a center at Al Mansheia. Office and dedicated-desk plans include a business address.',
-      ar: 'سبيسز هو براند الكووركينج الإبداعي اللي مركّز على المجتمع، وتابع لنفس المجموعة العالمية بتاعة ريجس. في إسكندرية بيقدّم ديسكات بالساعة واليوم، وديسكات ثابتة، ومكاتب خاصة، وأوض اجتماعات، وباقات مكتب افتراضي. صفحاتهم الرسمية بتوصف أماكن في سموحة ومحطة الرمل، وبتذكر سنتر في المنشية. باقات المكاتب والديسكات الثابتة فيها عنوان للشغل.',
-    },
-    locations: [
-      {
-        label: { en: 'Al Mansheia (Downtown)', ar: 'المنشية (وسط البلد)' },
-        area: 'raml-station',
-        address: { en: 'Al Mansheia, Downtown Alexandria', ar: 'المنشية، وسط البلد، الإسكندرية' },
-        mapsQuery: 'Spaces Al Mansheia Alexandria',
-      },
-    ],
-    offers: ['hot_desk', 'day_pass', 'private_office', 'meeting_rooms', 'virtual_office', 'members_24_7'],
-    website: { url: 'https://www.spacesworks.com/en/eg/alexandria', label: 'spacesworks.com' },
-    verify: {
-      en: ['Street addresses of the Smouha and El Raml Station locations', 'Which centers are shared with Regus'],
-      ar: ['عناوين أماكن سموحة ومحطة الرمل بالظبط', 'أنهي سنترات مشتركة مع ريجس'],
-    },
-    lastChecked: '2026-12-06',
-    sources: [
-      { title: 'Spaces in Alexandria (official)', url: 'https://www.spacesworks.com/en/eg/alexandria' },
-      { title: 'Spaces — Al Mansheia (official)', url: 'https://www.spacesworks.com/en/eg/8675' },
-      { title: 'Spaces — coworking in Alexandria (official)', url: 'https://www.spacesworks.com/en/eg/al-iskandariyah/alexandria/coworking' },
+      { title: 'Office space in Alexandria — center list (official)', url: 'https://www.regus.com/en/eg/al-iskandariyah/alexandria/office-space' },
+      { title: 'Regus Kafr Abdou (official)', url: 'https://www.regus.com/en-us/egypt/alexandria/kafr-abdou-7898' },
+      { title: 'Regus 161 Abdel Salam Aref Street (official)', url: 'https://www.regus.com/en-gb/egypt/alexandria/161-abdel-salam-aref-street-7774' },
+      { title: 'Regus Kamarayet Roushdy Building — virtual office page (official)', url: 'https://www.saudiarabia.regus.com/virtual-office/egypt/alexandria-governorate/alexandria/alexandria-kamarayet-roushdy' },
     ],
   },
   {
@@ -247,6 +238,40 @@ export const PLACES: Place[] = [
       { title: 'Flux Coworking Space — Coworker listing', url: 'https://www.coworker.com/egypt/alexandria/flux-coworking-space/review' },
       { title: 'Flux Coworking Space — 696 El-Horya Street listing (CoworkingCafe)', url: 'https://www.coworkingcafe.com/coworking-property/eg/alexandria-governorate/alexandria/696-el-horya-street/' },
       { title: 'Top co-working spaces in Alexandria', url: 'https://www.arageek.com/en/top-co-working-spaces-in-egypt-alexandria' },
+    ],
+  },
+  {
+    id: 'kato-specialty-coffee-roushdy',
+    type: 'cafe',
+    name: { en: 'Kato Specialty Coffee', ar: 'كاتو سبيشالتي كوفي (Kato)' },
+    summary: {
+      en: 'Kato Specialty Coffee is a newer specialty coffee shop in Roushdy, on Syria Street at the tram crossing, recommended to us for laptop work.',
+      ar: 'كاتو سبيشالتي كوفي كافيه قهوة مختصة جديد نسبياً في رشدي، في شارع سوريا عند تقاطع الترام، واترشّح لنا للشغل على اللابتوب.',
+    },
+    about: {
+      en: 'Kato is a specialty coffee shop in Roushdy, one of the newer additions to Alexandria\'s café scene. Its Instagram places it on Syria Street at the tram intersection, a short walk from Kafr Abdo and close to Smouha — central for most of the city. It was recommended to us as a spot where people work from their laptops. We have not yet confirmed Wi-Fi speed, power sockets or how the café feels about long laptop sessions at busy times, so follow our café etiquette tips and order regularly.',
+      ar: 'كاتو كافيه قهوة مختصة في رشدي، من الإضافات الجديدة لكافيهات إسكندرية. الإنستجرام بتاعهم بيقول إنه في شارع سوريا عند تقاطع الترام، مشوار مشي قصير من كفر عبده وقريب من سموحة — في النص لأغلب البلد. اترشّح لنا كمكان الناس بتشتغل فيه على اللابتوب. لسه مأكدناش سرعة الواي فاي ولا الفيش ولا رأي الكافيه في القعدات الطويلة وقت الزحمة، فامشي على نصايح أصول الكافيهات واطلب كل شوية.',
+    },
+    locations: [
+      {
+        label: { en: 'Roushdy', ar: 'رشدي' },
+        area: 'roushdy',
+        address: { en: 'Syria Street at the tram intersection, Roushdy, Alexandria', ar: 'شارع سوريا عند تقاطع الترام، رشدي، الإسكندرية' },
+        mapsQuery: 'Kato Specialty Coffee Syria Street Roushdy Alexandria',
+        note: { en: 'An ordering page gives the address as Syria St, near El Deeb Mall.', ar: 'صفحة طلبات بتكتب العنوان شارع سوريا جنب مول الديب.' },
+      },
+    ],
+    offers: [],
+    website: { url: 'https://www.instagram.com/kato.egy/', label: 'Instagram @kato.egy' },
+    verify: {
+      en: ['Opening hours — an unofficial ordering page lists Sat–Thu 8:00–1:00 and Fri 10:00–1:00', 'Wi-Fi quality and power sockets', 'Whether laptops are welcome at peak times'],
+      ar: ['المواعيد — صفحة طلبات غير رسمية بتقول السبت–الخميس ٨ الصبح–١ بالليل والجمعة ١٠ الصبح–١ بالليل', 'جودة الواي فاي والفيش', 'هل اللابتوب مرحّب بيه وقت الزحمة'],
+    },
+    lastChecked: '2026-12-06',
+    sources: [
+      { title: 'Kato Specialty Coffee — Instagram (@kato.egy)', url: 'https://www.instagram.com/kato.egy/' },
+      { title: 'Not Your Usual Order: Alexandria\'s New Coffee Spots to Try', url: 'https://scoopempire.com/not-your-usual-order-alexandrias-new-coffee-spots-to-try/' },
+      { title: 'KATO Specialty Coffee — ordering page', url: 'https://kato-coffee-omby.whacka.app/' },
     ],
   },
 ];
