@@ -20,11 +20,12 @@ Status as of 6 Dec 2026. The same checklist applies to both sites.
 - [x] Placeholders for Google / Bing verification tags and social profiles (`src/site.config.ts`)
 
 ## 🔴 Needs you (in order of impact)
-1. [ ] **Go live** — deploy to Cloudflare Pages and connect the domains (on hold). Nothing can rank until the sites are live. Use HTTPS and redirect `www` → the bare domain.
+1. [x] **Go live** — live on Cloudflare (Workers, auto-deploy on every push to `main`), HTTPS forced, both domains + `www` attached. Verified 6 Dec: Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and CCBot all get 200s, no challenges.
+   - [ ] Optional: Cloudflare **Rules → Redirect Rules → "Redirect from WWW to root"** template, so `www` 301-redirects (canonical tags already point to the bare domain).
 2. [ ] **Google Search Console** — add each domain (DNS TXT verification in Cloudflare), submit `sitemap-index.xml` and `sitemap-images.xml`. Check "Pages" and "Core Web Vitals" after 2–4 weeks.
 3. [ ] **Bing Webmaster Tools** — import from Search Console and submit the sitemaps (Bing's index also feeds Copilot and several AI search tools).
-4. [ ] **IndexNow / Crawler Hints** — turn on in Cloudflare (one switch) so new pages are announced to Bing and others immediately.
-5. [ ] **Cloudflare bot settings** — keep "Block AI bots" OFF if you want visibility in AI answers; check Bot Fight Mode isn't blocking search crawlers.
+4. [ ] **Crawler Hints** — Caching → Configuration → Crawler Hints → On (can't be set via API token).
+5. [x] **Cloudflare bot settings** — Block AI bots OFF, crawler protection OFF, Bot Fight Mode OFF, robots.txt not managed by Cloudflare (verified via API).
 6. [ ] **Google Analytics 4** — create a property per site and send me the measurement IDs; link GA4 to Search Console.
 7. [ ] **Email on each domain** (Cloudflare Email Routing is free) so `hello@…` addresses work — a trust signal for readers and Google.
 8. [ ] **Social profiles** (Instagram/Facebook for coworking; LinkedIn/Facebook for offices) — send me the URLs to add to the Organization schema.
