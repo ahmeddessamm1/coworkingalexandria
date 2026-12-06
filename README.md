@@ -21,4 +21,4 @@ Build command `npm run build`, output directory `dist`, Node 22.
 
 ## Editorial rules
 
-Every factual claim must link to a source in the guide's `sources` frontmatter. Prefer official sources, then established news outlets and law firms. When sources disagree, say so and give the range. Places are never listed without the owner's approval of this repository's maintainer.
+Every factual claim must link to a source in the guide's `sources` frontmatter. Prefer official sources, then established news outlets and law firms. When sources disagree, say so and give the range.
