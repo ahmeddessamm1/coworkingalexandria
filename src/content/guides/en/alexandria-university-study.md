@@ -46,7 +46,7 @@ This is the student heart of the city. The **Bibliotheca Alexandrina** on the se
 
 ## Studying near Raml Station and downtown
 
-A short tram ride from Shatby. Classic cafés are good for an hour or two of revision; for long days, look for a study or coworking space with quiet rooms. See [Raml Station & Downtown](/en/areas/raml-station/).
+A short ride from Shatby along the Corniche (the Raml tram is closed for rebuilding; replacement buses run on the Corniche). Classic cafés are good for an hour or two of revision; for long days, look for a study or coworking space with quiet rooms. See [Raml Station & Downtown](/en/areas/raml-station/).
 
 ## Group study
 

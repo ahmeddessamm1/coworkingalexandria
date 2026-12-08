@@ -5,7 +5,7 @@ lang: en
 urlSlug: how-to-choose-a-coworking-space-in-alexandria
 key: choose
 category: Coworking
-updated: 2026-12-06
+updated: 2026-12-08
 order: 1
 faq:
   - q: "How much does a coworking space cost in Alexandria?"
@@ -66,7 +66,7 @@ Is there a **phone booth or quiet room** for calls? Are meeting rooms bookable b
 
 ## 6. Location and getting there
 
-In Alexandria, the commute often matters more than the price. A space a short walk from the tram or a main road like the Corniche, Port Said Street or Abu Qir Street saves you time and taxi money every day. Our [neighborhood guide](/en/guides/best-areas-to-work-in-alexandria/) covers what each area is like.
+In Alexandria, the commute often matters more than the price. A space a short walk from a main road like the Corniche, Port Said Street or Abu Qir Street saves you time and taxi money every day, especially while the Raml tram is closed for rebuilding ([what changed](/en/guides/raml-tram-rebuild-alexandria/)). Our [neighborhood guide](/en/guides/best-areas-to-work-in-alexandria/) covers what each area is like.
 
 ## 7. Opening hours and access
 

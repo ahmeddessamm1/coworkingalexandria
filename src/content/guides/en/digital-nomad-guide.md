@@ -5,7 +5,7 @@ lang: en
 urlSlug: digital-nomad-guide-alexandria-egypt
 key: nomad
 category: Remote work
-updated: 2026-12-06
+updated: 2026-12-08
 order: 3
 faq:
   - q: "Does Egypt have a digital nomad visa?"
@@ -91,7 +91,7 @@ Egypt's currency is the **Egyptian pound (EGP)**. Cards are accepted in many caf
 
 ## Getting around
 
-- **Tram:** the historic tram runs along the city and is cheap, but slow.
+- **Tram:** the historic Raml tram has been closed for rebuilding since April 2026, with replacement buses on the Corniche and Abu Qir Street; the separate yellow city tram was not part of that closure ([details](/en/guides/raml-tram-rebuild-alexandria/)).
 - **Ride-hailing apps** are widely used and avoid haggling over taxi fares.
 - **Train to Cairo:** trains run from Sidi Gaber and Misr stations.
 

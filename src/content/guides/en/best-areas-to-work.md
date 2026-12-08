@@ -5,7 +5,7 @@ lang: en
 urlSlug: best-areas-to-work-in-alexandria
 key: neighborhoods
 category: Neighborhoods
-updated: 2026-12-06
+updated: 2026-12-08
 order: 2
 faq:
   - q: "What is the best area in Alexandria for remote work?"
@@ -29,7 +29,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Alexandria
 ---
 
-Alexandria stretches for kilometers along the Mediterranean, and most of daily life follows that long, thin shape: the **Corniche** on the sea side, **Abu Qir Street** and **Port Said Street** further inland, and the **tram** line running between them. Where you choose to work changes your commute, your budget and your day.
+Alexandria stretches for kilometers along the Mediterranean, and most of daily life follows that long, thin shape: the **Corniche** on the sea side, **Abu Qir Street** and **Port Said Street** further inland, and the **Raml tram** route running between them (closed for rebuilding since April 2026; see [what changed](/en/guides/raml-tram-rebuild-alexandria/)). Where you choose to work changes your commute, your budget and your day.
 
 Here is how the main areas compare for a work day, from west to east.
 
@@ -48,7 +48,7 @@ Here is how the main areas compare for a work day, from west to east.
 
 ## Raml Station and Downtown
 
-The old heart of the city. It is the end of the historic tram network and is full of long-established cafés and bookshops. It's lively and atmospheric, which can mean noise — great for a few hours of writing, less great for back-to-back calls. Transport from here to anywhere in the city is easy.
+The old heart of the city. It is the hub of the historic tram network and is full of long-established cafés and bookshops. It's lively and atmospheric, which can mean noise — great for a few hours of writing, less great for back-to-back calls. Transport from here to anywhere in the city is easy.
 
 ## Shatby and Camp Caesar
 

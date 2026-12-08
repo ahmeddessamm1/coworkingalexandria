@@ -5,7 +5,7 @@ lang: en
 urlSlug: meeting-rooms-and-event-spaces-in-alexandria
 key: meeting-rooms
 category: Coworking
-updated: 2026-12-06
+updated: 2026-12-08
 order: 15
 ---
 
@@ -34,7 +34,7 @@ You don't need an office to host a professional meeting. Coworking spaces and bu
 
 - **Smouha and Sporting** are central and easy to reach by car.
 - **Sidi Gaber** works well for guests arriving by train from Cairo.
-- **Downtown** suits people coming by tram and public transport.
+- **Downtown** suits people coming by public transport and microbus from across the city.
 
 See our [neighborhood guides](/en/areas/) for more detail.
 
