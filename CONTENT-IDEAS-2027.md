@@ -1,8 +1,32 @@
 # Content idea bank 2027 — coworkingalexandria.com & alexandriaoffices.com
 
-Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guides already live) and comes with the anchor numbers and sources found so far. Figures marked ⚠️ conflict between sources and must be re-verified when the article is written. Status: ideas only — nothing here is written yet.
+Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guides already live) and comes with the anchor numbers and sources found so far. Figures marked ⚠️ conflict between sources and must be re-verified when the article is written. Status: in progress — see Progress below.
 
 **How search demand was judged:** what ranks and gets discussed for each topic (news coverage, directories, operator pages, forums), plus Arabic phrasing used by listings (e.g. "ورك سبيس", "مكاتب ادارية", "تأسيس شركة"). No search-volume tool was available (Ahrefs connector failed to connect) — once Search Console has data, re-rank this list by real impressions.
+
+
+## Progress (updated 8 Dec 2026)
+
+**Live on coworkingalexandria.com**
+- ✅ H2 / #26 The Raml tram rebuild: timeline, replacement buses and the debate (EN + AR), plus a rewritten transport guide
+- ✅ #11 / H6 InstaPay fee calculator (/en/tools/instapay-fee-calculator/)
+- ✅ #9 Freelancer tax calculator, simplified regime (/en/tools/freelancer-tax-calculator/)
+- ✅ Part 4 #1 Alexandria in Numbers stats hub with CSV (/en/numbers/), including #2 coworking counts
+- ✅ #22 + #48 Open late and 24 hours (/en/places/open-late/), generated from verified place hours
+- ✅ #29 Working with Gulf clients: weekends, shared hours, Ramadan 2027
+- ✅ #39 / H8 Will AI take freelance jobs in Alexandria? (IDSC poll + ECES job-ad study)
+
+**Live on alexandriaoffices.com**
+- ✅ #11 / H9 Minimum wage 2027 employer guide, with both sides of the affordability debate
+- ✅ #5 Employer cost calculator 2027 (/en/tools/employer-cost-calculator/)
+- ✅ #21 Small business tax calculator, simplified regime (/en/tools/small-business-tax-calculator/)
+- ✅ #31 / H1 Old-rent offices and shops guide + calculator (Law 10/2022 vs Law 164/2025)
+- ✅ #20 + #56 Egypt business calendar 2027: holidays, Ramadan, summer time, compliance deadlines
+- ✅ Part 4 #1 Alexandria in Numbers for business with CSV (/en/numbers/), including #4 and #7 figures
+
+**Needs fieldwork or data collection before it can be written honestly:** coworking #1, #3, #4, #7, #8, #21, #31, #34, #35, #37, #45, #47, #49, #52–#56; offices #1, #19, #53. These need prices, measurements or surveys gathered first; we will not publish invented figures.
+
+**Next in line:** offices Labour Law 2025 explainers (#12–#15), Golden License (#8, #34), new public free zones (#49); coworking Baccalaureate study planning (#19, #20, H12), Abu Qir metro station guide (#25), summer beaches (#27).
 
 ---
 
