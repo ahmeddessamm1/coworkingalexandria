@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { STATS, STAT_GROUPS } from '../../data/stats';
+import { LANGS, SITE, type Lang } from '../../site.config';
+import { t } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const ar = lang === 'ar';
+const s = t(lang);
+const updated = '2026-12-08';
+const csv = '/data/alexandria-in-numbers.csv';
+const c = ar
+  ? { title: 'إسكندرية بالأرقام: الشغل والفريلانس والمعيشة 2026', desc: 'أرقام بمصادرها عن الشغل في إسكندرية: أماكن الكووركينج، الفريلانسرز، الضرايب، إنستاباي، الإيجارات، المواصلات والطلبة. كل رقم بتاريخه ومصدره.', h1: 'إسكندرية بالأرقام', lead: 'كل رقم هنا بتاريخه ومصدره، عشان تقدر تستشهد بيه. الأرقام بتتحدّث أول ما المصادر تنشر أرقام أحدث.', asOf: 'التاريخ', source: 'المصدر', cite: 'استخدم الأرقام دي', citeText: 'الأرقام متاحة برخصة CC BY 4.0. لو استخدمتها، اذكر "كووركينج إسكندرية" والمصدر الأصلي اللي جنب كل رقم.', download: 'نزّل الأرقام CSV', figN: 'رقم بمصدره', figG: 'مواضيع' }
+  : { title: 'Alexandria in Numbers: Work, Freelancing and Living (2026)', desc: 'Sourced figures on working in Alexandria: coworking spaces, freelancers, tax, InstaPay, rents, transport and students. Every number with its date and source.', h1: 'Alexandria in numbers', lead: 'Every figure here comes with its date and source, so you can cite it. We update them as sources publish newer numbers.', asOf: 'As of', source: 'Source', cite: 'Using these numbers', citeText: 'The figures are available under CC BY 4.0. If you use them, credit “Coworking Alexandria” and the original source shown next to each number.', download: 'Download the figures as CSV', figN: 'sourced figures', figG: 'topics' };
+const AR_WORDS: [RegExp, string][] = [[/January/g, 'يناير'], [/February/g, 'فبراير'], [/March/g, 'مارس'], [/April/g, 'أبريل'], [/May/g, 'مايو'], [/June/g, 'يونيو'], [/July/g, 'يوليو'], [/August/g, 'أغسطس'], [/September/g, 'سبتمبر'], [/October/g, 'أكتوبر'], [/November/g, 'نوفمبر'], [/December/g, 'ديسمبر'], [/Closed since/g, 'واقف من'], [/Since/g, 'من'], [/From/g, 'من'], [/Announced/g, 'اتعلن في'], [/school year/g, 'السنة الدراسية'], [/exams/g, 'امتحانات'], [/Q3/g, 'الربع التالت'], [/–/g, ' لـ']];
+const when = (x: string) => (ar ? AR_WORDS.reduce((a, [re, w]) => a.replace(re, w), x) : x);
+const groups = (Object.keys(STAT_GROUPS) as (keyof typeof STAT_GROUPS)[]).map((g) => ({ id: g, title: STAT_GROUPS[g][lang], items: STATS.filter((x) => x.group === g) })).filter((g) => g.items.length);
+const url = `${SITE.url}/${lang}/numbers/`;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Dataset', name: c.h1, description: c.desc, url, inLanguage: lang, dateModified: updated,
+  license: 'https://creativecommons.org/licenses/by/4.0/', creator: { '@type': 'Organization', name: s.siteName, url: SITE.url },
+  distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE.url}${csv}` },
+  variableMeasured: STATS.map((x) => ({ '@type': 'PropertyValue', name: x.en.label, value: x.value, description: `${x.asOf}. Source: ${x.source.publisher}` })),
+  isBasedOn: [...new Set(STATS.map((x) => x.source.url))],
+};
+---
+<Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/numbers/', ar: '/ar/numbers/' }} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container hero-top" style="padding-block:0;">
+      <div>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+        <ul class="pill-links" style="margin-top:1.5rem;">
+          {groups.map((g) => <li><a href={`#${g.id}`} style="color:#fff; border-color:rgb(255 255 255 / .4);">{g.title}</a></li>)}
+        </ul>
+      </div>
+      <dl class="figures">
+        <div><dt>{c.figN}</dt><dd>{STATS.length}</dd></div>
+        <div><dt>{c.figG}</dt><dd>{groups.length}</dd></div>
+      </dl>
+    </div>
+  </section>
+  {groups.map((g, i) => (
+    <section class:list={['section', { 'section-tight': i > 0 }]} aria-labelledby={g.id}>
+      <div class="container">
+        <h2 id={g.id} style="margin-bottom:1rem;">{g.title}</h2>
+        <ul class="stats">
+          {g.items.map((x) => (
+            <li class="stat" id={x.id}>
+              <span class="v" dir="auto">{ar ? (x.ar.value ?? x.value) : x.value}</span>
+              <div>
+                <p class="l">{x[lang].label}</p>
+                {x[lang].note && <p class="m">{x[lang].note}</p>}
+                <p class="m">{c.asOf}: {when(x.asOf)}. {c.source}: <a href={x.source.url} rel="noopener" target="_blank">{x.source.title}</a>, {x.source.publisher}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <section class="section section-tight">
+    <div class="container">
+      <div class="notice" style="max-width:var(--prose);">
+        <h2 style="font-size:1.1875rem; margin-bottom:.4rem;">{c.cite}</h2>
+        <p>{c.citeText} <a href={csv} download>{c.download}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -4,6 +4,8 @@ import { getGuides, guideUrl } from '../lib/guides';
 import { AREAS } from '../data/areas';
 import { PLACES } from '../data/places';
 import { SITE } from '../site.config';
+import { TOOLS } from '../data/tools';
+import { STATS } from '../data/stats';
 
 export const GET: APIRoute = async () => {
   const en = await getGuides('en');
@@ -24,6 +26,13 @@ export const GET: APIRoute = async () => {
     '',
     '## Neighborhoods',
     ...AREAS.map((a) => `- [${a.en.name}](${u(`/en/areas/${a.slug}/`)}): ${a.en.summary}`),
+    '',
+    '## Alexandria in numbers (sourced figures)',
+    `- [All figures with dates and sources](${u('/en/numbers/')}) · [CSV](${u('/data/alexandria-in-numbers.csv')})`,
+    ...STATS.map((x) => `- ${x.en.label}: ${x.value} (${x.asOf}; source: ${x.source.publisher}) ${u(`/en/numbers/#${x.id}`)}`),
+    '',
+    '## Calculators',
+    ...TOOLS.map((x) => `- [${x.en.name}](${u(`/en/tools/${x.slug}/`)}): ${x.en.desc}`),
     '',
     '## Reference',
     `- [Glossary (English–Arabic)](${u('/en/glossary/')}): coworking and remote-work terms`,

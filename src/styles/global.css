@@ -351,3 +351,12 @@ h3 { font-size: 1.1875rem; line-height: 1.35; font-weight: 600; }
 .calc-out .flag { display: inline-block; margin-top: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--sun); color: var(--on-sun); font-size: 0.875rem; font-weight: 600; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tool-list { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+
+/* Stats hub */
+.stats { list-style: none; margin: 0; padding: 0; }
+.stat { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0.4rem 2rem; padding: 1.2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.stat:target { background: color-mix(in srgb, var(--sun) 18%, transparent); }
+.stat .v { font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.125rem); font-weight: 700; line-height: 1.15; color: var(--link); font-variant-numeric: tabular-nums; }
+.stat .l { margin: 0; font-size: 1.0625rem; }
+.stat .m { margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .stat { grid-template-columns: minmax(0, 1fr); } }
