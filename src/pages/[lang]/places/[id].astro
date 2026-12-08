@@ -15,8 +15,8 @@ const { place } = Astro.props as { place: Place };
 const s = t(lang);
 const ar = lang === 'ar';
 const L = ar
-  ? { type: 'النوع', coworking: 'مكان كووركينج', cafe: 'كافيه', study: 'مكان مذاكرة', where: 'العنوان', offers: 'بيقدّم', website: 'الموقع / الصفحة', checked: 'آخر مراجعة', about: 'عن المكان', locations: 'الفروع والعناوين', map: 'افتح في خرايط جوجل', verify: 'قبل ما تروح: اتأكد من', verifyNote: 'المعلومات دي مش مؤكدة لسه من مصادر نعتمد عليها.', area: 'عن المنطقة', more: 'أماكن تانية', wrong: 'فيه معلومة غلط أو قديمة؟', tell: 'قولنا', sourcesNote: 'المعلومات متراجعة على المصادر دي. الأسعار والمواعيد بتتغير — اتأكد مع المكان قبل ما تروح.', independent: 'الصفحة دي مستقلة ومش مدفوعة من المكان.' }
-  : { type: 'Type', coworking: 'Coworking space', cafe: 'Café', study: 'Study spot', where: 'Address', offers: 'Offers', website: 'Website / page', checked: 'Last checked', about: 'About', locations: 'Locations', map: 'Open in Google Maps', verify: 'Before you go, confirm', verifyNote: 'We could not yet confirm these details from sources we trust.', area: 'About the area', more: 'Other places', wrong: 'Spotted something wrong or out of date?', tell: 'Tell us', sourcesNote: 'Details checked against these sources. Prices and hours change — confirm with the space before you go.', independent: 'This page is independent and not paid for by the space.' };
+  ? { type: 'النوع', coworking: 'مكان كووركينج', cafe: 'كافيه', study: 'مكان مذاكرة', where: 'العنوان', offers: 'بيقدّم', website: 'الموقع / الصفحة', checked: 'آخر مراجعة', about: 'عن المكان', locations: 'الفروع والعناوين', map: 'افتح في خرايط جوجل', verify: 'قبل ما تروح: اتأكد من', verifyNote: 'المعلومات دي مش مؤكدة لسه من مصادر نعتمد عليها.', area: 'عن المنطقة', more: 'أماكن تانية', wrong: 'فيه معلومة غلط أو قديمة؟', tell: 'قولنا', sourcesNote: 'المعلومات متراجعة على المصادر دي. الأسعار والمواعيد بتتغير — اتأكد مع المكان قبل ما تروح.', independent: 'الصفحة دي مستقلة ومش مدفوعة من المكان.', affiliated: 'إفصاح: المكان ده تابع للفريق اللي بيدير كووركينج إسكندرية. بنطبّق عليه نفس قواعد المراجعة اللي على كل الأماكن.', aboutLink: 'اعرف أكتر' }
+  : { type: 'Type', coworking: 'Coworking space', cafe: 'Café', study: 'Study spot', where: 'Address', offers: 'Offers', website: 'Website / page', checked: 'Last checked', about: 'About', locations: 'Locations', map: 'Open in Google Maps', verify: 'Before you go, confirm', verifyNote: 'We could not yet confirm these details from sources we trust.', area: 'About the area', more: 'Other places', wrong: 'Spotted something wrong or out of date?', tell: 'Tell us', sourcesNote: 'Details checked against these sources. Prices and hours change — confirm with the space before you go.', independent: 'This page is independent and not paid for by the space.', affiliated: 'Disclosure: this space is run by the same team as Coworking Alexandria. It is held to the same fact-checking rules as every other listing.', aboutLink: 'Learn more' };
 const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const areaOf = (slug: string | null) => (slug ? AREAS.find((a) => a.slug === slug) : undefined);
 const firstArea = areaOf(place.locations.find((l) => l.area)?.area ?? null);
@@ -48,6 +48,7 @@ const jsonLd = [
     </nav>
     <h1>{place.name[lang]}</h1>
     <p class="article-desc">{place.summary[lang]}</p>
+    {place.affiliated && <div class="notice" role="note" style="max-width:var(--prose); margin-bottom:1rem;"><p><strong>{L.affiliated}</strong> <a href={`/${lang}/about/#disclosure`}>{L.aboutLink}</a></p></div>}
     <div class="prose">
       <table class="facts">
         <tbody>
@@ -56,14 +57,14 @@ const jsonLd = [
             ? <a href="#locations">{ar ? `${place.locations.length} فروع — شوف القايمة تحت` : `${place.locations.length} branches — see the list below`}</a>
             : place.locations.map((l) => <div>{l.address[lang]}</div>)}</td></tr>
           {place.offers.length > 0 && <tr><th scope="row">{L.offers}</th><td><div class="chips" style="margin:0;">{place.offers.map((o) => <span class="chip">{OFFER_LABELS[o][lang]}</span>)}</div></td></tr>}
-          {place.website && <tr><th scope="row">{L.website}</th><td><a href={place.website.url} rel="noopener nofollow" target="_blank">{place.website.label}</a></td></tr>}
+          {place.website && <tr><th scope="row">{L.website}</th><td><a href={place.website.url} rel={place.affiliated ? 'noopener' : 'noopener nofollow'} target="_blank">{place.website.label}</a></td></tr>}
           <tr><th scope="row">{L.checked}</th><td><time datetime={place.lastChecked}>{formatDate(new Date(place.lastChecked), lang)}</time></td></tr>
         </tbody>
       </table>
 
       <h2>{L.about}</h2>
       <p>{place.about[lang]}</p>
-      <p style="color:var(--ink-soft); font-size:.9rem;">{L.independent}</p>
+      {!place.affiliated && <p style="color:var(--ink-soft); font-size:.9rem;">{L.independent}</p>}
 
       <h2 id="locations">{L.locations}</h2>
       {place.locations.map((l) => {

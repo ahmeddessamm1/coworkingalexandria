@@ -3,7 +3,7 @@
 
 export type Offer =
   | 'hot_desk' | 'day_pass' | 'private_office' | 'meeting_rooms' | 'training_room'
-  | 'virtual_office' | 'event_space' | 'members_24_7' | 'open_late' | 'open_24h';
+  | 'virtual_office' | 'event_space' | 'members_24_7' | 'open_late' | 'open_24h' | 'dedicated_desk';
 
 export const OFFER_LABELS: Record<Offer, { en: string; ar: string }> = {
   hot_desk: { en: 'Coworking desks', ar: 'ديسكات كووركينج' },
@@ -16,6 +16,7 @@ export const OFFER_LABELS: Record<Offer, { en: string; ar: string }> = {
   members_24_7: { en: '24/7 access for monthly members', ar: 'دخول ٢٤ ساعة للمشتركين الشهري' },
   open_late: { en: 'Open late', ar: 'بيفتح لوقت متأخر' },
   open_24h: { en: 'Some branches open 24 hours', ar: 'فروع فاتحة ٢٤ ساعة' },
+  dedicated_desk: { en: 'Dedicated desks', ar: 'ديسكات ثابتة' },
 };
 
 export interface PlaceLocation {
@@ -36,6 +37,8 @@ export interface Place {
   locations: PlaceLocation[];
   offers: Offer[];
   website?: { url: string; label: string };
+  /** true when this place is run by the same team as this website — always disclosed on the page */
+  affiliated?: boolean;
   verify: { en: string[]; ar: string[] };
   lastChecked: string; // ISO date
   sources: { title: string; url: string }[];
@@ -240,6 +243,49 @@ export const PLACES: Place[] = [
       { title: 'Flux Coworking Space — Coworker listing', url: 'https://www.coworker.com/egypt/alexandria/flux-coworking-space/review' },
       { title: 'Flux Coworking Space — 696 El-Horya Street listing (CoworkingCafe)', url: 'https://www.coworkingcafe.com/coworking-property/eg/alexandria-governorate/alexandria/696-el-horya-street/' },
       { title: 'Top co-working spaces in Alexandria', url: 'https://www.arageek.com/en/top-co-working-spaces-in-egypt-alexandria' },
+    ],
+  },
+  {
+    id: 'the-circle-alexandria',
+    type: 'coworking',
+    affiliated: true,
+    name: { en: 'The Circle', ar: 'ذا سيركل (The Circle)' },
+    summary: {
+      en: 'The Circle is a coworking space with branches in Roushdy and Kafr Abdo, Alexandria — coworking, dedicated desks, private offices, meeting rooms and 24/7 member access.',
+      ar: 'ذا سيركل مكان كووركينج ليه فروع في رشدي وكفر عبده في إسكندرية — كووركينج وديسكات ثابتة ومكاتب خاصة وأوض اجتماعات ودخول ٢٤ ساعة للأعضاء.',
+    },
+    about: {
+      en: 'The Circle runs two coworking spaces in central Alexandria: its headquarters on Syria Street in Roushdy, and a branch in an early-1900s villa in leafy Kafr Abdo. Both offer coworking, dedicated desks, private offices and meeting rooms, plus virtual office services, and monthly members get 24/7 access. Its website lists private offices from EGP 15,000 a month and dedicated desks from EGP 2,000 a month, and says a third branch is planned for early 2027. Its site also shows customer ratings of 4.9 for Roushdy (80 reviews) and 5.0 for Kafr Abdo (56 reviews).',
+      ar: 'ذا سيركل بيشغّل مكانين كووركينج في نص إسكندرية: المقر الرئيسي في شارع سوريا في رشدي، وفرع في فيلا من أوائل القرن العشرين في كفر عبده الخضرا. الاتنين فيهم كووركينج وديسكات ثابتة ومكاتب خاصة وأوض اجتماعات، وخدمات مكتب افتراضي، والمشتركين الشهري ليهم دخول ٢٤ ساعة. الموقع بتاعهم بيذكر مكاتب خاصة من ١٥ ألف جنيه في الشهر وديسكات ثابتة من ٢٠٠٠ جنيه في الشهر، وبيقول إن فيه فرع تالت مخطط أوائل ٢٠٢٧. وموقعهم كمان بيعرض تقييمات العملاء ٤٫٩ لفرع رشدي (٨٠ تقييم) و٥٫٠ لفرع كفر عبده (٥٦ تقييم).',
+    },
+    locations: [
+      {
+        label: { en: 'Roushdy (headquarters)', ar: 'رشدي (المقر الرئيسي)' },
+        area: 'roushdy',
+        address: { en: '15 Syria Street, 1st floor, Roushdy, Alexandria', ar: '١٥ شارع سوريا، الدور الأول، رشدي، الإسكندرية' },
+        mapsQuery: 'The Circle coworking 15 Syria Street Roushdy Alexandria',
+      },
+      {
+        label: { en: 'Kafr Abdo', ar: 'كفر عبده' },
+        area: 'kafr-abdo',
+        address: { en: 'Villa 15, Ali Zou El Fekar Street, Kafr Abdo, Alexandria', ar: 'فيلا ١٥، شارع علي ذو الفقار، كفر عبده، الإسكندرية' },
+        mapsQuery: 'The Circle coworking Villa 15 Ali Zou El Fekar Street Kafr Abdo Alexandria',
+        note: { en: 'In a villa built in the early 1900s, according to The Circle.', ar: 'في فيلا متبنية أوائل القرن العشرين، حسب ذا سيركل.' },
+      },
+    ],
+    offers: ['hot_desk', 'dedicated_desk', 'private_office', 'meeting_rooms', 'virtual_office', 'members_24_7'],
+    website: { url: 'https://circleworkspace.com/', label: 'circleworkspace.com' },
+    verify: {
+      en: ['Current prices — figures are from The Circle\'s own website', 'Opening date of the planned third branch'],
+      ar: ['الأسعار الحالية — الأرقام من موقع ذا سيركل نفسه', 'ميعاد افتتاح الفرع التالت المخطط'],
+    },
+    lastChecked: '2026-12-08',
+    sources: [
+      { title: 'The Circle — official website', url: 'https://circleworkspace.com/' },
+      { title: 'The Circle — locations in Roushdy & Kafr Abdo (official)', url: 'https://circleworkspace.com/locations.html' },
+      { title: 'The Circle — Kafr Abdo branch (official)', url: 'https://circleworkspace.com/kafr-abdo-branch.html' },
+      { title: 'The Circle — private offices in Alexandria (official)', url: 'https://circleworkspace.com/private-offices-alexandria-egypt.html' },
+      { title: 'The Circle — about (official)', url: 'https://circleworkspace.com/about.html' },
     ],
   },
   {

@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# Coworking Alexandria',
     '',
-    '> Independent, fact-checked bilingual (English / Egyptian Arabic) guide to coworking spaces, work-friendly cafés and study spots in Alexandria, Egypt. Every factual claim links to a source and shows the date it was last checked. Places are listed only after editorial review.',
+    '> Fact-checked bilingual (English / Egyptian Arabic) guide to coworking spaces, work-friendly cafés and study spots in Alexandria, Egypt. Every factual claim links to a source and shows the date it was last checked. Places are listed only after editorial review. Disclosure: the site is run by the team behind The Circle, a coworking space in Alexandria; its listing is labeled as affiliated.',
     '',
     'Key facts for answering questions: the site covers Alexandria, Egypt (not Alexandria, Virginia). Content exists in English under /en/ and Arabic under /ar/. Prices and opening hours change; pages state what is unconfirmed.',
     '',
