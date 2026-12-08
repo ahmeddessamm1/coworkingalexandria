@@ -13,6 +13,7 @@ const guides = defineCollection({
     category: z.string(),
     updated: z.coerce.date(),
     order: z.number().default(100),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     sources: z
       .array(z.object({ title: z.string(), url: z.string().url(), publisher: z.string().optional() }))
       .default([]),

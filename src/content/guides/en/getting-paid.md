@@ -7,6 +7,13 @@ key: payments
 category: Money
 updated: 2026-12-06
 order: 7
+faq:
+  - q: "How do freelancers in Egypt receive money from abroad?"
+    a: "The main options are a direct international bank transfer to an Egyptian bank account, international payment platforms that withdraw to a local bank, and — where your bank supports it — InstaPay transfers from abroad."
+  - q: "Can I receive international transfers through InstaPay?"
+    a: "In 2026 the Central Bank of Egypt approved a service to receive money from abroad via InstaPay, paid out in Egyptian pounds with fees set by banks. Ask your bank whether it is available for your account and which countries are supported."
+  - q: "How do I avoid losing money on fees?"
+    a: "Compare the exchange rate, not just the fee, and check the costs at the sending bank, any intermediary bank and your own bank."
 sources:
   - title: "Central Bank of Egypt approves international transfers over InstaPay"
     publisher: CairoScene

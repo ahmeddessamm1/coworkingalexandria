@@ -7,6 +7,15 @@ key: choose
 category: Coworking
 updated: 2026-12-06
 order: 1
+faq:
+  - q: "How much does a coworking space cost in Alexandria?"
+    a: "It depends on the space and the plan: day passes, monthly hot desks, dedicated desks and private offices are priced very differently. Compare the total monthly cost — drinks, meeting-room hours, printing and lockers — not just the desk price, and confirm current prices with each space."
+  - q: "What should I check before joining a coworking space?"
+    a: "Test the internet yourself on a video call, ask about a backup internet line and whether a generator or UPS keeps the router running in a power cut, and check the chair, nearby sockets, phone booths and opening hours."
+  - q: "Can I try a coworking space before paying for a month?"
+    a: "Yes. Almost every space offers a day pass or a few paid hours. Go on a normal weekday at the time you would usually work."
+  - q: "Which areas of Alexandria have the most coworking spaces?"
+    a: "Smouha has the largest cluster of modern coworking spaces and offices, followed by Port Said Street in Sporting and Sidi Gaber, downtown, and Roushdy and Kafr Abdo."
 sources:
   - title: "Hedging against power cuts"
     publisher: Ahram Online

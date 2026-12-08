@@ -25,6 +25,7 @@ const og = photoKey ? await getImage({ src: PHOTOS[photoKey].file, width: 1200, 
 const toc = headings.filter((h) => h.depth === 2);
 const related = (await getGuides(lang)).filter((g) => g.data.key !== guide.data.key).slice(0, 3);
 
+const faqTitle = lang === 'ar' ? 'أسئلة شائعة' : 'Frequently asked questions';
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -38,6 +39,12 @@ const jsonLd = [
     citation: guide.data.sources.map((x) => x.url),
     ...(og ? { image: new URL(og.src, SITE.url).href } : {}),
   },
+  ...(guide.data.faq.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: guide.data.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }] : []),
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -69,6 +76,17 @@ const jsonLd = [
       <div class="prose">
         <Content />
       </div>
+      {guide.data.faq.length > 0 && (
+        <section class="faq prose" aria-labelledby="faq-h">
+          <h2 id="faq-h">{faqTitle}</h2>
+          {guide.data.faq.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </section>
+      )}
       {guide.data.sources.length > 0 && (
         <section class="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">{s.sources}</h2>

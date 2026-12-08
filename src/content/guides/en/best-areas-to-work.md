@@ -7,6 +7,13 @@ key: neighborhoods
 category: Neighborhoods
 updated: 2026-12-06
 order: 2
+faq:
+  - q: "What is the best area in Alexandria for remote work?"
+    a: "For professional coworking with phone booths and reliable internet, Smouha. For calm café work, Kafr Abdo. For students, Shatby near the universities and the Bibliotheca Alexandrina. For frequent trips to Cairo, Sidi Gaber."
+  - q: "Where can I work with a sea view in Alexandria?"
+    a: "Seafront cafés in Stanley, Roushdy and Gleem have the best views. They can be noisy with Corniche traffic and Wi-Fi varies, so test it first and go on weekday mornings."
+  - q: "Which area is quietest for focused work?"
+    a: "Kafr Abdo, a leafy residential area just inland from Roushdy, is one of the calmest central neighborhoods for long work sessions."
 sources:
   - title: "Bibliotheca Alexandrina — official website"
     publisher: Bibliotheca Alexandrina

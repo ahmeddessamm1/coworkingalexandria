@@ -7,6 +7,15 @@ key: nomad
 category: Remote work
 updated: 2026-12-06
 order: 3
+faq:
+  - q: "Does Egypt have a digital nomad visa?"
+    a: "We found no dedicated digital nomad visa in official sources. Most remote workers arrive on a tourist visa; each stay on an e-Visa is limited to 30 days. For long stays, ask an Egyptian embassy or an immigration lawyer about residency."
+  - q: "How much is the Egypt e-Visa?"
+    a: "Reports say the single-entry e-Visa rose to US$30 and the multiple-entry e-Visa to US$65 in April 2026. Always check the current fee on the official portal, visa2egypt.gov.eg."
+  - q: "Is the internet in Alexandria good enough for remote work?"
+    a: "Egypt's fixed broadband has the fastest speeds in Africa according to Ookla, but what you get depends on the building and how many people share the line. Test it yourself and keep mobile data as a backup."
+  - q: "What about power cuts?"
+    a: "Power cuts have happened in recent summers. Work from a space with a generator or UPS that keeps the router running, and keep your devices and a power bank charged."
 sources:
   - title: "Egypt e-Visa portal (official)"
     publisher: Government of Egypt

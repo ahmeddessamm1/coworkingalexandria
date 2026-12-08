@@ -7,6 +7,13 @@ key: tax
 category: Money
 updated: 2026-12-06
 order: 6
+faq:
+  - q: "Do freelancers in Egypt have to pay tax?"
+    a: "Yes. Income from freelancing is taxable, and you register with the Egyptian Tax Authority to get a tax card. Many freelancers may be eligible for the simplified regime introduced in 2025 — confirm with an accountant."
+  - q: "What is Egypt's simplified tax regime?"
+    a: "Under Law No. 6 of 2025, enterprises with annual turnover up to EGP 20 million can pay income tax as a small percentage of turnover — reported to range from 0.4% to 1.5% — with simpler filing and a reported multi-year exemption from tax audits."
+  - q: "Do I need to register for VAT as a freelancer?"
+    a: "It depends on your activity and turnover. Ask an accountant before you issue your first invoice."
 sources:
   - title: "Egypt introduces tax incentives and benefits for small enterprises"
     publisher: EY
