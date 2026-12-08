@@ -1,7 +1,5 @@
 ---
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/600.css';
-import '@fontsource/ibm-plex-sans-arabic/700.css';
+import { FONT_CSS, preloadFonts } from '../styles/fonts';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { SITE, type Lang } from '../site.config';
@@ -45,6 +43,8 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    {preloadFonts(lang).map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <style is:inline set:html={FONT_CSS}></style>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}

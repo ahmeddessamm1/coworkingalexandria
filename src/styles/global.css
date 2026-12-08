@@ -9,6 +9,7 @@
   --brand-ink: #ffffff;
   --brand-soft: #e3f1f0;
   --accent: #e2724a;
+  --accent-ink: #a33f18;
   --accent-soft: #fbe9e1;
   --radius: 16px;
   --radius-sm: 10px;
@@ -119,7 +120,7 @@ h3 { font-size: 1.2rem; font-weight: 600; margin: 1.6em 0 0.4em; }
 .card { position: relative; }
 .card p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
 .card .meta { margin-top: auto; padding-top: 0.6rem; font-size: 0.85rem; color: var(--ink-soft); display: flex; gap: 0.75rem; }
-.tag { display: inline-block; align-self: flex-start; font-size: 0.78rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 0.2rem 0.6rem; border-radius: 999px; }
+.tag { display: inline-block; align-self: flex-start; font-size: 0.78rem; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); padding: 0.2rem 0.6rem; border-radius: 999px; }
 
 .feature-band { background: var(--surface); border-block: 1px solid var(--line); }
 .features { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
