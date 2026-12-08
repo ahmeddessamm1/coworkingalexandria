@@ -15,6 +15,7 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 - ✅ #22 + #48 Open late and 24 hours (/en/places/open-late/), generated from verified place hours
 - ✅ #29 Working with Gulf clients: weekends, shared hours, Ramadan 2027
 - ✅ #39 / H8 Will AI take freelance jobs in Alexandria? (IDSC poll + ECES job-ad study)
+- ✅ #19 / #20 / H12 Egyptian Baccalaureate 2027: exam windows and where to study
 
 **Live on alexandriaoffices.com**
 - ✅ #11 / H9 Minimum wage 2027 employer guide, with both sides of the affordability debate
@@ -23,10 +24,15 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 - ✅ #31 / H1 Old-rent offices and shops guide + calculator (Law 10/2022 vs Law 164/2025)
 - ✅ #20 + #56 Egypt business calendar 2027: holidays, Ramadan, summer time, compliance deadlines
 - ✅ Part 4 #1 Alexandria in Numbers for business with CSV (/en/numbers/), including #4 and #7 figures
+- ✅ #12–#15 Labour Law 14 of 2025 for employers: contracts, dismissal, leave, remote work, labour courts
+- ✅ #8 / #34 The Golden License: who qualifies, timing, issued counts
+- ✅ #49 New public free zones: status added to the Alexandria free zone guide (none confirmed open as of Dec 2026)
 
 **Needs fieldwork or data collection before it can be written honestly:** coworking #1, #3, #4, #7, #8, #21, #31, #34, #35, #37, #45, #47, #49, #52–#56; offices #1, #19, #53. These need prices, measurements or surveys gathered first; we will not publish invented figures.
 
-**Next in line:** offices Labour Law 2025 explainers (#12–#15), Golden License (#8, #34), new public free zones (#49); coworking Baccalaureate study planning (#19, #20, H12), Abu Qir metro station guide (#25), summer beaches (#27).
+**Parked until official data exists:** coworking #25 and offices #42 (Abu Qir metro station guides): the full 20-station list is not published in a form we can verify.
+
+**Next in line:** offices exporters' register (#47), customs clearance at Alexandria Port (#46), data protection for small businesses (#29), VAT thresholds once the 2025 resolution is confirmed (#22); coworking summer beaches (#27), cost of a remote-work month (#5) once prices are collected.
 
 ---
 
