@@ -1,0 +1,150 @@
+---
+// Places to work late at night, generated from the places data: only hours that a listed source publishes.
+import Base from '../../../layouts/Base.astro';
+import { PLACES } from '../../../data/places';
+import { AREAS } from '../../../data/areas';
+import { formatDate } from '../../../lib/guides';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const ar = lang === 'ar';
+const s = t(lang);
+const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const areaName = (slug: string | null) => (slug ? AREAS.find((a) => a.slug === slug)?.[lang].name : undefined);
+
+type Row = { place: (typeof PLACES)[number]; loc: (typeof PLACES)[number]['locations'][number] };
+const rows: Row[] = PLACES.flatMap((place) => place.locations.map((loc) => ({ place, loc })));
+const closesAt = (h?: string) => h?.match(/[–-]\s*(\d{2}):(\d{2})/);
+const allDay = rows.filter((r) => /24 hours/i.test(r.loc.hours?.en ?? ''));
+const pastMidnight = rows.filter((r) => { const m = closesAt(r.loc.hours?.en); return m ? Number(m[1]) <= 4 : false; });
+const members = PLACES.filter((p) => p.offers.includes('members_24_7'));
+const lateNoHours = PLACES.filter((p) => p.offers.includes('open_late') && !p.locations.some((l) => l.hours));
+const included = [...new Set([...allDay, ...pastMidnight].map((r) => r.place).concat(members, lateNoHours))];
+const sources = included.flatMap((p) => p.sources.map((x) => ({ ...x, place: p.name[lang] })));
+const checked = included.map((p) => p.lastChecked).sort().at(-1) ?? '2026-12-08';
+
+const c = ar
+  ? {
+      title: 'أماكن مفتوحة بالليل و24 ساعة للشغل والمذاكرة في إسكندرية',
+      desc: 'كافيهات وأماكن كووركينج في إسكندرية مفتوحة 24 ساعة أو لبعد نص الليل، بالمواعيد زي ما المصادر نشرتها، ومعاها أماكن بتفتح 24 ساعة للمشتركين الشهري.',
+      h1: 'أماكن مفتوحة بالليل في إسكندرية',
+      lead: 'لو بتذاكر أو بتشتغل بالليل: الأماكن اللي في دليلنا وفيها مواعيد منشورة 24 ساعة أو لبعد نص الليل. بنضيف أماكن تانية بس لما مواعيدها تبقى ليها مصدر.',
+      fAll: 'فروع 24 ساعة', fLate: 'لبعد نص الليل', fMembers: 'أماكن 24 ساعة للمشتركين',
+      allTitle: 'مفتوح 24 ساعة', lateTitle: 'مفتوح لبعد نص الليل', membersTitle: '24 ساعة للمشتركين الشهري', membersText: 'المساحات دي بتدي المشتركين الشهري دخول 24 ساعة طول الأسبوع. الزوار بيوم واحد بيدخلوا في المواعيد العادية بس.', lateNoTitle: 'بيفتح لوقت متأخر (المواعيد مش منشورة)',
+      hours: 'المواعيد', map: 'افتح في خرايط جوجل', page: 'صفحة المكان', disclosure: 'إفصاح: ليه علاقة بصاحب الموقع',
+      tipsTitle: 'نصايح للشغل بالليل', tips: ['اتأكد من المواعيد قبل ما تنزل: المواعيد بتتغير، خصوصاً في رمضان والإجازات.', 'بعد نص الليل، التطبيقات أأمن وأسهل من إنك تدوّر على تاكسي في الشارع، وشارك رحلتك مع حد.', 'في موسم الامتحانات الكراسي بتتملي بدري حتى بالليل. شوف [دليل المذاكرة في الامتحانات](/ar/guides/where-to-study-in-alexandria-exam-season/).', 'لو محتاج تشتغل بالليل بانتظام، اشتراك شهري في مكان بيدي دخول 24 ساعة غالباً أريح وأهدى من كافيه.'],
+      faqTitle: 'أسئلة شائعة',
+      faq: [
+        { q: 'فيه كافيه مفتوح 24 ساعة في إسكندرية؟', a: 'أيوه. صفحات فروع ستاربكس الرسمية كاتبة إن فرع سان ستيفانو مول وفرع Immortals (مجمع الجراج اللي على البحر) مفتوحين 24 ساعة. اتأكد قبل ما تروح لأن المواعيد بتتغير.' },
+        { q: 'أذاكر فين بعد نص الليل في إسكندرية؟', a: 'الفرعين المفتوحين 24 ساعة، أو فروع مفتوحة لحد 12 أو 1 بالليل زي ستاربكس جرين بلازا مول (لحد 1) وسيتي سنتر إسكندرية (لحد 12). ولو بتذاكر بالليل كتير، أماكن الكووركينج اللي بتدي المشتركين دخول 24 ساعة اختيار أهدى.' },
+        { q: 'فيه ورك سبيس 24 ساعة في إسكندرية؟', a: 'فيه أماكن بتدي المشتركين الشهري دخول 24 ساعة طول الأسبوع، زي إسبيسز في شارع بورسعيد وذا سيركل في رشدي وكفر عبده. الدخول ده للمشتركين الشهري مش للزوار.' },
+      ],
+      sourcesTitle: 'المصادر', sourcesNote: 'المواعيد من صفحات الأماكن نفسها أو قوايم موثوقة، زي ما هي مكتوبة في الصفحات دي. المواعيد بتتغير؛ اتأكد قبل ما تروح.',
+      checkedLabel: 'آخر مراجعة',
+    }
+  : {
+      title: 'Open Late and 24 Hours: Places to Work and Study at Night in Alexandria',
+      desc: 'Cafés and coworking spaces in Alexandria open 24 hours or past midnight, with hours as their sources publish them, plus spaces with 24/7 access for monthly members.',
+      h1: 'Open late in Alexandria',
+      lead: 'Studying or working at night? These are the places in our directory with published hours of 24 hours or past midnight. We only add a place when its hours have a source.',
+      fAll: 'branches open 24 hours', fLate: 'open past midnight', fMembers: 'spaces with 24/7 member access',
+      allTitle: 'Open 24 hours', lateTitle: 'Open past midnight', membersTitle: '24/7 for monthly members', membersText: 'These spaces give monthly members access around the clock. Day visitors use normal opening hours.', lateNoTitle: 'Open late (hours not published)',
+      hours: 'Hours', map: 'Open in Google Maps', page: 'Place page', disclosure: 'Disclosure: connected to this site’s creator',
+      tipsTitle: 'Tips for working at night', tips: ['Check the hours before you go: they change, especially in Ramadan and on holidays.', 'After midnight, ride-hailing is safer and easier than finding a street taxi; share your trip with someone.', 'In exam season, seats fill early even at night. See [studying in exam season](/en/guides/where-to-study-in-alexandria-exam-season/).', 'If you work nights regularly, a monthly membership with 24/7 access is usually calmer and more comfortable than a café.'],
+      faqTitle: 'Frequently asked questions',
+      faq: [
+        { q: 'Is there a 24-hour café in Alexandria?', a: 'Yes. Starbucks’ official branch pages list its San Stephano Mall branch and its Immortals branch (Seaside Parking Complex) as open 24 hours. Check before you go, because hours change.' },
+        { q: 'Where can I study after midnight in Alexandria?', a: 'At the two 24-hour branches, or at branches open until midnight or 1 am such as Starbucks Green Plaza Mall (until 1 am) and City Centre Alexandria (until midnight). If you study at night often, coworking spaces with 24/7 member access are a quieter option.' },
+        { q: 'Is there a 24-hour coworking space in Alexandria?', a: 'Some spaces give monthly members 24/7 access, including Espaces on Port Said Street and The Circle in Roushdy and Kafr Abdo. That access is for monthly members, not day visitors.' },
+      ],
+      sourcesTitle: 'Sources', sourcesNote: 'Hours come from the places’ own pages or trusted listings, as shown on those pages. Hours change; check before you go.',
+      checkedLabel: 'Last checked',
+    };
+
+const md = (x: string) => x.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+const url = `${SITE.url}/${lang}/places/open-late/`;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, url, inLanguage: lang, itemListElement: [...allDay, ...pastMidnight].map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: `${r.place.name.en}, ${r.loc.label.en}`, url: `${SITE.url}/${lang}/places/${r.place.id}/` })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.breadcrumbHome, item: `${SITE.url}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: s.nav.places, item: `${SITE.url}/${lang}/places/` },
+    { '@type': 'ListItem', position: 3, name: c.h1, item: url },
+  ] },
+];
+---
+<Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/places/open-late/', ar: '/ar/places/open-late/' }} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container hero-top" style="padding-block:0;">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li><li><a href={`/${lang}/places/`}>{s.nav.places}</a></li><li aria-current="page">{c.h1}</li></ol></nav>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+      <dl class="figures">
+        <div><dt>{c.fAll}</dt><dd>{allDay.length}</dd></div>
+        <div><dt>{c.fLate}</dt><dd>{pastMidnight.length}</dd></div>
+        <div><dt>{c.fMembers}</dt><dd>{members.length}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:min(100% - 2 * var(--gutter), 900px);">
+      {[{ title: c.allTitle, list: allDay }, { title: c.lateTitle, list: pastMidnight }].map((g) => g.list.length > 0 && (
+        <>
+          <h2 style="margin:0 0 .5rem;">{g.title}</h2>
+          {g.list.map(({ place, loc }) => (
+            <div class="loc">
+              <h3>{place.name[lang]}, {loc.label[lang]}</h3>
+              <p>{loc.address[lang]}</p>
+              {loc.hours && <p><span class="label">{c.hours}: </span>{loc.hours[lang]}</p>}
+              <p class="links">
+                <a href={`/${lang}/places/${place.id}/`}>{c.page}</a>
+                <a href={mapsUrl(loc.mapsQuery)} rel="noopener" target="_blank">{c.map}</a>
+                {areaName(loc.area) && <a href={`/${lang}/areas/${loc.area}/`}>{areaName(loc.area)}</a>}
+              </p>
+            </div>
+          ))}
+          <div style="height:2.5rem"></div>
+        </>
+      ))}
+      <h2 style="margin:0 0 .5rem;">{c.membersTitle}</h2>
+      <p style="color:var(--muted); margin:0 0 .5rem;">{c.membersText}</p>
+      {members.map((p) => (
+        <div class="loc">
+          <h3><a href={`/${lang}/places/${p.id}/`}>{p.name[lang]}</a></h3>
+          {p.affiliated && <p class="disclosure-note">{c.disclosure}</p>}
+          <p>{p.summary[lang]}</p>
+        </div>
+      ))}
+      {lateNoHours.length > 0 && (
+        <>
+          <h2 style="margin:2.5rem 0 .5rem;">{c.lateNoTitle}</h2>
+          {lateNoHours.map((p) => (
+            <div class="loc">
+              <h3><a href={`/${lang}/places/${p.id}/`}>{p.name[lang]}</a></h3>
+              <p>{p.summary[lang]}</p>
+            </div>
+          ))}
+        </>
+      )}
+      <div class="prose" style="margin-top:2.5rem;">
+        <h2>{c.tipsTitle}</h2>
+        <ul>{c.tips.map((x) => <li set:html={md(x)} />)}</ul>
+        <section class="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">{c.faqTitle}</h2>
+          {c.faq.map((f) => <div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+        </section>
+        <section class="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">{c.sourcesTitle}</h2>
+          <p>{c.sourcesNote} {c.checkedLabel}: <time datetime={checked}>{formatDate(new Date(checked), lang)}</time>.</p>
+          <ol>{sources.map((x) => <li><a href={x.url} rel="noopener nofollow" target="_blank">{x.title}</a> ({x.place})</li>)}</ol>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -22,6 +22,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: c.
       <div>
         <h1>{c.h1}</h1>
         <p class="lead">{c.lead}</p>
+        <p style="margin:1.25rem 0 0;"><a href={`/${lang}/places/open-late/`} style="font-weight:600;">{lang === 'ar' ? 'أماكن مفتوحة بالليل و24 ساعة' : 'Open late and 24 hours'}</a></p>
       </div>
       <dl class="figures">
         <div><dt>{c.cw}</dt><dd>{list.length}</dd></div>
