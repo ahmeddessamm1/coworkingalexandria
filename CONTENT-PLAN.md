@@ -4,11 +4,11 @@ How we grow to hundreds of pages **without thin or templated content** (which Go
 "scaled content abuse" policy penalizes): every page must have its own substance, sources
 for facts, and a reason to exist. Each batch = ~10 guides × 2 languages = ~20 pages.
 
-## Live (6 Dec 2026): 67 pages
-- 15 guides × EN/AR
+## Live (8 Dec 2026): 104 pages
+- 20 guides × EN/AR (10 with FAQ sections)
 - 12 neighborhood hubs × EN/AR + 2 indexes
-- Glossary (30 terms) × EN/AR
-- Home, guides index, about, suggest × EN/AR + root
+- 13 place pages (incl. The Circle — affiliated, disclosed) × EN/AR + 2 indexes
+- Glossary × EN/AR; home, guides index, about, suggest × EN/AR + root; llms.txt, RSS, sitemaps
 
 ## Biggest lever: real place data (needs owner approval)
 Every approved place gets its **own page** (EN + AR): hours, price notes, internet,
@@ -20,12 +20,12 @@ power backup, calls, map pin, sources, last-checked date.
 
 ## Guide backlog (prioritized)
 ### Batch 3 — remote work & money
-- [ ] Best internet plans for working from home in Egypt (compare plan types, not prices)
+- [x] Best internet plans for working from home in Egypt (compare plan types, not prices)
 - [ ] Setting up a home office in an Alexandria apartment
 - [ ] Renting an apartment in Alexandria as a remote worker
 - [ ] Health insurance options for freelancers in Egypt
-- [ ] Opening a bank account as a freelancer
-- [ ] Time-zone strategies for clients in the US, UK and Gulf
+- [x] Opening a bank account as a freelancer
+- [x] Time-zone strategies for clients in the US, UK and Gulf
 - [ ] How to price freelance work for foreign clients
 - [ ] Writing a freelance contract (template checklist)
 - [ ] Invoicing foreign clients from Egypt
@@ -36,8 +36,8 @@ power backup, calls, map pin, sources, last-checked date.
 - [ ] Group study: how to run an effective revision session
 - [ ] Best apps for focus and exam planning
 - [ ] Studying with power cuts
-- [ ] Alexandria University students' guide to study spaces near each campus
-- [ ] AAST students' guide to study spaces (Abu Qir / Miami)
+- [x] Alexandria University students' guide to study spaces near each campus
+- [x] AAST students' guide to study spaces (Abu Qir / Miami)
 - [ ] Summer courses and skill-building in Alexandria
 
 ### Batch 5 — community & careers
