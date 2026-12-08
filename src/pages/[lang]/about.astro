@@ -13,12 +13,16 @@ const desc = en
   : 'إحنا مين، وإزاي بنختار الأماكن، وإزاي بنراجع المعلومات في أدلتنا عن الشغل والمذاكرة في إسكندرية.';
 ---
 <Base lang={lang} title={title} description={desc} alternates={{ en: '/en/about/', ar: '/ar/about/' }}>
+  <section class="page-head">
+    <div class="container">
+      <h1>{title}</h1>
+      <p class="lead">{en ? 'Coworking Alexandria is a fact-checked guide to the places people work and study in Alexandria, Egypt: coworking spaces, laptop-friendly cafés and quiet spots for a long day of focus.' : 'كووركينج إسكندرية دليل متراجع للأماكن اللي الناس بتشتغل وتذاكر فيها في إسكندرية: أماكن كووركينج، كافيهات تنفع للابتوب، وأماكن هادية ليوم تركيز طويل.'}</p>
+    </div>
+  </section>
   <section class="section">
     <div class="container prose">
-      <h1>{title}</h1>
       {en ? (
         <>
-          <p class="article-desc">Coworking Alexandria is a fact-checked guide to the places people work and study in Alexandria, Egypt: coworking spaces, laptop-friendly cafés and quiet spots for a long day of focus.</p>
           <h2 id="disclosure">About this project</h2>
           <p>Coworking Alexandria is a personal side project. No place pays to be listed, ranked or described, and there is no advertising. Where the site's creator has a personal or business connection to a listed place, that listing says so clearly on its page, and it is held to exactly the same fact-checking rules as every other place.</p>
           <h2 id="editorial">How we check facts</h2>
@@ -35,7 +39,6 @@ const desc = en
         </>
       ) : (
         <>
-          <p class="article-desc">كووركينج إسكندرية دليل متراجع للأماكن اللي الناس بتشتغل وتذاكر فيها في إسكندرية: أماكن كووركينج، كافيهات تنفع للابتوب، وأماكن هادية ليوم تركيز طويل.</p>
           <h2 id="disclosure">عن المشروع</h2>
           <p>كووركينج إسكندرية مشروع شخصي جانبي. مفيش مكان بيدفع عشان يتعرض أو يترتّب أو يتوصف، ومفيش إعلانات. لو صاحب الموقع ليه علاقة شخصية أو تجارية بمكان معروض، الصفحة بتاعته بتقول ده بوضوح، وبيتطبّق عليه نفس قواعد المراجعة بالظبط زي أي مكان تاني.</p>
           <h2 id="editorial">إزاي بنراجع المعلومات</h2>

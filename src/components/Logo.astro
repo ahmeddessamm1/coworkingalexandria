@@ -1,10 +1,18 @@
 ---
-// Mark: a rounded tile with three Mediterranean waves and a sun — "work by the sea".
+// Mark: a map pin holding a sunset over the Mediterranean: a place to work, by the sea.
+// `id` keeps the clip-path id unique when the mark appears twice on a page; `tone="light"` is for dark bands.
+interface Props { id?: string; tone?: 'brand' | 'light' }
+const { id = 'h', tone = 'brand' } = Astro.props;
+const clip = `cw-pin-${id}`;
+const pin = tone === 'light' ? '#ffffff' : 'var(--sea)';
+const wave = tone === 'light' ? 'var(--sea-deep)' : '#ffffff';
 ---
-<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <rect width="64" height="64" rx="16" fill="var(--brand)" />
-  <circle cx="44" cy="20" r="7" fill="var(--accent)" />
-  <path d="M10 34c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 4-4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" />
-  <path d="M10 43c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 4-4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".8" />
-  <path d="M10 52c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 4-4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".55" />
+<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <defs><clipPath id={clip}><circle cx="32" cy="25" r="22" /></clipPath></defs>
+  <path d="M32 61 14.58 38.44A22 22 0 1 1 49.42 38.44Z" fill={pin} />
+  <g clip-path={`url(#${clip})`}>
+    <path d="M21 29a11 11 0 0 1 22 0Z" fill="#ffc83a" />
+    <path d="M8 34.5c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3" fill="none" stroke={wave} stroke-width="3.4" stroke-linecap="round" />
+    <path d="M8 41.5c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3" fill="none" stroke={wave} stroke-width="3.4" stroke-linecap="round" opacity=".6" />
+  </g>
 </svg>

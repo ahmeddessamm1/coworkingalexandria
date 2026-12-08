@@ -1,0 +1,54 @@
+---
+// The city as a line of stops along the Corniche, west to east, with the number of listed places at each stop.
+// Smouha and Kafr Abdo sit inland, so they hang off the line on short branches.
+// Laptop: a horizontal line where the sea band meets the land. Phone: a vertical line inside the sea band.
+import { AREAS } from '../data/areas';
+import { placesInArea } from '../data/places';
+import type { Lang } from '../site.config';
+
+interface Props { lang: Lang; current?: string; sun?: boolean }
+const { lang, current, sun = false } = Astro.props;
+const ar = lang === 'ar';
+
+const COAST = ['raml-station', 'shatby-camp-caesar', 'sporting-ibrahimiya', 'sidi-gaber', 'roushdy', 'stanley', 'gleem', 'san-stefano', 'louran-miami', 'montaza-mandara'];
+const INLAND: Record<string, string> = { smouha: 'sidi-gaber', 'kafr-abdo': 'roushdy' };
+const SHORT: Record<string, { en: string; ar: string }> = {
+  'raml-station': { en: 'Raml Station', ar: 'محطة الرمل' },
+  'shatby-camp-caesar': { en: 'Shatby', ar: 'الشاطبي' },
+  'sporting-ibrahimiya': { en: 'Sporting', ar: 'سبورتنج' },
+  'sidi-gaber': { en: 'Sidi Gaber', ar: 'سيدي جابر' },
+  smouha: { en: 'Smouha', ar: 'سموحة' },
+  roushdy: { en: 'Roushdy', ar: 'رشدي' },
+  'kafr-abdo': { en: 'Kafr Abdo', ar: 'كفر عبده' },
+  stanley: { en: 'Stanley', ar: 'ستانلي' },
+  gleem: { en: 'Gleem', ar: 'جليم' },
+  'san-stefano': { en: 'San Stefano', ar: 'سان ستيفانو' },
+  'louran-miami': { en: 'Miami', ar: 'ميامي' },
+  'montaza-mandara': { en: 'Montaza', ar: 'المنتزه' },
+};
+
+const stops = COAST.flatMap((slug, i) => {
+  const main = { slug, col: 2 * i + 1, row: 1, inland: false };
+  const branches = Object.entries(INLAND).filter(([, parent]) => parent === slug).map(([s]) => ({ slug: s, col: 2 * i + 2, row: 2, inland: true }));
+  return [main, ...branches];
+}).filter((s) => AREAS.some((a) => a.slug === s.slug))
+  .map((s) => ({ ...s, count: placesInArea(s.slug).length, name: SHORT[s.slug][lang], full: AREAS.find((a) => a.slug === s.slug)![lang].name }));
+
+const countLabel = (n: number) => (ar ? (n === 0 ? 'لسه مفيش أماكن' : n === 1 ? 'مكان واحد' : n === 2 ? 'مكانين' : n <= 10 ? `${n} أماكن` : `${n} مكان`) : n === 1 ? '1 place' : `${n} places`);
+---
+<div class="coast">
+  {sun && <div class="coast-sun" aria-hidden="true"></div>}
+  <div class="container">
+    <p class="coast-sea" aria-hidden="true">{ar ? 'البحر المتوسط' : 'Mediterranean Sea'}</p>
+    <ol class="stops" aria-label={ar ? 'مناطق إسكندرية من الغرب للشرق، وعدد الأماكن في كل منطقة' : 'Alexandria neighborhoods from west to east, with the number of places listed in each'}>
+      {stops.map((s) => (
+        <li class:list={['stop', { inland: s.inland }]} style={`--col:${s.col};--row:${s.row}`}>
+          <a href={`/${lang}/areas/${s.slug}/`} dir={ar ? 'rtl' : 'ltr'} aria-current={current === s.slug ? 'page' : undefined} title={s.full}>
+            <span class:list={['dot', { zero: s.count === 0 }]} aria-hidden="true">{s.count}</span>
+            <span class="name">{s.name}<span class="visually-hidden">, {countLabel(s.count)}{s.inland ? (ar ? '، بعيد عن البحر' : ', inland') : ''}</span></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>

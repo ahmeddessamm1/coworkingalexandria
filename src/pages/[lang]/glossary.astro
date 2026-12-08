@@ -20,15 +20,19 @@ const jsonLd = {
 };
 ---
 <Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/glossary/', ar: '/ar/glossary/' }} jsonLd={jsonLd}>
-  <section class="section">
-    <div class="container prose">
+  <section class="page-head">
+    <div class="container">
       <h1>{c.h1}</h1>
-      <p class="article-desc">{c.lead}</p>
-      <dl style="margin-top:2rem;">
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:1rem;">
+    <div class="container prose">
+      <dl class="terms">
         {items.map((x) => (
-          <div id={id(x.term)} style="padding:1rem 0; border-bottom:1px solid var(--line);">
-            <dt style="font-weight:700; font-size:1.1rem;">{x.term} <span style="font-weight:400; color:var(--ink-soft); font-size:.9rem;" lang={ar ? 'en' : 'ar'}>· {x.other}</span></dt>
-            <dd style="margin:.3rem 0 0;">{x.def}</dd>
+          <div id={id(x.term)}>
+            <dt>{x.term}<span lang={ar ? 'en' : 'ar'}>{x.other}</span></dt>
+            <dd>{x.def}</dd>
           </div>
         ))}
       </dl>

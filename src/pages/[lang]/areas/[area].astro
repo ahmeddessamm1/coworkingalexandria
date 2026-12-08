@@ -10,6 +10,7 @@ import { getImage } from 'astro:assets';
 import { getGuides } from '../../../lib/guides';
 import { LANGS, SITE, type Lang } from '../../../site.config';
 import { t } from '../../../i18n/ui';
+import Coast from '../../../components/Coast.astro';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => AREAS.map((area) => ({ params: { lang, area: area.slug }, props: { area } })));
@@ -37,42 +38,47 @@ const jsonLd = [
 ];
 ---
 <Base lang={lang} title={L.title} description={a.summary} alternates={{ en: `/en/areas/${area.slug}/`, ar: `/ar/areas/${area.slug}/` }} jsonLd={jsonLd} ogType="article" image={og?.src} imageAlt={photoKey ? PHOTOS[photoKey].alt[lang] : undefined}>
-  <div class="container" style="padding-block:2.5rem 1rem;">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li>
-        <li><a href={`/${lang}/areas/`}>{s.nav.areas}</a></li>
-        <li aria-current="page">{a.name}</li>
-      </ol>
-    </nav>
-    <h1>{L.title}</h1>
-    <p class="article-desc">{a.intro}</p>
-    {photoKey && <div style="max-width:960px; margin-top:1.5rem;"><Photo photo={photoKey} lang={lang} eager /></div>}
-  </div>
-  <div class="container" style="padding-bottom:2rem;"><div class="prose">
-    <h2>{L.vibe}</h2>
-    <p>{a.vibe}</p>
-    <div class="grid" style="margin:1.5rem 0;">
-      <div class="card"><h3>{L.goodFor}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{a.goodFor.map((x) => <li>{x}</li>)}</ul></div>
-      <div class="card"><h3>{L.watchOut}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{a.watchOut.map((x) => <li>{x}</li>)}</ul></div>
+  <section class="page-head" style="padding-bottom:0;">
+    <div class="container" style="padding-bottom:1.5rem;">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li>
+          <li><a href={`/${lang}/areas/`}>{s.nav.areas}</a></li>
+          <li aria-current="page">{a.name}</li>
+        </ol>
+      </nav>
+      <h1>{L.title}</h1>
+      <p class="lead">{a.intro}</p>
     </div>
-    <h2>{L.getting}</h2>
-    <p>{a.gettingThere}</p>
-    <h2>{L.landmarks}</h2>
-    <ul>{a.landmarks.map((x) => <li>{x}</li>)}</ul>
-    <blockquote><p><strong>{L.tip}:</strong> {a.tip}</p></blockquote>
-    <h2>{L.places}</h2>
-    {places.length > 0 && <div class="grid" style="margin-bottom:1rem;">{places.map((p) => <PlaceCard place={p} lang={lang} />)}</div>}
-    <div class="notice"><p>{places.length > 0 ? (lang === 'ar' ? 'بنضيف أماكن تانية بعد ما نراجعها. تعرف مكان حلو هنا؟' : 'We add more places once they are checked. Know a good one here?') : L.placesSoon} <a href={`/${lang}/suggest/`}>{L.suggest}</a></p></div>
-  </div></div>
-  <section class="section" style="padding-top:1rem;">
-    <div class="container">
-      <h2 style="margin-top:0;">{L.guides}</h2>
-      <div class="grid">{guides.map((g) => <GuideCard guide={g} />)}</div>
-      <h2>{L.other}</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
-        {others.map((o) => <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={`/${lang}/areas/${o.slug}/`}>{o[lang].name}</a>)}
+    <Coast lang={lang} current={area.slug} />
+  </section>
+  <div class="container" style="padding-block:2.5rem 1rem;">
+    <div class="prose">
+      {photoKey && <Photo photo={photoKey} lang={lang} eager />}
+      <h2>{L.vibe}</h2>
+      <p>{a.vibe}</p>
+      <div class="grid" style="margin:1.5rem 0 2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));">
+        <div class="notice"><h3 style="margin:0 0 .5rem;">{L.goodFor}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{a.goodFor.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="notice"><h3 style="margin:0 0 .5rem;">{L.watchOut}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{a.watchOut.map((x) => <li>{x}</li>)}</ul></div>
       </div>
+      <h2>{L.getting}</h2>
+      <p>{a.gettingThere}</p>
+      <h2>{L.landmarks}</h2>
+      <ul>{a.landmarks.map((x) => <li>{x}</li>)}</ul>
+      <blockquote><p><strong>{L.tip}:</strong> {a.tip}</p></blockquote>
+    </div>
+    <h2 style="margin:2.5rem 0 1.25rem;">{L.places}</h2>
+    {places.length > 0 && <div class="grid" style="margin-bottom:1.25rem;">{places.map((p) => <PlaceCard place={p} lang={lang} />)}</div>}
+    <div class="notice" style="max-width:var(--prose);"><p>{places.length > 0 ? (lang === 'ar' ? 'بنضيف أماكن تانية بعد ما نراجعها. تعرف مكان حلو هنا؟' : 'We add more places once they are checked. Know a good one here?') : L.placesSoon} <a href={`/${lang}/suggest/`}>{L.suggest}</a></p></div>
+  </div>
+  <section class="section" style="padding-top:2rem;">
+    <div class="container">
+      <h2 style="margin-bottom:1.25rem;">{L.guides}</h2>
+      <div class="grid">{guides.map((g) => <GuideCard guide={g} />)}</div>
+      <h2 style="margin:2.5rem 0 1rem;">{L.other}</h2>
+      <ul class="pill-links">
+        {others.map((o) => <li><a href={`/${lang}/areas/${o.slug}/`}>{o[lang].name}</a></li>)}
+      </ul>
     </div>
   </section>
 </Base>

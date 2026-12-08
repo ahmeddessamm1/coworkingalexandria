@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import { AREAS } from '../../../data/areas';
 import { LANGS, SITE, type Lang } from '../../../site.config';
 import { t } from '../../../i18n/ui';
+import Coast from '../../../components/Coast.astro';
+import { placesInArea } from '../../../data/places';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -19,18 +21,26 @@ const jsonLd = {
 };
 ---
 <Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/areas/', ar: '/ar/areas/' }} jsonLd={jsonLd}>
+  <section class="page-head" style="padding-bottom:0;">
+    <div class="container" style="padding-bottom:1.5rem;">
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+    </div>
+    <Coast lang={lang} />
+  </section>
   <section class="section">
     <div class="container">
-      <h1>{c.h1}</h1>
-      <p class="article-desc">{c.lead}</p>
-      <div class="grid" style="margin-top:2rem;">
-        {areas.map((a) => (
-          <article class="card">
-            <span class="tag">{s.nav.areas}</span>
-            <h3><a href={`/${lang}/areas/${a.slug}/`}>{a[lang].name}</a></h3>
-            <p>{a[lang].summary}</p>
-          </article>
-        ))}
+      <div class="grid">
+        {areas.map((a) => {
+          const n = placesInArea(a.slug).length;
+          return (
+            <article class="card">
+              <span class="tag">{lang === 'ar' ? (n === 0 ? 'لسه مفيش أماكن متراجعة' : n === 1 ? 'مكان واحد متراجع' : n === 2 ? 'مكانين متراجعين' : n <= 10 ? `${n} أماكن متراجعة` : `${n} مكان متراجع`) : (n === 0 ? 'No places checked yet' : n === 1 ? '1 place checked' : `${n} places checked`)}</span>
+              <h3><a href={`/${lang}/areas/${a.slug}/`}>{a[lang].name}</a></h3>
+              <p>{a[lang].summary}</p>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>

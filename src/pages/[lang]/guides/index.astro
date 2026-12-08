@@ -2,27 +2,44 @@
 import Base from '../../../layouts/Base.astro';
 import GuideCard from '../../../components/GuideCard.astro';
 import { getGuides } from '../../../lib/guides';
-import { LANGS, type Lang } from '../../../site.config';
-import { t } from '../../../i18n/ui';
+import { byTopic } from '../../../lib/topics';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { guideUrl } from '../../../lib/guides';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
-const s = t(lang);
 const guides = await getGuides(lang);
+const topics = byTopic(guides, lang);
 const copy = lang === 'ar'
-  ? { title: 'أدلة الشغل والمذاكرة في إسكندرية', desc: 'أدلة عملية ومتراجعة عن أماكن الكووركينج والكافيهات والمذاكرة والشغل ريموت في إسكندرية.', h1: 'الأدلة', lead: 'كل اللي محتاج تعرفه عشان تلاقي مكان تشتغل أو تذاكر فيه في إسكندرية.' }
-  : { title: 'Guides to Working & Studying in Alexandria', desc: 'Practical, fact-checked guides to coworking, work-friendly cafés, studying and remote work in Alexandria, Egypt.', h1: 'Guides', lead: 'Everything you need to find a good place to work or study in Alexandria.' };
+  ? { title: 'أدلة الشغل والمذاكرة في إسكندرية', desc: 'أدلة عملية ومتراجعة عن أماكن الكووركينج والكافيهات والمذاكرة والشغل ريموت في إسكندرية.', h1: 'الأدلة', lead: `${guides.length} دليل عملي بمصادر عن الشغل والمذاكرة في إسكندرية، متقسمين حسب الموضوع.` }
+  : { title: 'Guides to Working & Studying in Alexandria', desc: 'Practical, fact-checked guides to coworking, work-friendly cafés, studying and remote work in Alexandria, Egypt.', h1: 'Guides', lead: `${guides.length} practical, sourced guides to working and studying in Alexandria, grouped by topic.` };
+const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: copy.h1, itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${guideUrl(g)}`, name: g.data.title })) };
 ---
-<Base lang={lang} title={copy.title} description={copy.desc} alternates={{ en: '/en/guides/', ar: '/ar/guides/' }}>
-  <section class="section">
-    <div class="container">
-      <h1>{copy.h1}</h1>
-      <p class="article-desc">{copy.lead}</p>
-      <div class="grid" style="margin-top:2rem;">
-        {guides.map((g) => <GuideCard guide={g} />)}
+<Base lang={lang} title={copy.title} description={copy.desc} alternates={{ en: '/en/guides/', ar: '/ar/guides/' }} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container hero-top" style="padding-block:0;">
+      <div>
+        <h1>{copy.h1}</h1>
+        <p class="lead">{copy.lead}</p>
+        <ul class="pill-links" style="margin-top:1.5rem;">
+          {topics.map((tp) => <li><a href={`#${tp.id}`} style="color:#fff; border-color:rgb(255 255 255 / .4);">{tp.title}</a></li>)}
+        </ul>
       </div>
+      <dl class="figures">
+        <div><dt>{lang === 'ar' ? 'دليل' : 'guides'}</dt><dd>{guides.length}</dd></div>
+        <div><dt>{lang === 'ar' ? 'مصدر مذكور' : 'sources cited'}</dt><dd>{guides.reduce((n, g) => n + g.data.sources.length, 0)}</dd></div>
+        <div><dt>{lang === 'ar' ? 'سؤال وإجابة' : 'questions answered'}</dt><dd>{guides.reduce((n, g) => n + g.data.faq.length, 0)}</dd></div>
+      </dl>
     </div>
   </section>
+  {topics.map((tp, i) => (
+    <section class:list={['section', { 'section-tight': i > 0 }]} aria-labelledby={tp.id}>
+      <div class="container">
+        <h2 id={tp.id} style="margin-bottom:1.25rem;">{tp.title}</h2>
+        <div class="grid">{tp.items.map((g) => <GuideCard guide={g} />)}</div>
+      </div>
+    </section>
+  ))}
 </Base>

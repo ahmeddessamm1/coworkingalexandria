@@ -24,3 +24,9 @@ Build command `npm run build`, output directory `dist`, Node 22.
 Every factual claim must link to a source in the guide's `sources` frontmatter. Prefer official sources, then established news outlets and law firms. When sources disagree, say so and give the range.
 
 Places are only published after the site owner approves them (`"approved": true` in `src/data/places.json`).
+
+## Brand assets
+
+`node scripts/make-brand-assets.mjs` regenerates `favicon.svg`, the PNG icons, `og-default.png` and the manifest.
+The share image text uses Readex Pro, so install it as a system font first (convert the Fontsource woff2 files to TTF
+with fontTools and copy them to `~/.fonts`). Brand colours: sea `#0b5a8e`, deep sea `#073f63`, tram yellow `#ffc83a`, ink `#0c1b29`.

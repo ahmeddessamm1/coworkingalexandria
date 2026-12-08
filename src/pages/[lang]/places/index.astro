@@ -17,13 +17,24 @@ const all = [...list, ...cafes];
 const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: all.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${lang}/places/${p.id}/`, name: p.name[lang] })) };
 ---
 <Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/places/', ar: '/ar/places/' }} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container hero-top" style="padding-block:0;">
+      <div>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+      <dl class="figures">
+        <div><dt>{c.cw}</dt><dd>{list.length}</dd></div>
+        <div><dt>{c.cf}</dt><dd>{cafes.length}</dd></div>
+        <div><dt>{lang === 'ar' ? 'فرع وعنوان' : 'branches and addresses'}</dt><dd>{all.reduce((n, p) => n + p.locations.length, 0)}</dd></div>
+      </dl>
+    </div>
+  </section>
   <section class="section">
     <div class="container">
-      <h1>{c.h1}</h1>
-      <p class="article-desc">{c.lead}</p>
-      <h2>{c.cw}</h2>
+      <h2 style="margin-bottom:1.25rem;">{c.cw}</h2>
       <div class="grid">{list.map((p) => <PlaceCard place={p} lang={lang} />)}</div>
-      {cafes.length > 0 && <><h2>{c.cf}</h2><div class="grid">{cafes.map((p) => <PlaceCard place={p} lang={lang} />)}</div></>}
+      {cafes.length > 0 && <><h2 style="margin:3rem 0 1.25rem;">{c.cf}</h2><div class="grid">{cafes.map((p) => <PlaceCard place={p} lang={lang} />)}</div></>}
       <div class="notice" style="margin-top:2.5rem;"><p>{c.cafes} <a href={`/${lang}/suggest/`}>{c.suggest}</a></p></div>
     </div>
   </section>

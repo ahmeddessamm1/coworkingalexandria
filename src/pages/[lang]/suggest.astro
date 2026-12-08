@@ -27,12 +27,16 @@ const c = en
 const hasForm = Boolean(SITE.FORM_ACCESS_KEY);
 ---
 <Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/suggest/', ar: '/ar/suggest/' }}>
-  <section class="section">
+  <section class="page-head">
     <div class="container">
       <h1>{c.title}</h1>
-      <p class="article-desc">{c.lead}</p>
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
       {hasForm ? (
-        <form class="form" action="https://api.web3forms.com/submit" method="POST" style="margin-top:2rem;">
+        <form class="form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value={SITE.FORM_ACCESS_KEY} />
           <input type="hidden" name="subject" value={`[${SITE.domain}] ${c.title}`} />
           <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
@@ -46,7 +50,7 @@ const hasForm = Boolean(SITE.FORM_ACCESS_KEY);
           <button class="btn btn-primary" type="submit" style="justify-self:start;">{c.send}</button>
         </form>
       ) : (
-        <div class="notice" style="margin-top:2rem; max-width:560px;">
+        <div class="notice" style="max-width:560px;">
           <p>{c.fallback} <a href={`mailto:${SITE.CONTACT_EMAIL}?subject=${encodeURIComponent(c.title)}`}>{SITE.CONTACT_EMAIL}</a></p>
         </div>
       )}

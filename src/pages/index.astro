@@ -11,13 +11,15 @@ import { SITE } from '../site.config';
   jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Coworking Alexandria', alternateName: 'كووركينج إسكندرية', url: SITE.url + '/', inLanguage: ['en', 'ar'] }}
 >
   <section class="hero">
-    <div class="container" style="text-align:center; display:grid; justify-items:center;">
-      <span class="eyebrow">Alexandria, Egypt · إسكندرية</span>
-      <h1>Where to work in Alexandria<br /><span lang="ar" dir="rtl">تشتغل فين في إسكندرية؟</span></h1>
-      <p class="lead" style="margin-inline:auto;">Choose your language · اختار اللغة</p>
-      <div class="btn-row" style="justify-content:center;">
-        <a class="btn btn-primary" href="/en/" hreflang="en">English</a>
-        <a class="btn btn-primary" href="/ar/" hreflang="ar" lang="ar">العربية</a>
+    <div class="container hero-top" style="padding-block:clamp(3rem,8vw,6rem);">
+      <div>
+        <h1>Where to work in Alexandria</h1>
+        <p class="lead" lang="ar" dir="rtl" style="font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem); font-weight:650; color:#fff; margin-top:.5rem;">تشتغل فين في إسكندرية؟</p>
+        <p class="lead">Coworking spaces, work-friendly cafés and study spots, fact-checked in English and Arabic.</p>
+        <div class="btn-row" style="margin-top:2rem;">
+          <a class="btn btn-sun" href="/en/" hreflang="en">English</a>
+          <a class="btn btn-sun" href="/ar/" hreflang="ar" lang="ar">العربية</a>
+        </div>
       </div>
     </div>
   </section>

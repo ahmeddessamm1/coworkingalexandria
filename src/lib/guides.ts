@@ -23,3 +23,10 @@ export function readingMinutes(body: string | undefined, lang: Lang) {
 export function formatDate(d: Date, lang: Lang) {
   return d.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
 }
+
+/** "5 min read" / Arabic with correct number agreement (دقيقة، دقيقتين، 3–10 دقايق، 11+ دقيقة). */
+export function readingLabel(body: string | undefined, lang: Lang) {
+  const n = readingMinutes(body, lang);
+  if (lang === 'en') return `${n} min read`;
+  return n === 1 ? 'دقيقة قراية' : n === 2 ? 'دقيقتين قراية' : n <= 10 ? `${n} دقايق قراية` : `${n} دقيقة قراية`;
+}

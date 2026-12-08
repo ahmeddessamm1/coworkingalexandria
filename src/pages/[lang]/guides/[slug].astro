@@ -2,12 +2,13 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import GuideCard from '../../../components/GuideCard.astro';
-import { alternatesFor, formatDate, getGuides, guideUrl, readingMinutes, type Guide } from '../../../lib/guides';
+import { alternatesFor, formatDate, getGuides, guideUrl, readingMinutes, readingLabel, type Guide } from '../../../lib/guides';
 import { SITE } from '../../../site.config';
 import Photo from '../../../components/Photo.astro';
 import { PHOTOS, GUIDE_PHOTOS } from '../../../data/photos';
 import { getImage } from 'astro:assets';
 import { t } from '../../../i18n/ui';
+import { TOPICS } from '../../../lib/topics';
 
 export async function getStaticPaths() {
   const all = await getCollection('guides');
@@ -23,7 +24,9 @@ const url = `${SITE.url}${guideUrl(guide)}`;
 const photoKey = GUIDE_PHOTOS[guide.data.key];
 const og = photoKey ? await getImage({ src: PHOTOS[photoKey].file, width: 1200, format: 'jpg' }) : undefined;
 const toc = headings.filter((h) => h.depth === 2);
-const related = (await getGuides(lang)).filter((g) => g.data.key !== guide.data.key).slice(0, 3);
+const others = (await getGuides(lang)).filter((g) => g.data.key !== guide.data.key);
+const myTopic = TOPICS.find((tp) => tp.keys.includes(guide.data.key));
+const related = [...others.filter((g) => myTopic?.keys.includes(g.data.key)), ...others.filter((g) => !myTopic?.keys.includes(g.data.key))].slice(0, 3);
 
 const faqTitle = lang === 'ar' ? 'أسئلة شائعة' : 'Frequently asked questions';
 const jsonLd = [
@@ -57,22 +60,31 @@ const jsonLd = [
 ];
 ---
 <Base lang={lang} title={guide.data.title} description={guide.data.description} alternates={alternates} jsonLd={jsonLd} ogType="article" image={og?.src} imageAlt={photoKey ? PHOTOS[photoKey].alt[lang] : undefined}>
+  <div class="container article-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li>
+        <li><a href={`/${lang}/guides/`}>{s.breadcrumbGuides}</a></li>
+        <li aria-current="page">{guide.data.category}</li>
+      </ol>
+    </nav>
+    <h1 style="max-width:24ch;">{guide.data.title}</h1>
+    <p class="article-desc">{guide.data.description}</p>
+    <dl class="glance">
+      <div><dt>{s.updated}</dt><dd><time datetime={guide.data.updated.toISOString().slice(0, 10)}>{formatDate(guide.data.updated, lang)}</time></dd></div>
+      <div><dt>{lang === 'ar' ? 'وقت القراية' : 'Reading time'}</dt><dd>{readingLabel(guide.body, lang)}</dd></div>
+      {guide.data.sources.length > 0 && <div><dt>{s.sources}</dt><dd><a href="#sources-h">{guide.data.sources.length} {lang === 'ar' ? (guide.data.sources.length <= 10 ? 'مصادر' : 'مصدر') : guide.data.sources.length === 1 ? 'source' : 'sources'}</a></dd></div>}
+    </dl>
+  </div>
   <div class="container article-wrap">
     <article>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ol>
-          <li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li>
-          <li><a href={`/${lang}/guides/`}>{s.breadcrumbGuides}</a></li>
-          <li aria-current="page">{guide.data.category}</li>
-        </ol>
-      </nav>
-      <h1>{guide.data.title}</h1>
-      <p class="article-desc">{guide.data.description}</p>
-      <div class="article-meta">
-        <span>{s.updated}: <time datetime={guide.data.updated.toISOString().slice(0, 10)}>{formatDate(guide.data.updated, lang)}</time></span>
-        <span>{readingMinutes(guide.body, lang)} {s.minRead}</span>
-      </div>
       {photoKey && <Photo photo={photoKey} lang={lang} eager />}
+      {toc.length > 2 && (
+        <details class="toc-mobile">
+          <summary>{s.onThisPage}</summary>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </details>
+      )}
       <div class="prose">
         <Content />
       </div>
@@ -88,12 +100,12 @@ const jsonLd = [
         </section>
       )}
       {guide.data.sources.length > 0 && (
-        <section class="sources" aria-labelledby="sources-h">
+        <section class="sources prose" aria-labelledby="sources-h">
           <h2 id="sources-h">{s.sources}</h2>
           <p>{s.sourcesNote}</p>
           <ol>
             {guide.data.sources.map((src) => (
-              <li><a href={src.url} rel="noopener" target="_blank">{src.title}</a>{src.publisher && <> — {src.publisher}</>}</li>
+              <li><a href={src.url} rel="noopener" target="_blank">{src.title}</a>{src.publisher && <>, {src.publisher}</>}</li>
             ))}
           </ol>
         </section>
@@ -107,9 +119,9 @@ const jsonLd = [
     )}
   </div>
   {related.length > 0 && (
-    <section class="section" style="padding-top:0;">
+    <section class="section section-tight">
       <div class="container">
-        <h2 style="margin-top:0;">{s.related}</h2>
+        <h2 style="margin-bottom:1.25rem;">{s.related}</h2>
         <div class="grid">{related.map((g) => <GuideCard guide={g} />)}</div>
       </div>
     </section>

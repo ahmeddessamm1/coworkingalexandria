@@ -2,12 +2,16 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base lang="en" title="Page not found — الصفحة مش موجودة" description="This page does not exist." noindex alternates={{}}>
-  <section class="section">
-    <div class="container" style="text-align:center; display:grid; justify-items:center; gap:.5rem;">
+  <section class="page-head">
+    <div class="container">
       <h1>Page not found</h1>
-      <p lang="ar" dir="rtl" style="font-size:1.3rem;">الصفحة دي مش موجودة</p>
-      <p class="article-desc" style="margin-inline:auto;">The page may have moved. Try the guides or the list of places to work.</p>
-      <div class="btn-row" style="justify-content:center;">
+      <p class="lead" lang="ar" dir="rtl" style="color:#fff; font-weight:600;">الصفحة دي مش موجودة</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="display:grid; gap:1.25rem;">
+      <p class="article-desc" style="margin:0;">The page may have moved. Try the guides or the list of places to work.</p>
+      <div class="btn-row">
         <a class="btn btn-primary" href="/en/guides/">Guides</a>
         <a class="btn btn-ghost" href="/en/places/">Places to work</a>
         <a class="btn btn-ghost" href="/ar/" lang="ar">العربية</a>

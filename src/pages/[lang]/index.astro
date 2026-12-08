@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import GuideCard from '../../components/GuideCard.astro';
-import { getGuides } from '../../lib/guides';
-import { AREAS } from '../../data/areas';
-import { PLACES } from '../../data/places';
+import Coast from '../../components/Coast.astro';
 import PlaceCard from '../../components/PlaceCard.astro';
 import Photo from '../../components/Photo.astro';
+import { getGuides, guideUrl, readingLabel } from '../../lib/guides';
+import { byTopic } from '../../lib/topics';
+import { AREAS } from '../../data/areas';
+import { PLACES, placesInArea } from '../../data/places';
 import { SITE, LANGS, type Lang } from '../../site.config';
 import { t } from '../../i18n/ui';
 
@@ -14,155 +15,117 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
+const ar = lang === 'ar';
 const s = t(lang);
 const guides = await getGuides(lang);
+const topics = byTopic(guides, lang);
+const locations = PLACES.reduce((n, p) => n + p.locations.length, 0);
 
-const copy = {
-  en: {
-    title: 'Coworking Spaces in Alexandria, Egypt — Work Cafés & Study Spots',
-    desc: 'A fact-checked, bilingual guide to coworking spaces, laptop-friendly cafés and places to study in Alexandria, Egypt — by neighborhood, budget and need.',
-    eyebrow: 'Fact-checked · Sourced · Bilingual',
-    h1: 'Find your place to work in Alexandria',
-    lead: 'Coworking spaces, laptop-friendly cafés and quiet study spots — compared honestly, neighborhood by neighborhood.',
-    cta1: 'Browse the guides',
-    cta2: 'Suggest a place',
-    featuresTitle: 'Built for how people actually work here',
-    features: [
-      { t: 'By neighborhood', d: 'From Raml Station to Smouha and Gleem — what each area is like for a work day.' },
-      { t: 'Honest comparisons', d: 'Coworking vs café vs home: costs, internet, noise and what fits you.' },
-      { t: 'For remote workers', d: 'Backup internet, power cuts, calls with clients abroad — the practical stuff.' },
-      { t: 'Sourced, not guessed', d: 'Every fact links to its source and shows when we last checked it.' },
-    ],
-    guidesTitle: 'Start here',
-    guidesSub: 'Practical guides for freelancers, remote workers, students and visitors.',
-    areasTitle: 'Popular areas',
-    placesTitle: 'Coworking spaces',
-    placesSub: 'Checked against their sources, with the date we last checked.',
-    suggestTitle: 'Know a great place to work?',
-    suggestText: 'Tell us about a coworking space or café we should check. Every suggestion and review is moderated before it appears.',
-  },
-  ar: {
-    title: 'ورك سبيس في إسكندرية: أماكن كووركينج وكافيهات للشغل والمذاكرة',
-    desc: 'دليل متراجع لأماكن الكووركينج والكافيهات المناسبة للشغل على اللابتوب وأماكن المذاكرة في إسكندرية — حسب المنطقة والميزانية واحتياجك.',
-    eyebrow: 'متراجع · بمصادر · بالعربي والإنجليزي',
-    h1: 'لاقي ورك سبيس أو كافيه تشتغل منه في إسكندرية',
-    lead: 'أماكن كووركينج، كافيهات تنفع للابتوب، وأماكن هادية للمذاكرة — مقارنة بصراحة، منطقة منطقة.',
-    cta1: 'تصفح الأدلة',
-    cta2: 'رشّح مكان',
-    featuresTitle: 'معمول على حسب ما الناس بتشتغل هنا فعلاً',
-    features: [
-      { t: 'حسب المنطقة', d: 'من محطة الرمل لسموحة وجليم — كل منطقة شكلها إيه ليوم شغل.' },
-      { t: 'مقارنات بصراحة', d: 'كووركينج ولا كافيه ولا البيت: التكلفة والنت والدوشة واللي يناسبك.' },
-      { t: 'للي بيشتغلوا أونلاين', d: 'نت احتياطي، انقطاع الكهربا، مكالمات مع عملاء برّه — الحاجات العملية.' },
-      { t: 'بمصادر، مش تخمين', d: 'كل معلومة عليها مصدرها وتاريخ آخر مراجعة.' },
-    ],
-    guidesTitle: 'ابدأ من هنا',
-    guidesSub: 'أدلة عملية للفريلانسرز واللي بيشتغلوا ريموت والطلبة والزوار.',
-    areasTitle: 'مناطق مشهورة',
-    placesTitle: 'أماكن الكووركينج',
-    placesSub: 'متراجعة على مصادرها، ومكتوب عليها تاريخ آخر مراجعة.',
-    suggestTitle: 'تعرف مكان حلو للشغل؟',
-    suggestText: 'قولنا على مكان كووركينج أو كافيه نراجعه. كل الترشيحات والتقييمات بتتراجع قبل ما تظهر.',
-  },
-}[lang];
+const copy = ar
+  ? {
+      title: 'ورك سبيس في إسكندرية: أماكن كووركينج وكافيهات للشغل والمذاكرة',
+      desc: 'دليل متراجع لأماكن الكووركينج والكافيهات المناسبة للشغل على اللابتوب وأماكن المذاكرة في إسكندرية — حسب المنطقة والميزانية واحتياجك.',
+      h1: 'لاقي ورك سبيس أو كافيه تشتغل منه في إسكندرية',
+      lead: 'أماكن كووركينج وكافيهات تنفع للابتوب، متراجعة على مصادرها ومتقسمة على مناطق إسكندرية من محطة الرمل للمنتزه.',
+      cta1: 'شوف كل الأماكن', cta2: 'اقرا الأدلة',
+      fPlaces: 'مكان متراجع', fLocations: 'فرع وعنوان', fGuides: 'دليل عملي',
+      placesTitle: 'أماكن الكووركينج', placesSub: 'كل مكان متراجع على مصادره، ومكتوب عليه تاريخ آخر مراجعة.', allPlaces: 'كل الأماكن والكافيهات',
+      areasTitle: 'اختار منطقتك', areasText: 'إسكندرية ممدودة على البحر، فالمنطقة اللي هتشتغل منها بتحدد مشوارك وزحمة يومك ودوشة بعد الضهر.',
+      guidesTitle: 'أدلة حسب الموضوع', guidesSub: 'أدلة عملية بمصادر للفريلانسرز واللي بيشتغلوا ريموت والطلبة.',
+      suggestTitle: 'تعرف مكان حلو للشغل؟', suggestText: 'قولنا على مكان كووركينج أو كافيه نراجعه. كل ترشيح بيتراجع قبل ما يظهر على الموقع.', suggestCta: 'رشّح مكان',
+      count: (n: number) => (n === 0 ? 'لسه' : n === 1 ? 'مكان واحد' : n === 2 ? 'مكانين' : n <= 10 ? `${n} أماكن` : `${n} مكان`),
+    }
+  : {
+      title: 'Coworking Spaces in Alexandria, Egypt — Work Cafés & Study Spots',
+      desc: 'A fact-checked, bilingual guide to coworking spaces, laptop-friendly cafés and places to study in Alexandria, Egypt — by neighborhood, budget and need.',
+      h1: 'Find your place to work in Alexandria',
+      lead: 'Coworking spaces and laptop-friendly cafés, checked against their sources and mapped along the city from Raml Station to Montaza.',
+      cta1: 'See all places', cta2: 'Read the guides',
+      fPlaces: 'places checked', fLocations: 'branches and addresses', fGuides: 'practical guides',
+      placesTitle: 'Coworking spaces', placesSub: 'Each one checked against its sources, with the date we last checked it.', allPlaces: 'All places and cafés',
+      areasTitle: 'Pick a neighborhood', areasText: 'Alexandria stretches along the sea, so where you work decides your commute, your view and how loud your afternoon gets.',
+      guidesTitle: 'Guides by topic', guidesSub: 'Sourced, practical guides for freelancers, remote workers and students.',
+      suggestTitle: 'Know a good place to work?', suggestText: 'Tell us about a coworking space or café we should check. Every suggestion is reviewed before anything goes up.', suggestCta: 'Suggest a place',
+      count: (n: number) => (n === 0 ? 'none yet' : n === 1 ? '1 place' : `${n} places`),
+    };
 
+const coworking = PLACES.filter((p) => p.type === 'coworking');
 const areas = [...AREAS].sort((a, b) => a.order - b.order);
-const areasGuide = guides.find((g) => g.data.key === 'neighborhoods');
-
-const icons = [
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14 14 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
-];
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: s.siteName,
-  url: `${SITE.url}/${lang}/`,
-  inLanguage: lang,
-  description: copy.desc,
-};
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: s.siteName, url: `${SITE.url}/${lang}/`, inLanguage: lang, description: copy.desc };
 ---
 <Base lang={lang} title={copy.title} description={copy.desc} alternates={{ en: '/en/', ar: '/ar/' }} jsonLd={jsonLd}>
   <section class="hero">
-    <svg class="hero-waves" viewBox="0 0 600 400" aria-hidden="true">
-      <circle cx="440" cy="110" r="62" fill="var(--accent)" opacity=".9" />
-      {[0, 1, 2, 3, 4].map((i) => (
-        <path d={`M0 ${200 + i * 42}c50 0 50-24 100-24s50 24 100 24 50-24 100-24 50 24 100 24 50-24 100-24 50 24 100 24`} fill="none" stroke="var(--brand)" stroke-width="10" stroke-linecap="round" opacity={1 - i * 0.18} />
-      ))}
-    </svg>
-    <div class="container" style="position:relative;">
-      <span class="eyebrow">{copy.eyebrow}</span>
-      <h1 style="max-width:16ch;">{copy.h1}</h1>
-      <p class="lead">{copy.lead}</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href={`/${lang}/guides/`}>{copy.cta1}</a>
-        <a class="btn btn-ghost" href={`/${lang}/suggest/`}>{copy.cta2}</a>
+    <div class="container hero-top">
+      <div>
+        <h1>{copy.h1}</h1>
+        <p class="lead">{copy.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn-sun" href={`/${lang}/places/`}>{copy.cta1}</a>
+          <a class="btn btn-light" href={`/${lang}/guides/`}>{copy.cta2}</a>
+        </div>
+      </div>
+      <dl class="figures">
+        <div><dt>{copy.fPlaces}</dt><dd>{PLACES.length}</dd></div>
+        <div><dt>{copy.fLocations}</dt><dd>{locations}</dd></div>
+        <div><dt>{copy.fGuides}</dt><dd>{guides.length}</dd></div>
+      </dl>
+    </div>
+    <Coast lang={lang} sun />
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>{copy.placesTitle}</h2><p>{copy.placesSub}</p></div>
+        <a class="more-link" href={`/${lang}/places/`}>{copy.allPlaces}</a>
+      </div>
+      <div class="grid">{coworking.map((p) => <PlaceCard place={p} lang={lang} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container split">
+      <Photo photo="corniche" lang={lang} />
+      <div>
+        <h2>{copy.areasTitle}</h2>
+        <p style="color:var(--muted); margin:.6rem 0 0; max-width:52ch;">{copy.areasText}</p>
+        <ul class="area-list">
+          {areas.map((a) => (
+            <li><a href={`/${lang}/areas/${a.slug}/`}><span>{a[lang].name}</span><span class="n">{copy.count(placesInArea(a.slug).length)}</span></a></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
-  <div class="container photo-band"><Photo photo="corniche" lang={lang} class="photo-wide" /></div>
-
-  <section class="section feature-band">
+  <section class="section section-tight">
     <div class="container">
-      <h2 style="margin-top:0;">{copy.featuresTitle}</h2>
-      <div class="features">
-        {copy.features.map((f, i) => (
-          <div class="feature">
-            <div class="icon" set:html={icons[i]} />
-            <h3>{f.t}</h3>
-            <p>{f.d}</p>
+      <div class="section-head">
+        <div><h2>{copy.guidesTitle}</h2><p>{copy.guidesSub}</p></div>
+        <a class="more-link" href={`/${lang}/guides/`}>{s.allGuides}</a>
+      </div>
+      <div class="topics">
+        {topics.map((tp) => (
+          <div class="topic">
+            <h3>{tp.title}</h3>
+            <ul>
+              {tp.items.map((g) => (
+                <li><a href={guideUrl(g)}>{g.data.title}<span class="min">{readingLabel(g.body, lang)}</span></a></li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="band-sun">
     <div class="container">
-      <div class="section-head">
-        <div><h2>{copy.guidesTitle}</h2><p>{copy.guidesSub}</p></div>
-        <a href={`/${lang}/guides/`}>{s.allGuides} →</a>
+      <div>
+        <h2>{copy.suggestTitle}</h2>
+        <p>{copy.suggestText}</p>
       </div>
-      <div class="grid">
-        {guides.map((g) => <GuideCard guide={g} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="section-head">
-        <div><h2>{copy.placesTitle}</h2><p>{copy.placesSub}</p></div>
-        <a href={`/${lang}/places/`}>{s.nav.places} →</a>
-      </div>
-      <div class="grid">{PLACES.filter((p) => p.type === 'coworking').slice(0, 6).map((p) => <PlaceCard place={p} lang={lang} />)}</div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-      <h2 style="margin-top:0;">{copy.areasTitle}</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
-        {areas.map((a) => (
-          <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={`/${lang}/areas/${a.slug}/`}>{a[lang].name}</a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="notice" style="display:flex; justify-content:space-between; align-items:center; gap:1.5rem; flex-wrap:wrap;">
-        <div>
-          <h2 style="margin:0 0 .3rem; font-size:1.35rem;">{copy.suggestTitle}</h2>
-          <p style="color:var(--ink-soft);">{copy.suggestText}</p>
-        </div>
-        <a class="btn btn-primary" href={`/${lang}/suggest/`}>{copy.cta2}</a>
-      </div>
+      <a class="btn btn-ink" href={`/${lang}/suggest/`}>{copy.suggestCta}</a>
     </div>
   </section>
 </Base>
