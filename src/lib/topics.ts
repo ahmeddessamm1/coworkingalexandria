@@ -6,7 +6,7 @@ export const TOPICS: { id: string; en: string; ar: string; keys: string[] }[] = 
   { id: 'choose', en: 'Choosing where to work', ar: 'تختار تشتغل فين', keys: ['choose', 'compare', 'cafe', 'meeting-rooms', 'neighborhoods'] },
   { id: 'remote', en: 'Remote work and daily life', ar: 'الشغل ريموت والحياة اليومية', keys: ['nomad', 'power', 'home-internet', 'time-zones', 'transport', 'raml-tram', 'weather', 'ramadan', 'gulf-clients', 'vs-cairo'] },
   { id: 'money', en: 'Freelancing and money', ar: 'الفريلانس والفلوس', keys: ['start-freelancing', 'ai-freelancers', 'tax', 'payments', 'banking'] },
-  { id: 'study', en: 'Studying', ar: 'المذاكرة', keys: ['study', 'alexu', 'aast'] },
+  { id: 'study', en: 'Studying', ar: 'المذاكرة', keys: ['study', 'baccalaureate', 'alexu', 'aast'] },
 ];
 
 export function byTopic(guides: Guide[], lang: Lang) {
