@@ -19,8 +19,8 @@ const { area } = Astro.props as { area: Area };
 const a = area[lang];
 const s = t(lang);
 const L = lang === 'ar'
-  ? { title: `الشغل في ${a.name}، إسكندرية`, vibe: 'الطابع', goodFor: 'تنفع لـ', watchOut: 'خد بالك من', getting: 'توصلها إزاي', landmarks: 'معالم قريبة', tip: 'نصيحة', other: 'مناطق تانية', guides: 'أدلة تفيدك', places: 'أماكن في المنطقة', placesSoon: 'بنراجع أماكن الكووركينج والكافيهات في المنطقة دي دلوقتي. تعرف مكان حلو؟', suggest: 'رشّحه' }
-  : { title: `Working in ${a.name}, Alexandria`, vibe: 'The feel', goodFor: 'Good for', watchOut: 'Watch out for', getting: 'Getting there', landmarks: 'Nearby landmarks', tip: 'Local tip', other: 'Other neighborhoods', guides: 'Useful guides', places: 'Places in this area', placesSoon: 'We are checking coworking spaces and cafés in this area now. Know a good one?', suggest: 'Suggest it' };
+  ? { title: `ورك سبيس وكافيهات للشغل في ${a.name}، إسكندرية`, vibe: 'الطابع', goodFor: 'تنفع لـ', watchOut: 'خد بالك من', getting: 'توصلها إزاي', landmarks: 'معالم قريبة', tip: 'نصيحة', other: 'مناطق تانية', guides: 'أدلة تفيدك', places: 'أماكن في المنطقة', placesSoon: 'بنراجع أماكن الكووركينج والكافيهات في المنطقة دي دلوقتي. تعرف مكان حلو؟', suggest: 'رشّحه' }
+  : { title: `Coworking & Work Cafés in ${a.name}, Alexandria`, vibe: 'The feel', goodFor: 'Good for', watchOut: 'Watch out for', getting: 'Getting there', landmarks: 'Nearby landmarks', tip: 'Local tip', other: 'Other neighborhoods', guides: 'Useful guides', places: 'Places in this area', placesSoon: 'We are checking coworking spaces and cafés in this area now. Know a good one?', suggest: 'Suggest it' };
 const guides = (await getGuides(lang)).filter((g) => ['neighborhoods', 'choose', 'compare', 'nomad'].includes(g.data.key)).slice(0, 3);
 const places = placesInArea(area.slug);
 const photoKey = AREA_PHOTOS[area.slug];

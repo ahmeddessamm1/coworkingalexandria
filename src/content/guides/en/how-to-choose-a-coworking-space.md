@@ -1,5 +1,5 @@
 ---
-title: "How to Choose a Coworking Space in Alexandria: A Practical Checklist"
+title: "How to Choose a Coworking Space in Alexandria, Egypt: A Practical Checklist"
 description: "What to check before you pay for a desk in Alexandria — internet backup, power, noise, location, hours and the real total cost."
 lang: en
 urlSlug: how-to-choose-a-coworking-space-in-alexandria

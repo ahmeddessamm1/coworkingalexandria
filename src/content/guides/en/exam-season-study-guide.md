@@ -1,5 +1,5 @@
 ---
-title: "Where to Study in Alexandria During Exam Season: A Student's Guide"
+title: "Places to Study in Alexandria During Exam Season: A Student's Guide"
 description: "How to find a quiet, affordable place to study in Alexandria during exams — libraries, study spaces, cafés, and how to make long study days work."
 lang: en
 urlSlug: where-to-study-in-alexandria-exam-season
