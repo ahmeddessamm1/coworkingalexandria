@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TOOLS } from '../../../data/tools';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const ar = lang === 'ar';
+const c = ar
+  ? { title: 'حاسبات للفريلانسرز واللي بيشتغلوا ريموت في مصر', desc: 'حاسبات مجانية بمصادر: ضريبة الفريلانسر في النظام المبسط ورسوم إنستاباي.', h1: 'الحاسبات', lead: 'حاسبات بسيطة بمصادر لأسئلة بتتكرر: ضريبتك هتبقى كام، والتحويل هيكلفك كام. كل حاسبة بتشرح الحساب بالأمثلة.' }
+  : { title: 'Calculators for Freelancers and Remote Workers in Egypt', desc: 'Free, sourced calculators: freelancer tax under the simplified regime and InstaPay transfer fees.', h1: 'Calculators', lead: 'Simple, sourced calculators for the questions that come up again and again: how much tax you will pay and what a transfer costs. Each one shows its working.' };
+const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: TOOLS.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${lang}/tools/${x.slug}/`, name: x[lang].name })) };
+---
+<Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/tools/', ar: '/ar/tools/' }} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container">
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container tool-list">
+      {TOOLS.map((x) => (
+        <article class="card">
+          <h3><a href={`/${lang}/tools/${x.slug}/`}>{x[lang].name}</a></h3>
+          <p>{x[lang].desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

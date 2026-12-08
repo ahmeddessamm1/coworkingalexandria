@@ -9,6 +9,7 @@ import { AREAS } from '../../data/areas';
 import { PLACES, placesInArea } from '../../data/places';
 import { SITE, LANGS, type Lang } from '../../site.config';
 import { t } from '../../i18n/ui';
+import { TOOLS } from '../../data/tools';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -115,6 +116,18 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: s.s
             </ul>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>{ar ? 'الحاسبات' : 'Calculators'}</h2><p>{ar ? 'أرقام بمصادرها لأسئلة الفلوس اللي بتتكرر.' : 'Sourced numbers for the money questions that keep coming up.'}</p></div>
+        <a class="more-link" href={`/${lang}/tools/`}>{ar ? 'كل الحاسبات' : 'All calculators'}</a>
+      </div>
+      <div class="tool-list">
+        {TOOLS.map((x) => <article class="card"><h3><a href={`/${lang}/tools/${x.slug}/`}>{x[lang].name}</a></h3><p>{x[lang].desc}</p></article>)}
       </div>
     </div>
   </section>

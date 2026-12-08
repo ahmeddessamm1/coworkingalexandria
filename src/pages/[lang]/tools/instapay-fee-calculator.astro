@@ -1,0 +1,185 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+import { instapayFee, egp, INSTAPAY } from '../../../lib/calc';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const ar = lang === 'ar';
+const s = t(lang);
+const path = `/${lang}/tools/instapay-fee-calculator/`;
+const url = `${SITE.url}${path}`;
+const updated = '2026-12-08';
+const examples = [100, 500, 1000, 2500, 5000, 10000, 20000, 50000, 70000].map((a) => ({ a, fee: instapayFee(a) }));
+
+const C = ar
+  ? {
+      title: 'حاسبة رسوم إنستاباي 2026: التحويل هيكلفك كام؟',
+      desc: 'احسب رسوم التحويل على إنستاباي: 0.1% من المبلغ، أقل حاجة 50 قرش وأقصى حاجة 20 جنيه لكل تحويل من أول أبريل 2025. بأمثلة وحدود التحويل.',
+      h1: 'حاسبة رسوم إنستاباي',
+      lead: 'من أول أبريل 2025، إنستاباي بياخد 0.1% من كل تحويل، أقل حاجة 50 قرش وأقصى حاجة 20 جنيه. اكتب المبلغ وشوف الرسوم.',
+      amount: 'مبلغ التحويل (جنيه)', count: 'عدد التحويلات في الشهر', countHint: 'اختياري، عشان تشوف إجمالي الشهر',
+      fee: 'رسوم التحويل الواحد', rate: 'النسبة الفعلية', month: 'رسوم الشهر', total: 'إجمالي اللي هيتخصم',
+      noteMin: 'التحويلات لحد 500 جنيه بتدفع الحد الأدنى: 50 قرش.', noteMax: 'وصلت للحد الأقصى: أي تحويل فوق 20,000 جنيه رسومه 20 جنيه بس.', noteMid: 'بين 500 و20,000 جنيه الرسوم 0.1% بالظبط.',
+      limitFlag: 'فوق الحد المذكور للتحويل الواحد (70,000 جنيه)',
+      howTitle: 'الرسوم بتتحسب إزاي', how: ['الرسوم = 0.1% من مبلغ التحويل.', 'لو الناتج أقل من 50 قرش، بتدفع 50 قرش.', 'لو الناتج أكتر من 20 جنيه، بتدفع 20 جنيه بس.'],
+      howNote: 'يعني: أي تحويل لحد 500 جنيه بـ50 قرش، ومن 500 لـ20,000 جنيه بـ0.1%، وفوق 20,000 جنيه بـ20 جنيه ثابتة.',
+      exTitle: 'أمثلة', colAmount: 'المبلغ', colFee: 'الرسوم', colRate: 'النسبة الفعلية',
+      limitsTitle: 'حدود التحويل', limits: 'إيجيبت إندبندنت نشرت إن الحد الأقصى 70,000 جنيه للتحويل الواحد، و120,000 جنيه في اليوم، و400,000 جنيه في الشهر. البنوك ممكن تحط حدود مختلفة، فاتأكد من بنكك.',
+      tipsTitle: 'لو إنت فريلانسر', tips: ['اجمع المدفوعات الصغيرة في تحويل واحد لو ينفع: عشرة تحويلات بـ100 جنيه بتدفع 5 جنيه رسوم، وتحويل واحد بـ1,000 جنيه بيدفع جنيه واحد.', 'التحويلات الكبيرة أوفر نسبياً: تحويل 50,000 جنيه بيدفع 20 جنيه بس، يعني 0.04%.', 'إنستاباي للتحويل جوّه مصر بالجنيه. لاستلام فلوس من عملاء برّه شوف [دليل استلام الفلوس من برّه](/ar/guides/getting-paid-from-abroad-freelancer-egypt/).'],
+      contextTitle: 'إنستاباي بالأرقام', context: 'المعاملات على شبكة المدفوعات اللحظية وتطبيق إنستاباي عدّت 2.4 مليار معاملة بقيمة حوالي 7 تريليون جنيه لحد سبتمبر 2026 (الأهرام أونلاين)، وكان عدد العملاء المسجلين حوالي 22 مليون في آخر الربع التاني من 2026 (إيجيبت توداي). وعرب فاينانس نشرت إن إنستاباي بقى بيكسب بعد سنة من تطبيق الرسوم.',
+      faqTitle: 'أسئلة شائعة',
+      faq: [
+        { q: 'رسوم إنستاباي كام في 2026؟', a: '0.1% من مبلغ التحويل، بحد أدنى 50 قرش وحد أقصى 20 جنيه لكل تحويل. الرسوم دي مطبقة من أول أبريل 2025.' },
+        { q: 'تحويل 1,000 جنيه على إنستاباي رسومه كام؟', a: 'جنيه واحد (0.1% من 1,000). وتحويل 500 جنيه أو أقل رسومه 50 قرش، وأي تحويل فوق 20,000 جنيه رسومه 20 جنيه.' },
+        { q: 'أقصى مبلغ أقدر أحوله؟', a: 'إيجيبت إندبندنت نشرت إن الحد 70,000 جنيه للتحويل الواحد، و120,000 في اليوم، و400,000 في الشهر. بنكك ممكن يكون ليه حد مختلف.' },
+        { q: 'مين بيدفع الرسوم؟', a: 'الرسوم بتتحسب على كل تحويل. شوف شاشة التأكيد في التطبيق قبل ما توافق عشان تعرف الرسوم المظبوطة على العملية بتاعتك.' },
+      ],
+      sourcesTitle: 'المصادر', sourcesNote: 'الرسوم والحدود بتتغير بقرارات البنك المركزي والبنوك. اتأكد من التطبيق أو بنكك قبل ما تعتمد على الأرقام دي.',
+      related: 'ليها علاقة', relatedLinks: [['/ar/guides/getting-paid-from-abroad-freelancer-egypt/', 'استلام الفلوس من برّه'], ['/ar/guides/banking-for-freelancers-in-egypt/', 'البنوك للفريلانسرز'], ['/ar/tools/', 'كل الحاسبات']],
+      crumbs: 'الحاسبات', updatedLabel: 'آخر مراجعة: 8 ديسمبر 2026',
+    }
+  : {
+      title: 'InstaPay Fee Calculator 2026: What Does a Transfer Cost?',
+      desc: 'Work out InstaPay transfer fees: 0.1% of the amount, minimum EGP 0.50 and maximum EGP 20 per transfer since 1 April 2025. With examples and transfer limits.',
+      h1: 'InstaPay fee calculator',
+      lead: 'Since 1 April 2025, InstaPay charges 0.1% of each transfer, with a minimum of EGP 0.50 and a maximum of EGP 20. Enter an amount to see the fee.',
+      amount: 'Transfer amount (EGP)', count: 'Transfers per month', countHint: 'Optional, to see your monthly total',
+      fee: 'Fee per transfer', rate: 'Effective rate', month: 'Monthly fees', total: 'Total leaving your account',
+      noteMin: 'Transfers up to EGP 500 pay the minimum fee of EGP 0.50.', noteMax: 'You have hit the cap: any transfer above EGP 20,000 pays only EGP 20.', noteMid: 'Between EGP 500 and EGP 20,000 the fee is exactly 0.1%.',
+      limitFlag: 'Above the reported per-transfer limit (EGP 70,000)',
+      howTitle: 'How the fee is calculated', how: ['Fee = 0.1% of the transfer amount.', 'If that is less than EGP 0.50, you pay EGP 0.50.', 'If that is more than EGP 20, you pay EGP 20.'],
+      howNote: 'So every transfer up to EGP 500 costs EGP 0.50, transfers from EGP 500 to EGP 20,000 cost 0.1%, and anything above EGP 20,000 costs a flat EGP 20.',
+      exTitle: 'Worked examples', colAmount: 'Amount', colFee: 'Fee', colRate: 'Effective rate',
+      limitsTitle: 'Transfer limits', limits: 'Egypt Independent reports a maximum of EGP 70,000 per transfer, EGP 120,000 a day and EGP 400,000 a month. Banks can set their own limits, so check with yours.',
+      tipsTitle: 'If you are a freelancer', tips: ['Batch small payments where you can: ten transfers of EGP 100 cost EGP 5 in fees, one transfer of EGP 1,000 costs EGP 1.', 'Large transfers are relatively cheap: EGP 50,000 costs EGP 20, an effective 0.04%.', 'InstaPay moves Egyptian pounds inside Egypt. For money from clients abroad, see [getting paid from abroad](/en/guides/getting-paid-from-abroad-freelancer-egypt/).'],
+      contextTitle: 'InstaPay in numbers', context: 'Transactions on the Instant Payment Network and the InstaPay app passed 2.4 billion, worth about EGP 7 trillion, through September 2026 (Ahram Online), and the network had about 22 million registered customers at the end of Q2 2026 (Egypt Today). Arab Finance reported that InstaPay turned profitable a year after the fees began.',
+      faqTitle: 'Frequently asked questions',
+      faq: [
+        { q: 'How much are InstaPay fees in 2026?', a: '0.1% of the transfer amount, with a minimum of EGP 0.50 and a maximum of EGP 20 per transfer. These fees have applied since 1 April 2025.' },
+        { q: 'What is the fee to send EGP 1,000 on InstaPay?', a: 'EGP 1 (0.1% of 1,000). A transfer of EGP 500 or less costs EGP 0.50, and any transfer above EGP 20,000 costs EGP 20.' },
+        { q: 'What is the most I can send?', a: 'Egypt Independent reports limits of EGP 70,000 per transfer, EGP 120,000 a day and EGP 400,000 a month. Your bank may set different limits.' },
+        { q: 'Who pays the fee?', a: 'The fee is charged per transfer. Check the confirmation screen in the app before you approve, which shows the exact charge for your transaction.' },
+      ],
+      sourcesTitle: 'Sources', sourcesNote: 'Fees and limits change with Central Bank and bank decisions. Check the app or your bank before relying on these figures.',
+      related: 'Related', relatedLinks: [['/en/guides/getting-paid-from-abroad-freelancer-egypt/', 'Getting paid from abroad'], ['/en/guides/banking-for-freelancers-in-egypt/', 'Banking for freelancers'], ['/en/tools/', 'All calculators']],
+      crumbs: 'Calculators', updatedLabel: 'Last checked: 8 December 2026',
+    };
+
+const sources = [
+  { title: 'InstaPay now charging transfer fees', publisher: 'Egyptian Streets, 3 April 2025', url: 'https://egyptianstreets.com/2025/04/03/instapay-now-charging-transfer-fees' },
+  { title: 'InstaPay transfer limits per transaction, day and month', publisher: 'Egypt Independent', url: 'https://www.egyptindependent.com/?p=2782153' },
+  { title: 'Egypt instant payment transactions exceed EGP 7 tln through September 2026: CBE', publisher: 'Ahram Online', url: 'https://english.ahram.org.eg/News/581997.aspx' },
+  { title: "Egypt's instant payment transactions reach LE 4.33TN in Q2 2026", publisher: 'Egypt Today', url: 'https://www.egypttoday.com/Article/3/149807/Egypt’s-instant-payment-transactions-reach-LE-4-33TN-in-Q2' },
+  { title: 'InstaPay turns profitable a year after transfer fee rollout', publisher: 'Arab Finance', url: 'https://arabfinance.com/en/news/newdetails/instapay-turns-profitable-a-year-after-transfer-fee-rollout' },
+];
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: C.h1, url, inLanguage: lang, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EGP' }, description: C.desc, dateModified: updated },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.breadcrumbHome, item: `${SITE.url}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: C.crumbs, item: `${SITE.url}/${lang}/tools/` },
+    { '@type': 'ListItem', position: 3, name: C.h1, item: url },
+  ] },
+];
+const money = (n: number, d = 2) => (ar ? `${egp(n, d)} جنيه` : `EGP ${egp(n, d)}`);
+const md = (x: string) => x.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+---
+<Base lang={lang} title={C.title} description={C.desc} alternates={{ en: '/en/tools/instapay-fee-calculator/', ar: '/ar/tools/instapay-fee-calculator/' }} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li><li><a href={`/${lang}/tools/`}>{C.crumbs}</a></li><li aria-current="page">{C.h1}</li></ol></nav>
+      <h1>{C.h1}</h1>
+      <p class="lead">{C.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <form class="calc" id="instapay" data-lang={lang} onsubmit="return false">
+        <div class="calc-bar" aria-hidden="true"><span>{ar ? 'رسوم التحويل' : 'Fee per transfer'}</span><strong data-bar>…</strong></div>
+        <div class="calc-in">
+          <label for="ip-amount">{C.amount}<input id="ip-amount" type="number" inputmode="decimal" min="0" step="any" value="1000" /></label>
+          <div class="presets" role="group" aria-label={C.amount}>
+            {[200, 1000, 5000, 20000, 50000].map((v) => <button type="button" data-set={v}>{egp(v, 0)}</button>)}
+          </div>
+          <label for="ip-count">{C.count}<span class="hint">{C.countHint}</span><input id="ip-count" type="number" inputmode="numeric" min="0" step="1" value="20" /></label>
+        </div>
+        <div class="calc-out" role="status" aria-live="polite">
+          <span class="label">{C.fee}</span>
+          <span class="big" data-out="fee">{money(instapayFee(1000))}</span>
+          <dl>
+            <dt>{C.rate}</dt><dd data-out="rate">0.1%</dd>
+            <dt>{C.total}</dt><dd data-out="total">{money(1000 + instapayFee(1000))}</dd>
+            <dt>{C.month}</dt><dd data-out="month">{money(20 * instapayFee(1000))}</dd>
+          </dl>
+          <p class="calc-note" data-out="note">{C.noteMid}</p>
+          <span class="flag" data-out="flag" hidden>{C.limitFlag}</span>
+        </div>
+      </form>
+
+      <div class="prose">
+        <h2>{C.howTitle}</h2>
+        <ol>{C.how.map((x) => <li>{x}</li>)}</ol>
+        <p>{C.howNote}</p>
+        <h2>{C.exTitle}</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">{C.colAmount}</th><th scope="col">{C.colFee}</th><th scope="col">{C.colRate}</th></tr></thead>
+            <tbody>{examples.map((e) => <tr><td class="num">{money(e.a, 0)}</td><td class="num">{money(e.fee)}</td><td class="num">{((e.fee / e.a) * 100).toFixed(e.fee / e.a < 0.001 ? 3 : 2)}%</td></tr>)}</tbody>
+          </table>
+        </div>
+        <h2>{C.limitsTitle}</h2>
+        <p>{C.limits}</p>
+        <h2>{C.tipsTitle}</h2>
+        <ul>{C.tips.map((x) => <li set:html={md(x)} />)}</ul>
+        <h2>{C.contextTitle}</h2>
+        <p>{C.context}</p>
+        <section class="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">{C.faqTitle}</h2>
+          {C.faq.map((f) => <div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+        </section>
+        <section class="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">{C.sourcesTitle}</h2>
+          <p>{C.sourcesNote} {C.updatedLabel}.</p>
+          <ol>{sources.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.title}</a>, {x.publisher}</li>)}</ol>
+        </section>
+        <p style="margin-top:2rem;"><strong>{C.related}:</strong> {C.relatedLinks.map(([h, l], i) => <>{i > 0 && ' · '}<a href={h}>{l}</a></>)}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { instapayFee, egp } from '../../../lib/calc';
+  const form = document.getElementById('instapay') as HTMLFormElement | null;
+  if (form) {
+    const ar = form.dataset.lang === 'ar';
+    const amount = form.querySelector('#ip-amount') as HTMLInputElement;
+    const count = form.querySelector('#ip-count') as HTMLInputElement;
+    const out = (k: string) => form.querySelector(`[data-out="${k}"]`) as HTMLElement;
+    const notes = ar
+      ? { min: 'التحويلات لحد 500 جنيه بتدفع الحد الأدنى: 50 قرش.', max: 'وصلت للحد الأقصى: أي تحويل فوق 20,000 جنيه رسومه 20 جنيه بس.', mid: 'بين 500 و20,000 جنيه الرسوم 0.1% بالظبط.' }
+      : { min: 'Transfers up to EGP 500 pay the minimum fee of EGP 0.50.', max: 'You have hit the cap: any transfer above EGP 20,000 pays only EGP 20.', mid: 'Between EGP 500 and EGP 20,000 the fee is exactly 0.1%.' };
+    const money = (n: number) => (ar ? `${egp(n)} جنيه` : `EGP ${egp(n)}`);
+    const run = () => {
+      const a = Math.max(0, Number(amount.value) || 0);
+      const n = Math.max(0, Math.floor(Number(count.value) || 0));
+      const fee = instapayFee(a);
+      out('fee').textContent = money(fee);
+      out('rate').textContent = a > 0 ? `${((fee / a) * 100).toFixed(fee / a < 0.001 ? 3 : 2)}%` : '—';
+      out('total').textContent = money(a + fee);
+      out('month').textContent = money(fee * n);
+      out('note').textContent = a <= 0 ? '' : a <= 500 ? notes.min : a >= 20000 ? notes.max : notes.mid;
+      out('flag').hidden = !(a > 70000);
+    };
+    const bar = form.querySelector('[data-bar]') as HTMLElement;
+    const sync = () => { bar.textContent = out('fee').textContent; };
+    form.addEventListener('input', () => { run(); sync(); });
+    form.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) => b.addEventListener('click', () => { amount.value = b.dataset.set ?? ''; run(); sync(); }));
+    run();
+    sync();
+  }
+</script>

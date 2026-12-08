@@ -1,0 +1,191 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+import { simplifiedTax, SIMPLIFIED, egp, pct } from '../../../lib/calc';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const ar = lang === 'ar';
+const s = t(lang);
+const url = `${SITE.url}/${lang}/tools/freelancer-tax-calculator/`;
+const updated = '2026-12-08';
+const money = (n: number, d = 0) => (ar ? `${egp(n, d)} جنيه` : `EGP ${egp(n, d)}`);
+const start = 60000 * 12;
+const r0 = simplifiedTax(start);
+
+const C = ar
+  ? {
+      title: 'حاسبة ضريبة الفريلانسر في مصر 2026: النظام المبسط (قانون 6 لسنة 2025)',
+      desc: 'احسب ضريبة الدخل في النظام الضريبي المبسط للمشروعات الصغيرة والفريلانسرز: من 0.4% لـ1.5% من رقم الأعمال السنوي لحد 20 مليون جنيه حسب الشريحة.',
+      h1: 'حاسبة ضريبة الفريلانسر (النظام المبسط)',
+      lead: 'بقانون 6 لسنة 2025، المشروعات الصغيرة والفريلانسرز اللي رقم أعمالهم السنوي لحد 20 مليون جنيه يقدروا يدفعوا ضريبة الدخل كنسبة ثابتة من رقم الأعمال. اكتب دخلك وشوف التقدير.',
+      amount: 'رقم الأعمال (الإيراد الإجمالي)', per: 'الفترة', perMonth: 'في الشهر', perYear: 'في السنة', hint: 'إجمالي اللي بتقبضه من شغلك قبل أي مصاريف',
+      tax: 'الضريبة السنوية التقديرية', rate: 'نسبة الشريحة', monthly: 'في الشهر تقريباً', yearly: 'رقم الأعمال في السنة', next: 'الشريحة الجاية تبدأ من',
+      over: 'فوق 20 مليون جنيه في السنة النظام المبسط مش بينطبق.',
+      cliff: (gap: string, from: string, to: string, extra: string) => `فاضلك ${gap} على الشريحة الجاية. لو عديتها، النسبة على رقم أعمالك كله بتطلع من ${from} لـ${to}، يعني حوالي ${extra} ضريبة زيادة.`,
+      bracketsTitle: 'الشرائح', colTurnover: 'رقم الأعمال السنوي', colRate: 'النسبة', colMax: 'أقصى ضريبة في الشريحة',
+      ranges: ['أقل من 500,000 جنيه', 'من 500,000 لأقل من 2 مليون', 'من 2 مليون لأقل من 3 مليون', 'من 3 مليون لأقل من 10 مليون', 'من 10 مليون لـ20 مليون'],
+      bracketsNote: 'دي الشرائح زي ما بيشرحها ملخصات مكاتب المحاماة والمحاسبة للقانون. اتأكد من النص الرسمي أو من محاسبك.',
+      edgeTitle: 'خد بالك من حدود الشرائح', edge: 'النسبة بتتحسب على رقم أعمالك كله، مش على الجزء اللي فوق الحد بس، زي ما الملخصات بتشرح القانون. مثال: رقم أعمال 1,990,000 جنيه × 0.5% = 9,950 جنيه. رقم أعمال 2,000,000 جنيه × 0.75% = 15,000 جنيه. يعني 10,000 جنيه دخل زيادة بتكلفك 5,050 جنيه ضريبة زيادة. لو قريب من حد شريحة، اتكلم مع محاسب.',
+      whoTitle: 'مين ينفعله النظام ده', who: ['القانون 6 لسنة 2025 شغال من أول مارس 2025.', 'للمشروعات اللي رقم أعمالها السنوي ميزيدش عن 20 مليون جنيه، ومنهم الأفراد اللي شغالين لحسابهم ومسجلين في الضرايب.', 'قرار وزير المالية رقم 420 لسنة 2025 حط إجراءات التطبيق.', 'من المزايا المذكورة: دفاتر وإقرارات أبسط، وإعفاءات من بعض الضرايب والرسوم.'],
+      notTitle: 'الحاسبة دي مش بتحسب', not: ['ضريبة القيمة المضافة لو إنت مسجل فيها.', 'التأمينات الاجتماعية.', 'إن كان النظام العادي أوفر ليك: النظام العادي بيحسب الضريبة على صافي الربح بنسب تصاعدية، فاللي هامش ربحهم صغير ممكن يختلف حسابهم. شوف [دليل ضرايب الفريلانسرز](/ar/guides/freelancer-taxes-egypt-simplified-tax-regime/).'],
+      faqTitle: 'أسئلة شائعة',
+      faq: [
+        { q: 'الفريلانسر بيدفع ضريبة كام في النظام المبسط؟', a: 'من 0.4% لـ1.5% من رقم الأعمال السنوي حسب الشريحة، للي رقم أعمالهم لحد 20 مليون جنيه، بقانون 6 لسنة 2025.' },
+        { q: 'النسبة بتتحسب على الإيراد ولا على الربح؟', a: 'على رقم الأعمال، يعني الإيراد الإجمالي، حسب ملخصات القانون. عشان كده الحساب سهل، بس مش بيخصم مصاريفك.' },
+        { q: 'لو رقم أعمالي عدّى 20 مليون؟', a: 'النظام المبسط مش بينطبق. ملخصات القانون بتذكر إن تجاوز لحد 20% مرة واحدة في خمس سنين مسموح بيه. اتكلم مع محاسب.' },
+        { q: 'لسه محتاج محاسب؟', a: 'غالباً أيوه: للتسجيل والإقرارات ومعرفة إن كانت القيمة المضافة بتنطبق عليك. الحاسبة دي تقدير مش استشارة ضريبية.' },
+      ],
+      sourcesTitle: 'المصادر', sourcesNote: 'الحاسبة تقدير مش استشارة ضريبية. القوانين والقرارات بتتغير؛ اتأكد من مصلحة الضرايب أو محاسب مرخّص.',
+      crumbs: 'الحاسبات', updatedLabel: 'آخر مراجعة: 8 ديسمبر 2026',
+    }
+  : {
+      title: 'Freelancer Tax Calculator Egypt 2026: Simplified Regime (Law 6/2025)',
+      desc: 'Estimate income tax under Egypt’s simplified regime for small businesses and freelancers: 0.4% to 1.5% of annual turnover up to EGP 20 million, by bracket.',
+      h1: 'Freelancer tax calculator (simplified regime)',
+      lead: 'Under Law No. 6 of 2025, small businesses and freelancers with annual turnover up to EGP 20 million can pay income tax as a flat percentage of turnover. Enter your income to estimate it.',
+      amount: 'Turnover (gross income)', per: 'Period', perMonth: 'per month', perYear: 'per year', hint: 'Everything you are paid for your work, before expenses',
+      tax: 'Estimated annual tax', rate: 'Bracket rate', monthly: 'About per month', yearly: 'Turnover per year', next: 'Next bracket starts at',
+      over: 'Above EGP 20 million a year, the simplified regime does not apply.',
+      cliff: (gap: string, from: string, to: string, extra: string) => `You are ${gap} below the next bracket. Crossing it raises the rate on your whole turnover from ${from} to ${to}, about ${extra} more tax.`,
+      bracketsTitle: 'The brackets', colTurnover: 'Annual turnover', colRate: 'Rate', colMax: 'Tax at the top of the bracket',
+      ranges: ['Less than EGP 500,000', 'EGP 500,000 to under 2 million', 'EGP 2 million to under 3 million', 'EGP 3 million to under 10 million', 'EGP 10 million to 20 million'],
+      bracketsNote: 'These are the brackets as law and accounting firms summarise the law. Check the official text or your accountant.',
+      edgeTitle: 'Watch the bracket edges', edge: 'The rate applies to your whole turnover, not just the part above a threshold, as the law is summarised. Example: turnover of EGP 1,990,000 × 0.5% = EGP 9,950. Turnover of EGP 2,000,000 × 0.75% = EGP 15,000. So EGP 10,000 more income costs EGP 5,050 more tax. If you are close to a threshold, talk to an accountant.',
+      whoTitle: 'Who can use it', who: ['Law No. 6 of 2025 has applied since 1 March 2025.', 'It covers enterprises with annual turnover of no more than EGP 20 million, including individuals working for themselves who are registered for tax.', 'Finance Minister’s Decision No. 420 of 2025 sets out how it is applied.', 'Reported benefits include simpler books and filings and exemptions from some other taxes and fees.'],
+      notTitle: 'What this calculator leaves out', not: ['VAT, if you are registered for it.', 'Social insurance.', 'Whether the standard regime would cost you less: it taxes net profit at progressive rates, so people with low profit margins may come out differently. See our [freelancer tax guide](/en/guides/freelancer-taxes-egypt-simplified-tax-regime/).'],
+      faqTitle: 'Frequently asked questions',
+      faq: [
+        { q: 'What tax do freelancers pay under the simplified regime?', a: 'Between 0.4% and 1.5% of annual turnover depending on the bracket, for turnover up to EGP 20 million, under Law No. 6 of 2025.' },
+        { q: 'Is the rate applied to income or profit?', a: 'To turnover, meaning gross income, according to summaries of the law. That keeps it simple, but your expenses are not deducted.' },
+        { q: 'What if my turnover goes above EGP 20 million?', a: 'The simplified regime no longer applies. Summaries of the law mention that one excess of up to 20% within five years is tolerated. Talk to an accountant.' },
+        { q: 'Do I still need an accountant?', a: 'Usually yes: for registration, filings and checking whether VAT applies to you. This calculator is an estimate, not tax advice.' },
+      ],
+      sourcesTitle: 'Sources', sourcesNote: 'This calculator is an estimate, not tax advice. Laws and decisions change; confirm with the Egyptian Tax Authority or a licensed accountant.',
+      crumbs: 'Calculators', updatedLabel: 'Last checked: 8 December 2026',
+    };
+
+const sources = [
+  { title: 'Egypt introduces tax incentives and benefits for small enterprises', publisher: 'EY Global Tax Alert, 28 February 2025', url: 'https://www.ey.com/en_gl/technical/tax-alerts/egypt-introduces-tax-incentives-and-benefits-for-small-enterprises' },
+  { title: 'New tax incentives in Law No. 6 of 2025 for small businesses', publisher: 'Mondaq', url: 'https://www.mondaq.com/tax-authorities/1791346/new-tax-incentives-in-law-no-6-of-2025-for-small-businesses' },
+  { title: "New tax incentives for SMEs: understanding Egypt's Law No. 6 of 2025", publisher: 'Riad & Riad Law Firm', url: 'https://riad-riad.com/new-tax-incentives-for-smes-understanding-egypts-law-no-6-of-2025/' },
+  { title: 'Official Gazette issue publishing Law No. 6 of 2025 (Arabic, PDF)', publisher: 'Financial Regulatory Authority', url: 'https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf' },
+  { title: 'Simplified tax regime marks major step in supporting small businesses: ETA chief', publisher: 'Daily News Egypt', url: 'https://www.dailynewsegypt.com/?p=851383' },
+  { title: 'كيف يستفيد الممولين من النظام الضريبي المبسط للمشروعات التي لا تتجاوز أعمالها السنوية 20 مليون جنيه؟', publisher: 'مصراوي', url: 'https://www.masrawy.com/news/news_economy/details/2025/11/12/2889255/كيف-يستفيد-الممولين-من-النظام-الضريبي-المبسط-للمشروعات-التي-لا-تتجاوز-أعمالها' },
+];
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: C.h1, url, inLanguage: lang, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EGP' }, description: C.desc, dateModified: updated },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.breadcrumbHome, item: `${SITE.url}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: C.crumbs, item: `${SITE.url}/${lang}/tools/` },
+    { '@type': 'ListItem', position: 3, name: C.h1, item: url },
+  ] },
+];
+const md = (x: string) => x.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+---
+<Base lang={lang} title={C.title} description={C.desc} alternates={{ en: '/en/tools/freelancer-tax-calculator/', ar: '/ar/tools/freelancer-tax-calculator/' }} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li><li><a href={`/${lang}/tools/`}>{C.crumbs}</a></li><li aria-current="page">{C.h1}</li></ol></nav>
+      <h1>{C.h1}</h1>
+      <p class="lead">{C.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <form class="calc" id="stax" data-lang={lang} onsubmit="return false">
+        <div class="calc-bar" aria-hidden="true"><span>{ar ? 'الضريبة السنوية' : 'Estimated annual tax'}</span><strong data-bar>…</strong></div>
+        <div class="calc-in">
+          <label for="st-amount">{C.amount}<span class="hint">{C.hint}</span><input id="st-amount" type="number" inputmode="decimal" min="0" step="any" value="60000" /></label>
+          <label for="st-per">{C.per}<select id="st-per"><option value="12" selected>{C.perMonth}</option><option value="1">{C.perYear}</option></select></label>
+        </div>
+        <div class="calc-out" role="status" aria-live="polite">
+          <span class="label">{C.tax}</span>
+          <span class="big" data-out="tax">{money(r0.tax)}</span>
+          <dl>
+            <dt>{C.rate}</dt><dd data-out="rate">{pct(r0.rate)}</dd>
+            <dt>{C.monthly}</dt><dd data-out="monthly">{money(r0.tax / 12)}</dd>
+            <dt>{C.yearly}</dt><dd data-out="yearly">{money(start)}</dd>
+            <dt>{C.next}</dt><dd data-out="next">{money(SIMPLIFIED[r0.index].upTo)}</dd>
+          </dl>
+          <p class="calc-note" data-out="note"></p>
+        </div>
+      </form>
+
+      <div class="prose">
+        <h2>{C.bracketsTitle}</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">{C.colTurnover}</th><th scope="col">{C.colRate}</th><th scope="col">{C.colMax}</th></tr></thead>
+            <tbody>{SIMPLIFIED.map((b, i) => <tr><td>{C.ranges[i]}</td><td class="num">{pct(b.rate)}</td><td class="num">{ar ? 'لحد ' : 'up to '}{money(b.upTo * b.rate)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>{C.bracketsNote}</p>
+        <h2>{C.edgeTitle}</h2>
+        <p>{C.edge}</p>
+        <h2>{C.whoTitle}</h2>
+        <ul>{C.who.map((x) => <li>{x}</li>)}</ul>
+        <h2>{C.notTitle}</h2>
+        <ul>{C.not.map((x) => <li set:html={md(x)} />)}</ul>
+        <section class="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">{C.faqTitle}</h2>
+          {C.faq.map((f) => <div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+        </section>
+        <section class="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">{C.sourcesTitle}</h2>
+          <p>{C.sourcesNote} {C.updatedLabel}.</p>
+          <ol>{sources.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.title}</a>, {x.publisher}</li>)}</ol>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { simplifiedTax, SIMPLIFIED, SIMPLIFIED_CEILING, egp, pct } from '../../../lib/calc';
+  const form = document.getElementById('stax') as HTMLFormElement | null;
+  if (form) {
+    const ar = form.dataset.lang === 'ar';
+    const amount = form.querySelector('#st-amount') as HTMLInputElement;
+    const per = form.querySelector('#st-per') as HTMLSelectElement;
+    const out = (k: string) => form.querySelector(`[data-out="${k}"]`) as HTMLElement;
+    const money = (n: number, d = 0) => (ar ? `${egp(n, d)} جنيه` : `EGP ${egp(n, d)}`);
+    const over = ar ? 'فوق 20 مليون جنيه في السنة النظام المبسط مش بينطبق.' : 'Above EGP 20 million a year, the simplified regime does not apply.';
+    const cliff = (gap: string, from: string, to: string, extra: string) => ar
+      ? `فاضلك ${gap} على الشريحة الجاية. لو عديتها، النسبة على رقم أعمالك كله بتطلع من ${from} لـ${to}، يعني حوالي ${extra} ضريبة زيادة.`
+      : `You are ${gap} below the next bracket. Crossing it raises the rate on your whole turnover from ${from} to ${to}, about ${extra} more tax.`;
+    const run = () => {
+      const year = Math.max(0, Number(amount.value) || 0) * Number(per.value);
+      const r = simplifiedTax(year);
+      out('yearly').textContent = money(year);
+      if (!r.eligible) {
+        out('tax').textContent = '—'; out('rate').textContent = '—'; out('monthly').textContent = '—'; out('next').textContent = '—';
+        out('note').textContent = over; return;
+      }
+      out('tax').textContent = money(r.tax);
+      out('rate').textContent = pct(r.rate);
+      out('monthly').textContent = money(r.tax / 12);
+      const last = r.index === SIMPLIFIED.length - 1;
+      out('next').textContent = last ? money(SIMPLIFIED_CEILING) : money(SIMPLIFIED[r.index].upTo);
+      let note = '';
+      if (!last) {
+        const edge = SIMPLIFIED[r.index].upTo;
+        const gap = edge - year;
+        if (year > 0 && gap <= edge * 0.1) {
+          const extra = edge * SIMPLIFIED[r.index + 1].rate - year * r.rate;
+          note = cliff(money(gap), pct(r.rate), pct(SIMPLIFIED[r.index + 1].rate), money(extra));
+        }
+      }
+      out('note').textContent = note;
+    };
+    const bar = form.querySelector('[data-bar]') as HTMLElement;
+    const sync = () => { bar.textContent = out('tax').textContent; };
+    form.addEventListener('input', () => { run(); sync(); });
+    run();
+    sync();
+  }
+</script>
