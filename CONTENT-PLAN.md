@@ -7,7 +7,7 @@ for facts, and a reason to exist. Each batch = ~10 guides × 2 languages = ~20 p
 ## Live (8 Dec 2026): 104 pages
 - 20 guides × EN/AR (10 with FAQ sections)
 - 12 neighborhood hubs × EN/AR + 2 indexes
-- 13 place pages (incl. The Circle — affiliated, disclosed) × EN/AR + 2 indexes
+- 13 place pages (incl. The Circle) × EN/AR + 2 indexes
 - Glossary × EN/AR; home, guides index, about, suggest × EN/AR + root; llms.txt, RSS, sitemaps
 
 ## Biggest lever: real place data (needs owner approval)

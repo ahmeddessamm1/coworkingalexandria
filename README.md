@@ -1,6 +1,6 @@
 # coworkingalexandria.com
 
-Independent bilingual (English / Egyptian Arabic) guide to coworking spaces, work-friendly cafés and study spots in Alexandria, Egypt.
+Bilingual (English / Egyptian Arabic) guide to coworking spaces, work-friendly cafés and study spots in Alexandria, Egypt.
 
 - **Stack:** [Astro](https://astro.build) static site → Cloudflare Pages
 - **Content:** `src/content/guides/{en,ar}/*.md` — each guide has an EN and AR version sharing the same `key`

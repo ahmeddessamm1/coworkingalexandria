@@ -35,7 +35,7 @@ const c = ar
       lead: 'لو بتذاكر أو بتشتغل بالليل: الأماكن اللي في دليلنا وفيها مواعيد منشورة 24 ساعة أو لبعد نص الليل. بنضيف أماكن تانية بس لما مواعيدها تبقى ليها مصدر.',
       fAll: 'فروع 24 ساعة', fLate: 'لبعد نص الليل', fMembers: 'أماكن 24 ساعة للمشتركين',
       allTitle: 'مفتوح 24 ساعة', lateTitle: 'مفتوح لبعد نص الليل', membersTitle: '24 ساعة للمشتركين الشهري', membersText: 'المساحات دي بتدي المشتركين الشهري دخول 24 ساعة طول الأسبوع. الزوار بيوم واحد بيدخلوا في المواعيد العادية بس.', lateNoTitle: 'بيفتح لوقت متأخر (المواعيد مش منشورة)',
-      hours: 'المواعيد', map: 'افتح في خرايط جوجل', page: 'صفحة المكان', disclosure: 'إفصاح: ليه علاقة بصاحب الموقع',
+      hours: 'المواعيد', map: 'افتح في خرايط جوجل', page: 'صفحة المكان',
       tipsTitle: 'نصايح للشغل بالليل', tips: ['اتأكد من المواعيد قبل ما تنزل: المواعيد بتتغير، خصوصاً في رمضان والإجازات.', 'بعد نص الليل، التطبيقات أأمن وأسهل من إنك تدوّر على تاكسي في الشارع، وشارك رحلتك مع حد.', 'في موسم الامتحانات الكراسي بتتملي بدري حتى بالليل. شوف [دليل المذاكرة في الامتحانات](/ar/guides/where-to-study-in-alexandria-exam-season/).', 'لو محتاج تشتغل بالليل بانتظام، اشتراك شهري في مكان بيدي دخول 24 ساعة غالباً أريح وأهدى من كافيه.'],
       faqTitle: 'أسئلة شائعة',
       faq: [
@@ -53,7 +53,7 @@ const c = ar
       lead: 'Studying or working at night? These are the places in our directory with published hours of 24 hours or past midnight. We only add a place when its hours have a source.',
       fAll: 'branches open 24 hours', fLate: 'open past midnight', fMembers: 'spaces with 24/7 member access',
       allTitle: 'Open 24 hours', lateTitle: 'Open past midnight', membersTitle: '24/7 for monthly members', membersText: 'These spaces give monthly members access around the clock. Day visitors use normal opening hours.', lateNoTitle: 'Open late (hours not published)',
-      hours: 'Hours', map: 'Open in Google Maps', page: 'Place page', disclosure: 'Disclosure: connected to this site’s creator',
+      hours: 'Hours', map: 'Open in Google Maps', page: 'Place page',
       tipsTitle: 'Tips for working at night', tips: ['Check the hours before you go: they change, especially in Ramadan and on holidays.', 'After midnight, ride-hailing is safer and easier than finding a street taxi; share your trip with someone.', 'In exam season, seats fill early even at night. See [studying in exam season](/en/guides/where-to-study-in-alexandria-exam-season/).', 'If you work nights regularly, a monthly membership with 24/7 access is usually calmer and more comfortable than a café.'],
       faqTitle: 'Frequently asked questions',
       faq: [
@@ -117,7 +117,6 @@ const jsonLd = [
       {members.map((p) => (
         <div class="loc">
           <h3><a href={`/${lang}/places/${p.id}/`}>{p.name[lang]}</a></h3>
-          {p.affiliated && <p class="disclosure-note">{c.disclosure}</p>}
           <p>{p.summary[lang]}</p>
         </div>
       ))}

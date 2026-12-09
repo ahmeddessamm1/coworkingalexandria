@@ -37,8 +37,6 @@ export interface Place {
   locations: PlaceLocation[];
   offers: Offer[];
   website?: { url: string; label: string };
-  /** true when this place is run by the same team as this website — always disclosed on the page */
-  affiliated?: boolean;
   verify: { en: string[]; ar: string[] };
   lastChecked: string; // ISO date
   sources: { title: string; url: string }[];
@@ -248,7 +246,6 @@ export const PLACES: Place[] = [
   {
     id: 'the-circle-alexandria',
     type: 'coworking',
-    affiliated: true,
     name: { en: 'The Circle', ar: 'ذا سيركل (The Circle)' },
     summary: {
       en: 'The Circle is a coworking space with branches in Roushdy and Kafr Abdo, Alexandria — coworking, dedicated desks, private offices, meeting rooms and 24/7 member access.',

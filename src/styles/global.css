@@ -190,7 +190,6 @@ h3 { font-size: 1.1875rem; line-height: 1.35; font-weight: 600; }
 .kind.cafe::before { background: var(--sun); box-shadow: 0 0 0 2px var(--ground), 0 0 0 3px #c9930a; }
 .card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; font-size: 0.875rem; }
 .card-top .where { color: var(--muted); }
-.disclosure-note { font-size: 0.8125rem; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .chip { font-size: 0.8125rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
 
