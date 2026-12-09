@@ -18,6 +18,11 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 - ✅ #19 / #20 / H12 Egyptian Baccalaureate 2027: exam windows and where to study
 - ✅ #10 / H7 Taxes for content creators: simplified regime, VAT on local platforms, both sides
 - ✅ #43 / H14 Remote work rights under the 2025 Labour Law, plus the April–September 2026 remote Sundays
+- ✅ #28 Working from the North Coast and New Alamein: workspaces, fibre in new towers, high-speed rail (July 2027 target)
+- ✅ #17 Universal Health Insurance in Alexandria: the November 2026 World Bank compact puts Alexandria in phase two
+- ✅ #46 / #40 Government tech training and freelancer programmes (ITIDA Gigs, DEPI, ITI, ITIDA–NTI summer training)
+- ✅ #15 Inflation and freelance rates: a yearly rate review
+- ✅ Freelancer taxes guide updated with the July 2026 changes (Law 150 bookkeeping, temporary tax card, VAT threshold)
 
 **Live on alexandriaoffices.com**
 - ✅ #11 / H9 Minimum wage 2027 employer guide, with both sides of the affordability debate
@@ -31,12 +36,18 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 - ✅ #49 New public free zones: status added to the Alexandria free zone guide (none confirmed open as of Dec 2026)
 - ✅ #29 Data protection law for small businesses (Law 151/2020 and its executive regulations)
 - ✅ Tax facilitation package 2026: what changed for small companies (extends #21)
+- ✅ #47 Exporters' register and the export rebate programme revamped in November 2026
+- ✅ #46 Customs clearance at Alexandria Port: ACI/ACID, Nafeza, risk lanes, Decree 262 of 2026
+- ✅ #27 / #28 SME financing: Law 152/2020 limits, the November 2026 draft amendment, MSMEDA and the EGX SME market
+- ✅ #22 VAT: threshold confirmed at EGP 500,000 (PwC); new guide on VAT on office rent under Law 149 of 2026
 
 **Needs fieldwork or data collection before it can be written honestly:** coworking #1, #3, #4, #7, #8, #21, #31, #34, #35, #37, #45, #47, #49, #52–#56; offices #1, #19, #53. These need prices, measurements or surveys gathered first; we will not publish invented figures.
 
 **Parked until official data exists:** coworking #25 and offices #42 (Abu Qir metro station guides): the full 20-station list is not published in a form we can verify.
 
-**Next in line:** offices exporters' register (#47), customs clearance at Alexandria Port (#46), SME listing and MSMEDA financing (#27, #28), business internet (#52), VAT thresholds once the 2025 resolution is confirmed (#22); coworking North Coast and New Alamein (#28), social and health insurance for the self-employed (#17, #18), ITIDA programmes (#46), summer beaches (#27), cost of a remote-work month (#5) once prices are collected.
+**Also parked (9 Dec 2026), because public sources conflict or are missing:** offices #9 commercial electricity tariffs (outlets publish different bracket tables; wait for the official schedule); offices #44 opening a branch of a Cairo company (no reliable public procedure found); offices #40 / H4 building safety (casualty and at-risk counts conflict); coworking #18 social insurance for the self-employed (contribution rate and base not confirmed).
+
+**Next in line:** coworking summer beaches and sea-view access (#27, H3), startup funding (#41); offices startup offices in free zones (#50), SCZONE vs the Alexandria free zone (#45), business internet (#52).
 
 ---
 
