@@ -5,7 +5,7 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 **How search demand was judged:** what ranks and gets discussed for each topic (news coverage, directories, operator pages, forums), plus Arabic phrasing used by listings (e.g. "ورك سبيس", "مكاتب ادارية", "تأسيس شركة"). No search-volume tool was available (Ahrefs connector failed to connect) — once Search Console has data, re-rank this list by real impressions.
 
 
-## Progress (updated 8 Dec 2026)
+## Progress (updated 9 Dec 2026)
 
 **Live on coworkingalexandria.com**
 - ✅ H2 / #26 The Raml tram rebuild: timeline, replacement buses and the debate (EN + AR), plus a rewritten transport guide
@@ -16,6 +16,8 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 - ✅ #29 Working with Gulf clients: weekends, shared hours, Ramadan 2027
 - ✅ #39 / H8 Will AI take freelance jobs in Alexandria? (IDSC poll + ECES job-ad study)
 - ✅ #19 / #20 / H12 Egyptian Baccalaureate 2027: exam windows and where to study
+- ✅ #10 / H7 Taxes for content creators: simplified regime, VAT on local platforms, both sides
+- ✅ #43 / H14 Remote work rights under the 2025 Labour Law, plus the April–September 2026 remote Sundays
 
 **Live on alexandriaoffices.com**
 - ✅ #11 / H9 Minimum wage 2027 employer guide, with both sides of the affordability debate
@@ -27,12 +29,14 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 - ✅ #12–#15 Labour Law 14 of 2025 for employers: contracts, dismissal, leave, remote work, labour courts
 - ✅ #8 / #34 The Golden License: who qualifies, timing, issued counts
 - ✅ #49 New public free zones: status added to the Alexandria free zone guide (none confirmed open as of Dec 2026)
+- ✅ #29 Data protection law for small businesses (Law 151/2020 and its executive regulations)
+- ✅ Tax facilitation package 2026: what changed for small companies (extends #21)
 
 **Needs fieldwork or data collection before it can be written honestly:** coworking #1, #3, #4, #7, #8, #21, #31, #34, #35, #37, #45, #47, #49, #52–#56; offices #1, #19, #53. These need prices, measurements or surveys gathered first; we will not publish invented figures.
 
 **Parked until official data exists:** coworking #25 and offices #42 (Abu Qir metro station guides): the full 20-station list is not published in a form we can verify.
 
-**Next in line:** offices exporters' register (#47), customs clearance at Alexandria Port (#46), data protection for small businesses (#29), VAT thresholds once the 2025 resolution is confirmed (#22); coworking summer beaches (#27), cost of a remote-work month (#5) once prices are collected.
+**Next in line:** offices exporters' register (#47), customs clearance at Alexandria Port (#46), SME listing and MSMEDA financing (#27, #28), business internet (#52), VAT thresholds once the 2025 resolution is confirmed (#22); coworking North Coast and New Alamein (#28), social and health insurance for the self-employed (#17, #18), ITIDA programmes (#46), summer beaches (#27), cost of a remote-work month (#5) once prices are collected.
 
 ---
 
