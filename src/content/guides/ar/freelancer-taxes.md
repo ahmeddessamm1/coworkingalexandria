@@ -5,7 +5,7 @@ lang: ar
 urlSlug: freelancer-taxes-egypt-simplified-tax-regime
 key: tax
 category: الفلوس
-updated: 2026-12-06
+updated: 2026-12-09
 order: 6
 faq:
   - q: "الفريلانسرز في مصر لازم يدفعوا ضرايب؟"
@@ -13,7 +13,7 @@ faq:
   - q: "يعني إيه النظام الضريبي المبسط في مصر؟"
     a: "بالقانون رقم ٦ لسنة ٢٠٢٥، المشروعات اللي حجم أعمالها السنوي لحد ٢٠ مليون جنيه تقدر تدفع ضريبة الدخل كنسبة صغيرة من حجم الأعمال — بين ٠٫٤٪ و١٫٥٪ حسب التقارير — بإقرارات أبسط وإعفاء من الفحص لعدة سنين."
   - q: "لازم أتسجل في القيمة المضافة كفريلانسر؟"
-    a: "بيعتمد على نشاطك وحجم أعمالك. اسأل محاسب قبل أول فاتورة."
+    a: "PwC بتقول إن التسجيل في القيمة المضافة إلزامي لما حجم المبيعات الخاضعة للضريبة في السنة يعدّي ٥٠٠ ألف جنيه. وفيه أنشطة ليها قواعد خاصة، فاسأل محاسب قبل أول فاتورة."
 sources:
   - title: "Egypt introduces tax incentives and benefits for small enterprises"
     publisher: EY
@@ -27,6 +27,21 @@ sources:
   - title: "Egypt simplifies taxes for small businesses below EGP 10 mln turnover (خلفية ٢٠٢٣)"
     publisher: Ahram Online
     url: https://english.ahram.org.eg/NewsContent/3/12/516352/Business/Economy/Egypt-simplifies-taxes-for-small-businesses-below-.aspx
+  - title: "Your guide to registering as a freelancer in Egypt"
+    publisher: Enterprise، ١١ أكتوبر ٢٠٢٦
+    url: https://enterpriseam.com/egypt/2026/10/11/your-guide-to-registering-as-a-freelancer-in-egypt/
+  - title: "Egypt's second tax facilitation package: Laws Nos. 148–155 of 2026"
+    publisher: PwC الشرق الأوسط
+    url: https://www.pwc.com/m1/en/services/tax/middle-east-tax-news-alerts/2026/egypt-second-tax-facilitation-package.html
+  - title: "Egypt issues sweeping amendments to VAT, income tax and tax procedures legislation"
+    publisher: Ecovis
+    url: https://global.ecovis.com/?p=19666
+  - title: "القانون رقم ١٥٠ لسنة ٢٠٢٦ (النص الرسمي PDF)"
+    publisher: مصلحة الضرائب المصرية
+    url: https://eta.gov.eg/sites/default/files/2026-08/law.no_.150.of_.2026.pdf
+  - title: "Egypt: corporate, other taxes"
+    publisher: PwC Worldwide Tax Summaries
+    url: https://taxsummaries.pwc.com/egypt/corporate/other-taxes
 ---
 
 لو إنت فريلانسر في إسكندرية — ديزاين، برمجة، كتابة، استشارات أو صناعة محتوى — عاجلاً أو آجلاً هتسأل: *أدفع ضرايب صح إزاي؟* من ٢٠٢٥، مصر عندها **نظام ضريبي مبسط** معمول للمشروعات الصغيرة واللي بيشتغلوا لحسابهم المؤهلين. الدليل ده بيشرحه بكلام بسيط.
@@ -59,6 +74,15 @@ sources:
 | **ينفع لمين** | المشروعات اللي مصاريفها قليلة زي أغلب الفريلانسرز | المشروعات اللي عندها مصاريف كبيرة تخصمها |
 
 لأغلب الفريلانسرز المصاريف قليلة (لابتوب، نت، ديسك كووركينج)، فالضريبة على حجم الأعمال غالباً أبسط ومتوقعة. لو مصاريفك عالية، قارن الاتنين مع محاسب.
+
+## إيه اللي اتغير في يوليو ٢٠٢٦
+
+حزمة تانية من قوانين الضرايب، **القوانين من ١٤٨ لـ١٥٥ لسنة ٢٠٢٦**، اتطبقت من **٢٩ يوليو ٢٠٢٦** (PwC). أهم النقط للفريلانسرز:
+
+- **امسك دفاتر مظبوطة.** القانون ١٥٠ لسنة ٢٠٢٦ بيعدّل قانون الإجراءات الضريبية الموحد وبيأكد على الالتزام بمسك السجلات المحاسبية (Ecovis). وEnterprise بتقول إنه بقى بيلزم أي حد بيمارس نشاط مهني إنه يمسك دفاتر منتظمة.
+- **بطاقة ضريبية مؤقتة.** لو لسه بتأسس أو بتطلّع تراخيص، تقدر تطلب **بطاقة ضريبية مؤقتة صالحة ٨ شهور**. وماينفعش تطلّع بيها فواتير أو إيصالات إلكترونية (Enterprise، PwC).
+- **دخل الفريلانس بيتصنّف إزاي.** Enterprise بتقول إن دخل الفريلانس بيتحاسب كدخل من **المهن غير التجارية**، تحت الكتاب الرابع من قانون ضريبة الدخل ٩١ لسنة ٢٠٠٥. ودخل العملاء اللي برا ممكن يبقى عليه ضريبة في مصر لو مصر هي مركز الشغل.
+- **كارنيه الفريلانسر.** حسب Enterprise، إيتيدا بتطلّع **كارنيه فريلانسر** تقدر تستخدمه كإثبات للشغل والدخل.
 
 ## خطوات عملية
 
