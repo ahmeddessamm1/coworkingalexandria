@@ -5,7 +5,7 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 **How search demand was judged:** what ranks and gets discussed for each topic (news coverage, directories, operator pages, forums), plus Arabic phrasing used by listings (e.g. "ورك سبيس", "مكاتب ادارية", "تأسيس شركة"). No search-volume tool was available (Ahrefs connector failed to connect) — once Search Console has data, re-rank this list by real impressions.
 
 
-## Progress (updated 9 Dec 2026)
+## Progress (updated 10 Dec 2026)
 
 **Live on coworkingalexandria.com**
 - ✅ H2 / #26 The Raml tram rebuild: timeline, replacement buses and the debate (EN + AR), plus a rewritten transport guide
@@ -23,6 +23,8 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 - ✅ #46 / #40 Government tech training and freelancer programmes (ITIDA Gigs, DEPI, ITI, ITIDA–NTI summer training)
 - ✅ #15 Inflation and freelance rates: a yearly rate review
 - ✅ H3 / #27 Corniche and beaches: the 200-metre rule, sea-view clearances and beach nourishment before summer 2027 (beach fees not yet verified)
+- ✅ #18 Social insurance for freelancers and the self-employed (Law 148 of 2019): 21% of a chosen bracket, 2026 brackets, 2027 changes, pension at 65
+- ✅ #41 Startup funding 2025–2026, the Egypt Startup Charter certificate, and where Alexandria fits
 - ✅ Freelancer taxes guide updated with the July 2026 changes (Law 150 bookkeeping, temporary tax card, VAT threshold)
 
 **Live on alexandriaoffices.com**
@@ -42,14 +44,20 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 - ✅ #27 / #28 SME financing: Law 152/2020 limits, the November 2026 draft amendment, MSMEDA and the EGX SME market
 - ✅ #22 VAT: threshold confirmed at EGP 500,000 (PwC); new guide on VAT on office rent under Law 149 of 2026
 - ✅ #50 Startup offices in free zones: added to the free zone guide (Alexandria space not confirmed open as of Dec 2026)
+- ✅ #9 Commercial electricity tariff 2026 from EgyptERA and EEHC only (government sources), with worked bills
+- ✅ #44 Opening an Alexandria branch of a Cairo company: GAFI minutes, chambers, commercial register, tax (head office), NOSI, premises licence
+- ✅ #45 SCZONE vs the Alexandria Public Free Zone: profit tax vs gross fees, break-even margins, land
+- ✅ #48 Industrial land in New Borg El Arab: IDA online rounds, rent-to-own and usufruct, December 2026 round
+- ✅ #24 / #25 Withholding tax and stamp duty for small companies (2026)
+- ✅ #52 Business internet and power backup rewritten with 2026 options, prices and a resilient backup design
 
 **Needs fieldwork or data collection before it can be written honestly:** coworking #1, #3, #4, #7, #8, #21, #31, #34, #35, #37, #45, #47, #49, #52–#56; offices #1, #19, #53. These need prices, measurements or surveys gathered first; we will not publish invented figures.
 
 **Parked until official data exists:** coworking #25 and offices #42 (Abu Qir metro station guides): the full 20-station list is not published in a form we can verify.
 
-**Also parked (9 Dec 2026), because public sources conflict or are missing:** offices #9 commercial electricity tariffs (outlets publish different bracket tables; wait for the official schedule); offices #44 opening a branch of a Cairo company (no reliable public procedure found); offices #40 / H4 building safety (casualty and at-risk counts conflict); coworking #18 social insurance for the self-employed (contribution rate and base not confirmed).
+**Still parked:** offices #40 / H4 building safety (casualty and at-risk counts conflict). The commercial electricity, branch-opening and self-employed insurance items parked on 9 Dec were researched and published on 10 Dec.
 
-**Next in line:** coworking startup funding (#41), residency routes for foreigners (#32) once sources agree; offices SCZONE vs the Alexandria free zone (#45), Borg El Arab industrial land (#48), business internet (#52), withholding tax and stamp duty (#24, #25).
+**Next in line:** coworking residency routes for foreigners (#32) once sources agree, exam calendars (#24); offices payroll tax brackets 2027 (#17), online store rules (#30), signage permits (#39), fire safety and civil defence (#38).
 
 ---
 
