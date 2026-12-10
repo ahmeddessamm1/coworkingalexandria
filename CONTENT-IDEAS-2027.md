@@ -51,13 +51,22 @@ Researched 8 Dec 2026. Every idea below is **new** (not a repeat of the 40 guide
 - ✅ #24 / #25 Withholding tax and stamp duty for small companies (2026)
 - ✅ #52 Business internet and power backup rewritten with 2026 options, prices and a resilient backup design
 
+**Batch 2 (10 Dec 2026), researched and published in English and Arabic:**
+
+- ✅ Coworking #12 The cost of receiving $1,000 from abroad: bank wire, Payoneer, PayPal, Wise and InstaPay compared
+- ✅ Offices #17 Salary tax 2026–2027 for employers: Law 7/2024 brackets with worked examples
+- ✅ Offices #36 Licensing a café, restaurant or shop in Alexandria (Law 154/2019), including fire safety (#38) and signs (#39)
+- ✅ Offices #51 Rooftop solar for offices and shops: EgyptERA net-metering circulars and payback
+- ✅ Offices #30 Running an online store legally: tax registration, consumer rules, payments and data
+- ✅ Offices #35 Using a residential flat as an office: Law 119/2008 approval, Law 187/2023 reconciliation, meter and property tax
+
 **Needs fieldwork or data collection before it can be written honestly:** coworking #1, #3, #4, #7, #8, #21, #31, #34, #35, #37, #45, #47, #49, #52–#56; offices #1, #19, #53. These need prices, measurements or surveys gathered first; we will not publish invented figures.
 
 **Parked until official data exists:** coworking #25 and offices #42 (Abu Qir metro station guides): the full 20-station list is not published in a form we can verify.
 
 **Still parked:** offices #40 / H4 building safety (casualty and at-risk counts conflict). The commercial electricity, branch-opening and self-employed insurance items parked on 9 Dec were researched and published on 10 Dec.
 
-**Next in line:** coworking residency routes for foreigners (#32) once sources agree, exam calendars (#24); offices payroll tax brackets 2027 (#17), online store rules (#30), signage permits (#39), fire safety and civil defence (#38).
+**Next in line:** coworking residency routes for foreigners (#32) once sources agree, exam calendars (#24). Offices #17, #30, #35, #36, #38, #39 and #51 were published on 10 Dec (batch 2); fire safety and signs are covered inside the shop licensing guide, and a standalone civil-defence checklist (#38) waits for an official checklist.
 
 ---
 
