@@ -65,4 +65,4 @@ sources:
 - **خد بالك من الدفع الزيادة** لما حد يبعتلك أكتر ويطلب ترجّع الفرق — نصبة مشهورة.
 - **احتفظ بسجل** لكل دفعة عشان إقرارك الضريبي.
 
-ليها علاقة: [ضرايب الفريلانسرز في مصر](/ar/guides/freelancer-taxes-egypt-simplified-tax-regime/) · [تبدأ فريلانس في إسكندرية](/ar/guides/how-to-start-freelancing-in-alexandria/)
+ليها علاقة: [استلام 1,000 دولار بيكلف قد إيه، طريقة بطريقة](/ar/guides/cost-of-receiving-1000-dollars-egypt-freelancer/) · [ضرايب الفريلانسرز في مصر](/ar/guides/freelancer-taxes-egypt-simplified-tax-regime/) · [تبدأ فريلانس في إسكندرية](/ar/guides/how-to-start-freelancing-in-alexandria/)

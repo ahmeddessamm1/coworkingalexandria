@@ -65,4 +65,4 @@ Many freelancers use international payment platforms — often the ones built in
 - **Be wary of overpayments** where someone sends too much and asks for a refund — a common scam.
 - **Keep records** of every payment for your tax filing.
 
-Related: [freelancer taxes in Egypt](/en/guides/freelancer-taxes-egypt-simplified-tax-regime/) · [how to start freelancing in Alexandria](/en/guides/how-to-start-freelancing-in-alexandria/)
+Related: [what receiving $1,000 really costs, route by route](/en/guides/cost-of-receiving-1000-dollars-egypt-freelancer/) · [freelancer taxes in Egypt](/en/guides/freelancer-taxes-egypt-simplified-tax-regime/) · [how to start freelancing in Alexandria](/en/guides/how-to-start-freelancing-in-alexandria/)
