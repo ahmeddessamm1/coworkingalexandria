@@ -98,4 +98,8 @@ export const STATS: Stat[] = [
     en: { label: 'More people to be covered by Universal Health Insurance by 2030 in six governorates, now including Alexandria', note: 'No start date for Alexandria has been announced.' },
     ar: { label: 'عدد الناس الزيادة اللي التأمين الصحي الشامل هيغطيهم لحد 2030 في 6 محافظات، منهم إسكندرية دلوقتي', note: 'لسه مفيش ميعاد معلن لإسكندرية.', value: '18.5 مليون' },
     source: { title: 'Egypt signs compact to extend health insurance to 18.5 mln more people by 2030', publisher: 'Ahram Online', url: 'https://english.ahram.org.eg/News/583191.aspx' } },
+  { id: 'owner-social-insurance', group: 'money', value: '21%', asOf: '2026',
+    en: { label: 'Social insurance contribution for business owners and the self-employed, on a monthly income bracket they choose (Law 148 of 2019)', note: 'By our reading of NOSI\'s bracket rules, the 2026 brackets run from EGP 3,000 to 16,700, so EGP 630 to 3,507 a month.' },
+    ar: { label: 'اشتراك التأمينات لأصحاب الأعمال واللي بيشتغلوا لحسابهم، على فئة دخل شهري بيختاروها (قانون 148 لسنة 2019)', note: 'حسب قرايتنا لقواعد فئات الهيئة، فئات 2026 من 3,000 لـ16,700 جنيه، يعني من 630 لـ3,507 جنيه في الشهر.' },
+    source: { title: 'Social Insurance and Pensions Law No. 148 of 2019 (official text)', publisher: 'National Organization for Social Insurance (NOSI)', url: 'https://www.nosi.gov.eg/ar/Lists/NOSILibrary/2-12-2019%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.pdf' } },
 ];
