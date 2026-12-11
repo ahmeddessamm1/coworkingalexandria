@@ -359,3 +359,5 @@ h3 { font-size: 1.1875rem; line-height: 1.35; font-weight: 600; }
 .stat .l { margin: 0; font-size: 1.0625rem; }
 .stat .m { margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 640px) { .stat { grid-template-columns: minmax(0, 1fr); } }
+
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }

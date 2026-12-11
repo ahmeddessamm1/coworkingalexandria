@@ -1,0 +1,47 @@
+---
+// Cookie consent banner. Analytics (Google Analytics, Microsoft Clarity) loads only after "Accept".
+// The choice is stored in localStorage ('consent' = 'granted' | 'denied'); "Cookie settings" in the footer reopens it.
+import type { Lang } from '../site.config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<div id="consent" class="consent" role="region" aria-label={en ? 'Cookie consent' : 'الموافقة على الكوكيز'} hidden>
+  <p>
+    {en
+      ? 'We use Google Analytics and Microsoft Clarity to see which pages help readers and how they are used. They set cookies only if you accept. '
+      : 'بنستخدم Google Analytics وMicrosoft Clarity عشان نعرف أي الصفحات بتفيد القرّاء وبتتستخدم إزاي. مش بيحطوا كوكيز غير لو وافقت. '}
+    <a href={`/${lang}/privacy/`}>{en ? 'Privacy policy' : 'سياسة الخصوصية'}</a>
+  </p>
+  <div class="btn-row">
+    <button type="button" class="btn btn-primary" data-consent="granted">{en ? 'Accept' : 'موافق'}</button>
+    <button type="button" class="btn btn-ghost" data-consent="denied">{en ? 'Decline' : 'مش موافق'}</button>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var box = document.getElementById('consent');
+    if (!box) return;
+    var stored = null;
+    try { stored = localStorage.getItem('consent'); } catch (e) {}
+    if (stored !== 'granted' && stored !== 'denied') box.hidden = false;
+    box.addEventListener('click', function (e) {
+      var v = e.target && e.target.getAttribute && e.target.getAttribute('data-consent');
+      if (!v) return;
+      try { localStorage.setItem('consent', v); } catch (err) {}
+      box.hidden = true;
+      if (v === 'granted' && window.__loadAnalytics) window.__loadAnalytics();
+      if (v === 'denied' && stored === 'granted') location.reload();
+      stored = v;
+    });
+    document.querySelectorAll('[data-consent-open]').forEach(function (b) {
+      b.addEventListener('click', function () { box.hidden = false; box.querySelector('button').focus(); });
+    });
+  })();
+</script>
+<style>
+  .consent { position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 50; max-width: 40rem; margin-inline: auto; padding: 1rem 1.25rem; background: var(--ground); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 30px rgb(0 0 0 / 0.18); }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0 0 0.75rem; font-size: 0.9375rem; }
+  .consent .btn { min-height: 44px; padding: 0.5rem 1.1rem; }
+</style>

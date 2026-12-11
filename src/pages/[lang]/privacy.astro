@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, SITE, type Lang } from '../../site.config';
+import { t } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const en = lang === 'en';
+const name = t(lang).siteName;
+const title = en ? 'Privacy policy' : 'سياسة الخصوصية';
+const desc = en
+  ? `What ${name} collects, the analytics tools it uses with your consent, and how to ask for your data to be deleted.`
+  : `${name} بيجمع إيه، وأدوات التحليل اللي بيستخدمها بموافقتك، وإزاي تطلب مسح بياناتك.`;
+const updated = '2026-12-11';
+---
+<Base lang={lang} title={title} description={desc} alternates={{ en: '/en/privacy/', ar: '/ar/privacy/' }}>
+  <section class="page-head">
+    <div class="container">
+      <h1>{title}</h1>
+      <p class="lead">{en ? `Last updated ${updated}.` : `آخر تحديث ${updated}.`}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      {en ? (
+        <>
+          <h2>Short version</h2>
+          <ul>
+            <li>You can read every page without an account.</li>
+            <li>We use two analytics tools, Google Analytics and Microsoft Clarity, <strong>only if you click Accept</strong> on the cookie banner.</li>
+            <li>There is no advertising and we do not sell data.</li>
+          </ul>
+          <h2>Analytics, with your consent</h2>
+          <p><strong>Google Analytics</strong> (Google) counts visits and shows which pages are read, how visitors arrive and roughly where they are. <strong>Microsoft Clarity</strong> (Microsoft) shows how pages are used, through heatmaps and session recordings of clicks, scrolling and mouse movement, so we can fix confusing pages. Both set cookies and process your IP address and device details.</p>
+          <p>Until you accept, neither tool loads. If you decline, nothing is loaded and we remember your choice in your browser's local storage. You can change your mind at any time with <strong>Cookie settings</strong> at the bottom of every page.</p>
+          <p>Each provider keeps data under its own policy: <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>, <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft Privacy Statement</a> and <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-data" rel="noopener">Clarity data and privacy</a>.</p>
+          <h2>Hosting</h2>
+          <p>The site is hosted on Cloudflare, which processes technical request data such as IP addresses to deliver pages and block attacks. See the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare privacy policy</a>.</p>
+          <h2>When you write to us</h2>
+          <p>If you email us or send a suggestion, we receive what you send, such as your name, email address and message, and use it only to reply and to check the suggestion.</p>
+          <h2>Your rights</h2>
+          <p>You can ask what we hold about you, or ask us to correct or delete it, by emailing <a href={`mailto:${SITE.CONTACT_EMAIL}`}>{SITE.CONTACT_EMAIL}</a>. In Egypt, the Personal Data Protection Law (Law 151 of 2020) gives you these rights; visitors from elsewhere may have similar rights under their own laws.</p>
+        </>
+      ) : (
+        <>
+          <h2>باختصار</h2>
+          <ul>
+            <li>تقدر تقرا كل الصفحات من غير حساب.</li>
+            <li>بنستخدم أداتين تحليل، Google Analytics وMicrosoft Clarity، <strong>بس لو دوست «موافق»</strong> في رسالة الكوكيز.</li>
+            <li>مفيش إعلانات ومش بنبيع بيانات.</li>
+          </ul>
+          <h2>التحليلات بموافقتك</h2>
+          <p><strong>Google Analytics</strong> (من Google) بيعد الزيارات وبيورينا أي الصفحات بتتقري، والزوار جايين منين، وأماكنهم بشكل تقريبي. و<strong>Microsoft Clarity</strong> (من Microsoft) بيورينا الصفحات بتتستخدم إزاي، من خلال خرايط حرارية وتسجيلات للجلسات فيها الضغطات والسكرول وحركة الماوس، عشان نصلّح الصفحات اللي مش واضحة. الاتنين بيحطوا كوكيز وبيعالجوا عنوان الـIP وبيانات الجهاز.</p>
+          <p>قبل ما توافق، ولا أداة فيهم بتشتغل. ولو رفضت، مفيش حاجة بتتحمّل وبنفتكر اختيارك في المتصفح بتاعك. وتقدر تغيّر رأيك في أي وقت من <strong>إعدادات الكوكيز</strong> في آخر كل صفحة.</p>
+          <p>كل شركة بتحتفظ بالبيانات حسب سياستها: <a href="https://policies.google.com/privacy" rel="noopener">سياسة خصوصية Google</a>، و<a href="https://privacy.microsoft.com/privacystatement" rel="noopener">بيان خصوصية Microsoft</a>، و<a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-data" rel="noopener">بيانات Clarity والخصوصية</a>.</p>
+          <h2>الاستضافة</h2>
+          <p>الموقع مستضاف على Cloudflare، واللي بتعالج بيانات تقنية زي عنوان الـIP عشان توصّل الصفحات وتمنع الهجمات. شوف <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">سياسة خصوصية Cloudflare</a>.</p>
+          <h2>لما تكتبلنا</h2>
+          <p>لو بعتلنا إيميل أو اقتراح، بيوصلنا اللي بعته، زي اسمك وإيميلك ورسالتك، وبنستخدمه بس عشان نرد عليك ونراجع الاقتراح.</p>
+          <h2>حقوقك</h2>
+          <p>تقدر تسأل إحنا عندنا إيه عنك، أو تطلب تصحيحه أو مسحه، بإيميل على <a href={`mailto:${SITE.CONTACT_EMAIL}`}>{SITE.CONTACT_EMAIL}</a>. في مصر، قانون حماية البيانات الشخصية (القانون 151 لسنة 2020) بيديك الحقوق دي، والزوار من بلاد تانية ممكن يكون ليهم حقوق شبهها بقوانينهم.</p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

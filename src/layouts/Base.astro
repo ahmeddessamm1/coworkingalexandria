@@ -2,6 +2,7 @@
 import { FONT_CSS, preloadFonts } from '../styles/fonts';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import Consent from '../components/Consent.astro';
 import { SITE, type Lang } from '../site.config';
 import { t, other } from '../i18n/ui';
 
@@ -72,20 +73,25 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
-    {SITE.GA_ID && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.GA_ID}`}></script>
-        <script is:inline define:vars={{ id: SITE.GA_ID }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', id);
-        </script>
-      </>
-    )}
-    {SITE.CLARITY_ID && (
-      <script is:inline define:vars={{ cid: SITE.CLARITY_ID }}>
-        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",cid);
+    {(SITE.GA_ID || SITE.CLARITY_ID) && (
+      <script is:inline define:vars={{ ga: SITE.GA_ID, cid: SITE.CLARITY_ID }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+        window.__loadAnalytics = function () {
+          if (window.__analyticsLoaded) return;
+          window.__analyticsLoaded = true;
+          if (ga) {
+            window.gtag('consent', 'update', { analytics_storage: 'granted' });
+            var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(s);
+            window.gtag('js', new Date()); window.gtag('config', ga);
+          }
+          if (cid) {
+            (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",cid);
+            window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+          }
+        };
+        try { if (localStorage.getItem('consent') === 'granted') window.__loadAnalytics(); } catch (e) {}
       </script>
     )}
   </head>
@@ -140,8 +146,9 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
             </ul>
           </div>
         </div>
-        <div class="footer-bottom">© {new Date().getFullYear()} {SITE.domain}. {s.rights}</div>
+        <div class="footer-bottom">© {new Date().getFullYear()} {SITE.domain}. {s.rights} · <a href={`/${lang}/privacy/`}>{lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy'}</a>{(SITE.GA_ID || SITE.CLARITY_ID) && <> · <button type="button" class="linklike" data-consent-open>{lang === 'ar' ? 'إعدادات الكوكيز' : 'Cookie settings'}</button></>}</div>
       </div>
     </footer>
+    {(SITE.GA_ID || SITE.CLARITY_ID) && <Consent lang={lang} />}
   </body>
 </html>
