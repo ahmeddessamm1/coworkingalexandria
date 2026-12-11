@@ -83,6 +83,11 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
         </script>
       </>
     )}
+    {SITE.CLARITY_ID && (
+      <script is:inline define:vars={{ cid: SITE.CLARITY_ID }}>
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",cid);
+      </script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">{lang === 'ar' ? 'انتقل للمحتوى' : 'Skip to content'}</a>

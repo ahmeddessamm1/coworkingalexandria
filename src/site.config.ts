@@ -3,6 +3,8 @@ export const SITE = {
   domain: 'coworkingalexandria.com',
   url: 'https://coworkingalexandria.com',
   GA_ID: '',
+  // Microsoft Clarity project ID (Settings > Overview in clarity.microsoft.com). Empty = Clarity off.
+  CLARITY_ID: '',
   // Form endpoint for moderated suggestions/reviews (e.g. a Web3Forms access key). Empty = form shows email fallback.
   FORM_ACCESS_KEY: '',
   CONTACT_EMAIL: 'hello@coworkingalexandria.com',
